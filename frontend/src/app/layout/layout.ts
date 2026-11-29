@@ -17,20 +17,22 @@ export class Layout {
     {
       titulo: 'Descubrir',
       opciones: [
+ 
         {nombre: 'Inicio', ruta: '/inicio', icono: 'pi-home', color: 'amarillo'},
         {nombre: 'Explorar', ruta: '/explorar', icono: 'pi-search', color: 'azul'},
         {nombre: 'Colecciones', ruta: '/colecciones', icono: 'pi-heart', color: 'rojo'},
-        {nombre: 'Descargas', ruta: '/descargas', icono: 'pi-user', color: 'verde'}
+        {nombre: 'Descargas', ruta: '/descargas', icono: 'pi-download', color: 'verde'}
      ]
     },
+
+   
+
 
      {
       titulo: 'Mi espacio',
       opciones: [
-        {nombre: 'Mis obras', ruta: '/mis-obras', icono: 'pi-home', color: 'amarillo'},
-        {nombre: 'Analítica', ruta: '/analitica', icono: 'pi-search', color: 'azul'},
-        {nombre: 'Mis tokens', ruta: '/tokens', icono: 'pi-heart', color: 'rojo'},
-        {nombre: 'Mi perfil', ruta: '/perfil', icono: 'pi-user', color: 'verde'}
+        {nombre: 'Mis obras', ruta: '/mis-obras', icono: 'pi-images', color: 'amarillo'},
+        {nombre: 'Analítica', ruta: '/analitica', icono: 'pi-chart-bar', color: 'azul'},
      ]
     },
   ];

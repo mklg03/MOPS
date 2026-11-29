@@ -1,0 +1,40 @@
+<header class="encabezado">
+    <div>
+        <h1>Peer-to-Peer</h1>
+        <p>Ofrece Retroalimentación y gana créditos</p>
+    </div>
+
+    <a class="boton-crear"
+       routerLink="/peer-to-peer/crear-solicitud">
+
+        <i class="pi pi-plus"></i>
+        Solicitar Retroalimentación
+    </a>
+</header>
+
+<nav class="navegacion">
+
+    <a routerLink="/peer-to-peer"
+       routerLinkActive="activo"
+       [routerLinkActiveOptions]="{ exact: true }">
+        Disponibles
+    </a>
+
+    <a routerLink="/peer-to-peer/mis-trabajos"
+       routerLinkActive="activo">
+        Mis Trabajos
+    </a>
+
+    <a routerLink="/peer-to-peer/mis-solicitudes"
+       routerLinkActive="activo">
+        Mis Solicitudes
+    </a>
+
+    <a routerLink="/peer-to-peer/resenas-recibidas"
+       routerLinkActive="activo">
+        Reseñas Recibidas
+    </a>
+
+</nav>
+
+<router-outlet />

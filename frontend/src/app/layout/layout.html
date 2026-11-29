@@ -53,6 +53,22 @@
 
  <div class="estructura">
    <aside class="sidebar" [class.abierto]="menuAbierto()">
+    <a routerLink="/peer-to-peer"  
+    routerLinkActive="peer-activo"
+        class="peer-boton"
+        (click)="menuAbierto.set(false)">
+
+       <i class="pi pi-users"></i>
+
+       <div class="peer-texto">
+        <strong>Peer-to-Peer</strong>
+        <small>Ofrece Retroalimentación y gana créditos</small>
+
+       </div>
+
+       <i class="pi pi-angle-right"></i>
+       
+    </a>
      <nav>
       @for (grupo of navegacion; track grupo.titulo) {
  <section class="grupo">
@@ -63,6 +79,7 @@
        <a class="opcion"
        [routerLink]="opcion.ruta"
        routerLinkActive="activo"
+      [routerLinkActiveOptions]="{exact: true}"
        (click)="menuAbierto.set(false)"
        >
 

@@ -47,10 +47,61 @@ export const routes: Routes = [
         path: 'tokens',
         loadComponent: () => import('./features/tokens/tokens').then(m => m.Tokens)
       },
-      { path: '', redirectTo: 'inicio', pathMatch: 'full' }
-    ]
-  },
-  {
+      
+       {
+        path: 'peer-to-peer',
+        children: [
+              {
+                path:'',
+                pathMatch: 'full',
+                loadComponent: () => import('./features/peer-to-peer/solicitudes/solicitudes')
+                .then(m => m.Solicitudes)
+
+                 },
+    {
+      path: 'mis-trabajos',
+      loadComponent: () =>
+        import('./features/peer-to-peer/mis-trabajos/mis-trabajos')
+          .then(m => m.MisTrabajos)
+    },
+    {
+      path: 'mis-solicitudes',
+      loadComponent: () =>
+        import('./features/peer-to-peer/mis-solicitudes/mis-solicitudes')
+          .then(m => m.MisSolicitudes)
+    },
+    {
+      path: 'crear-solicitud',
+      loadComponent: () =>
+        import('./features/peer-to-peer/crear-solicitud/crear-solicitud')
+          .then(m => m.CrearSolicitud)
+    },
+    {
+      path: 'resenas-recibidas',
+      loadComponent: () =>
+        import('./features/peer-to-peer/resenas-recibidas/resenas-recibidas')
+          .then(m => m.ResenasRecibidas)
+    },
+    {
+      path: 'entregar/:id',
+      loadComponent: () =>
+        import('./features/peer-to-peer/entregar-resena/entregar-resena')
+          .then(m => m.EntregarResena)
+    },
+{
+    path: 'solicitud/:id',
+    loadComponent: () =>
+        import('./features/peer-to-peer/detalle-solicitud/detalle-solicitud')
+          .then(m => m.DetalleSolicitud)
+  }
+   ]
+    },
+
+    { path: '', redirectTo: 'inicio', pathMatch: 'full' }
+     ]
+},
+
+{
     path: 'sesion',
     loadComponent: () => import('./features/sesion/sesion').then(m => m.Sesion)
   },

@@ -1,0 +1,50 @@
+
+
+<section class="solicitudes">
+
+    <h2>Solicitudes Disponibles</h2>
+    @for (solicitud of solicitudes; track solicitud.id) {
+         <article class="tarjeta">
+
+               <div class="tarjeta-encabezado">
+
+          <div>
+            <h3>{{ solicitud.titulo }}</h3>
+
+            <p class="autor"> Autor {{ solicitud.autorNombre }}</p>
+            </div>
+
+             <div class="recompensa">
+                <i class="pi pi-wallet"></i>
+              <strong>Recompensa: {{ solicitud.recompensa }} </strong>
+              <small>créditos</small>
+            </div>
+            </div>
+
+
+            <p class="descripcion"> Descripción {{ solicitud.descripcion }}</p>
+            <h4>Aspectos a Evaluar</h4>
+            <ul class="aspectos">
+                @for (aspecto of solicitud.aspectos; track aspecto) {
+                    <li>{{ aspecto }}</li>
+                }
+            </ul>
+
+
+
+          <footer class="tarjeta-pie">
+            <a class="boton-ver"
+             routerLink="/peer-to-peer/solicitud/{{ solicitud.id }}">
+             Ver Solicitud
+            <i class="pi pi-arrow-right"></i>
+            </a>
+</footer>
+
+         </article>
+
+    }
+    @empty {
+        <p class="vacio">No hay solicitudes disponibles en este momento.</p>
+    }
+
+</section>
