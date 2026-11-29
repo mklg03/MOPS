@@ -1,0 +1,58 @@
+
+@import 'primeicons/primeicons.css';
+
+
+:root {
+  --rojo: #BC5148;
+  --amarillo: #D5AC49;
+  --azul: #537EAA;
+  --verde: #668C62;
+  --naranja: #D88B50;
+
+  --fondo: #F5F0E4;
+  --superficie: #FFFCF5;
+  --texto: #302C28;
+  --texto-secundario: #756E63;
+  --borde: #302C28;
+
+  --fuente-titulo: 'Lilita One', cursive;
+  --fuente-texto: 'Nunito', sans-serif;
+  --fuente-manual: 'Patrick Hand', cursive;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente-texto);
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+::selection {
+  background: var(--amarillo);
+  color: var(--texto);
+}

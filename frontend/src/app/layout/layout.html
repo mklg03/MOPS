@@ -1,0 +1,87 @@
+
+
+<header class="header">
+
+   <button class="menu-toggle" type ="button"
+    aria-label="Alternar menu"
+    (click)="alternarMenu()">
+
+    <i class="pi pi-bars"></i>
+  </button>
+
+   <a routerLink="/" class="logo" aria-label="MOPS">
+    <span class="letra rojo">M</span>
+    <span class="letra amarillo">O</span>
+    <span class="letra azul">P</span>
+    <span class="letra verde">S</span>
+     </a>
+
+    <div class="buscador">
+      <i class="pi pi-search"></i>
+
+     <input type="search" 
+      aria-label="buscar-obras"
+      placeholder="Buscar..." />
+    </div>
+
+      <div class="acciones">
+
+   <a routerLink="/tokens" class="saldo" aria-label="MOPS">
+      <i class="pi pi-wallet"></i>
+        <span>0</span>
+   </a>
+
+  <a routerLink="/publicar" class="publicar">
+      <i class="pi pi-plus"></i>
+      <span>Publicar</span>
+      
+   </a>
+
+     <a routerLink="/perfil" class="avatar" aria-label="Mi perfil">
+      <i class="pi pi-user"></i>
+    
+     
+   </a>
+
+
+      </div>
+    
+
+
+</header>
+
+
+ <div class="estructura">
+   <aside class="sidebar" [class.abierto]="menuAbierto()">
+     <nav>
+      @for (grupo of navegacion; track grupo.titulo) {
+ <section class="grupo">
+  <h3>{{ grupo.titulo }}</h3>
+
+
+ @for (opcion of grupo.opciones; track opcion.ruta) {
+       <a class="opcion"
+       [routerLink]="opcion.ruta"
+       routerLinkActive="activo"
+       (click)="menuAbierto.set(false)"
+       >
+
+       <i [class]="'pi ' + opcion.icono + ' ' + opcion.color"></i>
+<span>{{opcion.nombre}}</span>
+
+       </a>
+ }
+  </section>
+      }
+      
+     </nav>
+
+
+
+   </aside>
+   
+ <main class="contenido">
+ <router-outlet />
+ </main>
+   
+ </div>
