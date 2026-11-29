@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Probar Subida Completa</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .campo { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input[type="text"], textarea { width: 100%; padding: 8px; max-width: 400px; }
+    </style>
+</head>
+<body>
+    <h2>Probar Subida de Obra (Supabase + Firestore)</h2>
+    
+    <form action="http://localhost:3000/api/obras/subir" method="POST" enctype="multipart/form-data">
+        
+        <div class="campo">
+            <label for="usuarioId">ID del Usuario (Creador):</label>
+            <input type="text" name="usuarioId" value="user123" required>
+        </div>
+
+        <div class="campo">
+            <label for="titulo">Título de la Obra:</label>
+            <input type="text" name="titulo" placeholder="Ej: Mi primera pintura digital" required>
+        </div>
+
+        <div class="campo">
+            <label for="descripcion">Descripción:</label>
+            <textarea name="descripcion" placeholder="Cuéntanos sobre tu obra..."></textarea>
+        </div>
+
+        <div class="campo">
+            <label for="archivo">Selecciona la Obra (Imagen):</label>
+            <input type="file" name="archivo" required>
+        </div>
+
+        <button type="submit" style="padding: 10px 20px; background: #00cc66; color: white; border: none; cursor: pointer;">
+            Publicar Obra
+        </button>
+    </form>
+</body>
+</html>
