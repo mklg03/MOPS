@@ -1,11 +1,14 @@
 
 import { Routes } from '@angular/router';
 import { Layout } from './layout/layout';
+import { sesionGuard } from './core/guards/sesion-guard';
 
 export const routes: Routes = [
   {
     path: '',
     component: Layout,
+    canActivate: [sesionGuard],
+    canActivateChild: [sesionGuard],
     children: [
       {
         path: 'inicio',
@@ -50,6 +53,8 @@ export const routes: Routes = [
       
        {
         path: 'peer-to-peer',
+        loadComponent: () => import('./features/peer-to-peer/layout-peer/layout-peer')
+        .then(m => m.LayoutPeer),
         children: [
               {
                 path:'',

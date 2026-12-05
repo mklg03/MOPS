@@ -1,9 +1,21 @@
-import { Component } from '@angular/core';
+import { Component, inject, computed } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { SolicitudesService } from '../../../core/services/solicitudes.service';
 
 @Component({
-  imports: [],
-  selector: 'app-mis-trabajos',
-  styleUrl: './mis-trabajos.less',
-  templateUrl: './mis-trabajos.html',
+    selector: 'app-mis-trabajos',
+    imports: [RouterLink],
+    templateUrl: './mis-trabajos.html',
+    styleUrl: './mis-trabajos.less'
 })
-export class MisTrabajos {}
+export class MisTrabajos {
+
+    private servicio = inject(SolicitudesService);
+
+    private usuarioId = 'user004';
+
+    trabajos = computed(
+        () => this.servicio.obtenerMisTrabajos(this.usuarioId)
+    );
+
+}

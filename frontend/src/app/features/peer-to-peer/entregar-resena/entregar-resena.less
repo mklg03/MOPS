@@ -1,0 +1,203 @@
+:host {
+    display: block;
+}
+
+.volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--azul);
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.entrega {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.encabezado {
+    h2 {
+        font-family: var(--fuente-titulo);
+        font-size: 28px;
+        margin: 0 0 8px;
+    }
+
+    p {
+        margin: 0;
+        color: var(--texto-secundario);
+    }
+}
+
+.informacion-obra {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 24px;
+    background: var(--superficie);
+    border: 2px solid var(--borde);
+    border-radius: 16px;
+}
+
+.vista-previa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 140px;
+    height: 140px;
+    background: var(--fondo);
+    border: 2px dashed var(--borde);
+    border-radius: 12px;
+
+    i {
+        font-size: 40px;
+        color: var(--texto-secundario);
+    }
+}
+
+.informacion {
+    flex: 1;
+    min-width: 180px;
+
+    h3 {
+        margin: 0 0 8px;
+        font-size: 24px;
+    }
+
+    p {
+        color: var(--texto-secundario);
+        line-height: 1.6;
+    }
+}
+
+.recompensa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 15px 20px;
+    background: var(--amarillo);
+    border-radius: 12px;
+
+    strong {
+        font-size: 26px;
+    }
+}
+
+.criterios {
+    h3 {
+        margin: 0 0 8px;
+    }
+
+    p {
+        color: var(--texto-secundario);
+    }
+}
+
+.aspectos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    span {
+        padding: 8px 16px;
+        background: var(--superficie);
+        border: 1px solid var(--borde);
+        border-radius: 20px;
+    }
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    background: var(--superficie);
+    border: 2px solid var(--borde);
+    border-radius: 16px;
+
+    label {
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    textarea {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 220px;
+        padding: 16px;
+        border: 2px solid var(--borde);
+        border-radius: 12px;
+        background: var(--fondo);
+        color: var(--texto);
+        font: inherit;
+        line-height: 1.7;
+        resize: vertical;
+
+        &:focus {
+            outline: none;
+            border-color: var(--azul);
+        }
+    }
+}
+
+.contador {
+    text-align: right;
+    font-size: 14px;
+    color: var(--texto-secundario);
+
+    &.valido {
+        color: var(--verde);
+    }
+}
+
+.aviso {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    background: var(--fondo);
+    border-radius: 10px;
+
+    p {
+        margin: 0;
+    }
+}
+
+.error {
+    color: var(--rojo);
+}
+
+.acciones {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    a {
+        color: var(--texto-secundario);
+        font-weight: 700;
+    }
+
+    button {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 22px;
+        background: var(--verde);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+
+        &:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+    }
+}

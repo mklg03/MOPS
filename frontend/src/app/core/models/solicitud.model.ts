@@ -1,4 +1,4 @@
-export interface solicitud {
+export interface Solicitud {
     id:string; 
     obraId:string; 
     autorId:string;
@@ -8,6 +8,7 @@ export interface solicitud {
     descripcion:string;
     aspectos:string[];
     recompensa:number;
+    evaluadorId?:string;
     estado: 'disponible' | 'aceptada' | 'entregada' | 'completada';
  }
 

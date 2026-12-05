@@ -28,7 +28,7 @@
 
    <a routerLink="/tokens" class="saldo" aria-label="MOPS">
       <i class="pi pi-wallet"></i>
-        <span>0</span>
+        <span>{{ sesion.saldo() }}</span>
    </a>
 
   <a routerLink="/publicar" class="publicar">
@@ -37,11 +37,14 @@
       
    </a>
 
-     <a routerLink="/perfil" class="avatar" aria-label="Mi perfil">
-      <i class="pi pi-user"></i>
-    
-     
-   </a>
+  <a routerLink="/perfil"
+   class="avatar"
+   aria-label="Mi perfil"
+   [title]="sesion.usuarioActual()?.nombre ?? 'Mi perfil'">
+
+    <i class="pi pi-user"></i>
+
+</a>
 
 
       </div>

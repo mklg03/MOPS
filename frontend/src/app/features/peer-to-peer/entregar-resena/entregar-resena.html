@@ -1,1 +1,107 @@
-<p>entregar-resena works!</p>
+<a routerLink="/peer-to-peer/mis-trabajos" class="volver">
+    <i class="pi pi-arrow-left"></i>
+    Volver a mis trabajos
+</a>
+
+@if (solicitud(); as datos) {
+
+    <section class="entrega">
+
+        <div class="encabezado">
+            <h2>Elaborar reseña</h2>
+            <p>Comparte una evaluación constructiva de la obra.</p>
+        </div>
+
+        <article class="informacion-obra">
+
+            <div class="vista-previa">
+                <i class="pi pi-image"></i>
+            </div>
+
+            <div class="informacion">
+                <h3>{{ datos.titulo }}</h3>
+                <p>Por {{ datos.autorNombre }}</p>
+                <p>{{ datos.descripcion }}</p>
+            </div>
+
+            <div class="recompensa">
+                <i class="pi pi-wallet"></i>
+                <strong>{{ datos.recompensa }}</strong>
+                <span>Créditos</span>
+            </div>
+
+        </article>
+
+        <section class="criterios">
+
+            <h3>Aspectos solicitados</h3>
+
+            <p>Considera los siguientes criterios durante tu evaluación.</p>
+
+            <div class="aspectos">
+                @for (aspecto of datos.aspectos; track aspecto) {
+                    <span>{{ aspecto }}</span>
+                }
+            </div>
+
+        </section>
+
+        <form class="formulario" (ngSubmit)="entregar()">
+
+            <label for="resena">Tu retroalimentación</label>
+
+            <textarea
+                id="resena"
+                name="resena"
+                [ngModel]="contenido()"
+                (ngModelChange)="contenido.set($event)"
+                placeholder="Describe los aspectos positivos de la obra, los elementos que podrían mejorar y tus recomendaciones..."
+                rows="10">
+            </textarea>
+
+            <div class="contador"
+                [class.valido]="caracteres() >= 50">
+
+                {{ caracteres() }} caracteres
+                · Mínimo 50
+
+            </div>
+
+            <div class="aviso">
+                <i class="pi pi-info-circle"></i>
+                <p>
+                    Procura que tu reseña sea respetuosa,
+                    específica y fundamentada.
+                </p>
+            </div>
+
+            @if (error()) {
+                <p class="error">{{ error() }}</p>
+            }
+
+            <div class="acciones">
+
+                <a routerLink="/peer-to-peer/mis-trabajos">
+                    Cancelar
+                </a>
+
+                <button
+                    type="submit"
+                    [disabled]="!puedeEntregar()">
+
+                    <i class="pi pi-send"></i>
+                    Entregar reseña
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+} @else {
+
+    <p>No se encontró la solicitud.</p>
+
+}

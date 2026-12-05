@@ -3,7 +3,7 @@
 <section class="solicitudes">
 
     <h2>Solicitudes Disponibles</h2>
-    @for (solicitud of solicitudes; track solicitud.id) {
+@for (solicitud of solicitudes(); track solicitud.id) {
          <article class="tarjeta">
 
                <div class="tarjeta-encabezado">

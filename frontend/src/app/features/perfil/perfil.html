@@ -1,1 +1,99 @@
-<p>perfil works!</p>
+<section class="perfil">
+
+    @if (usuario(); as datos) {
+
+        <header class="encabezado">
+            <h1>Mi perfil</h1>
+            <p>Administra tu espacio dentro de MOPS.</p>
+        </header>
+
+        <article class="tarjeta-perfil">
+
+            <div class="avatar">
+
+                @if (datos.avatar) {
+                    <img [src]="datos.avatar" alt="Foto de perfil">
+                } @else {
+                    <span>{{ inicial() }}</span>
+                }
+
+            </div>
+
+            <div class="informacion">
+                <h2>{{ datos.nombre }}</h2>
+
+                <p>
+                    <i class="pi pi-envelope"></i>
+                    {{ datos.correo }}
+                </p>
+
+                <span class="miembro">Miembro de MOPS</span>
+            </div>
+
+            <a routerLink="/tokens" class="creditos">
+                <i class="pi pi-wallet"></i>
+                <strong>{{ saldo() }}</strong>
+                <span>Créditos disponibles</span>
+            </a>
+
+        </article>
+
+        <h2 class="titulo-seccion">Mi actividad</h2>
+
+        <div class="actividad">
+
+            <a routerLink="/mis-obras" class="acceso">
+                <i class="pi pi-images amarillo"></i>
+                <div>
+                    <h3>Mis obras</h3>
+                    <p>Administra tus publicaciones.</p>
+                </div>
+                <i class="pi pi-angle-right"></i>
+            </a>
+
+            <a routerLink="/peer-to-peer/mis-solicitudes" class="acceso">
+                <i class="pi pi-comments azul"></i>
+                <div>
+                    <h3>Mis solicitudes</h3>
+                    <p>Consulta la retroalimentación solicitada.</p>
+                </div>
+                <i class="pi pi-angle-right"></i>
+            </a>
+
+            <a routerLink="/peer-to-peer/mis-trabajos" class="acceso">
+                <i class="pi pi-pencil verde"></i>
+                <div>
+                    <h3>Mis trabajos</h3>
+                    <p>Gestiona tus evaluaciones.</p>
+                </div>
+                <i class="pi pi-angle-right"></i>
+            </a>
+
+        </div>
+
+        <section class="cuenta">
+
+            <div>
+                <h3>Sesión de usuario</h3>
+                <p>Cierra tu sesión actual de MOPS.</p>
+            </div>
+
+            <button type="button" (click)="cerrarSesion()">
+                <i class="pi pi-sign-out"></i>
+                Cerrar sesión
+            </button>
+
+        </section>
+
+    } @else {
+
+        <div class="sin-sesion">
+            <i class="pi pi-user"></i>
+            <h2>No has iniciado sesión</h2>
+            <p>Accede a tu cuenta para consultar tu perfil.</p>
+            <a routerLink="/sesion">Iniciar sesión</a>
+        </div>
+
+    }
+
+</section>

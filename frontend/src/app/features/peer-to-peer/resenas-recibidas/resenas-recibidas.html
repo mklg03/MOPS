@@ -1,1 +1,102 @@
-<p>resenas-recibidas works!</p>
+<section class="resenas">
+
+    <div class="encabezado">
+        <h2>Reseñas recibidas</h2>
+        <p>Consulta las evaluaciones realizadas sobre tus obras.</p>
+    </div>
+
+    @if (error()) {
+        <p class="error">{{ error() }}</p>
+    }
+
+    @for (resena of resenas(); track resena.id) {
+
+        <article class="tarjeta">
+
+            <div class="tarjeta-encabezado">
+
+                <div>
+                    <h3>{{ resena.solicitud?.titulo }}</h3>
+
+                    <p>
+                        Recibida el
+                        {{ resena.fechaCreacion | date:'dd/MM/yyyy' }}
+                    </p>
+                </div>
+
+                <div class="icono-resena">
+                    <i class="pi pi-comment"></i>
+                </div>
+
+            </div>
+
+            <div class="evaluador">
+                <i class="pi pi-user"></i>
+                <span>Evaluador: {{ resena.evaluadorId }}</span>
+            </div>
+
+            <div class="aspectos">
+                @for (aspecto of resena.aspectos; track aspecto) {
+                    <span>{{ aspecto }}</span>
+                }
+            </div>
+
+            <div class="contenido-resena">
+
+                <h4>Retroalimentación</h4>
+
+                <p>{{ resena.contenido }}</p>
+
+            </div>
+
+            <div class="tarjeta-pie">
+
+                @if (resena.solicitud?.estado === 'entregada') {
+
+                    <span class="pendiente">
+                        Pendiente de confirmación
+                    </span>
+
+                    <button
+                        type="button"
+                        (click)="confirmarRecepcion(resena.solicitudId)">
+
+                        <i class="pi pi-check"></i>
+                        Confirmar recepción
+
+                    </button>
+
+                } @else if (
+                    resena.solicitud?.estado === 'completada'
+                ) {
+
+                    <span class="completada">
+                        <i class="pi pi-check-circle"></i>
+                        Evaluación completada
+                    </span>
+
+                }
+
+            </div>
+
+        </article>
+
+    } @empty {
+
+        <div class="vacio">
+
+            <i class="pi pi-comments"></i>
+
+            <h3>Todavía no has recibido reseñas</h3>
+
+            <p>Las evaluaciones entregadas por otros usuarios aparecerán aquí.</p>
+
+            <a routerLink="/peer-to-peer/mis-solicitudes">
+                Consultar mis solicitudes
+            </a>
+
+        </div>
+
+    }
+
+</section>

@@ -1,5 +1,6 @@
-import {Component, signal} from '@angular/core';
+import { Component, signal, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { SesionService } from '../core/services/sesion.service';
 
 
 @Component({
@@ -10,6 +11,8 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 })
 
 export class Layout {
+
+  sesion = inject(SesionService);
   menuAbierto = signal(false);
 
   navegacion = [

@@ -1,1 +1,69 @@
-<p>detalle-solicitud works!</p>
+<a routerLink="/peer-to-peer" class="volver">
+    <i class="pi pi-arrow-left"></i>
+    Volver a solicitudes
+</a>
+
+@if (solicitud(); as datos) {
+
+    <section class="detalle">
+
+        <div class="obra">
+            <i class="pi pi-image"></i>
+            <span>Vista previa de la obra</span>
+        </div>
+
+        <div class="informacion">
+
+            <div class="encabezado">
+                <div>
+                    <h2>{{ datos.titulo }}</h2>
+                    <p>Por {{ datos.autorNombre }}</p>
+                </div>
+
+                <div class="recompensa">
+                    <i class="pi pi-wallet"></i>
+                    <strong>{{ datos.recompensa }}</strong>
+                    <span>Créditos</span>
+                </div>
+            </div>
+
+            <h3>Descripción de la solicitud</h3>
+            <p>{{ datos.descripcion }}</p>
+
+            <h3>Aspectos a evaluar</h3>
+
+            <div class="aspectos">
+                @for (aspecto of datos.aspectos; track aspecto) {
+                    <span>{{ aspecto }}</span>
+                }
+            </div>
+
+            <div class="aviso">
+                <i class="pi pi-info-circle"></i>
+                Al aceptar esta solicitud te comprometes a
+                elaborar una reseña constructiva sobre la obra.
+            </div>
+
+            <button
+                class="aceptar"
+                type="button"
+                [disabled]="datos.estado !== 'disponible'"
+                (click)="aceptar()">
+
+                <i class="pi pi-check"></i>
+
+                {{ datos.estado === 'disponible'
+                    ? 'Aceptar solicitud'
+                    : 'Solicitud no disponible' }}
+
+            </button>
+
+        </div>
+
+    </section>
+
+} @else {
+
+    <p>No se encontró la solicitud.</p>
+
+}

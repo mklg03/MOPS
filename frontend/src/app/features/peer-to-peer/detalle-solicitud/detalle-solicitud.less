@@ -1,0 +1,126 @@
+:host {
+    display: block;
+}
+
+.volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--azul);
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.detalle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    padding: 24px;
+    background: var(--superficie);
+    border: 2px solid var(--borde);
+    border-radius: 18px;
+}
+
+.obra {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    min-height: 340px;
+    background: var(--fondo);
+    border: 2px dashed var(--borde);
+    border-radius: 12px;
+    color: var(--texto-secundario);
+
+    i {
+        font-size: 60px;
+    }
+}
+
+.informacion {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    h2, h3, p {
+        margin: 0;
+    }
+
+    h2 {
+        font-family: var(--fuente-titulo);
+        font-size: 30px;
+    }
+
+    p {
+        color: var(--texto-secundario);
+        line-height: 1.6;
+    }
+}
+
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.recompensa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 12px 18px;
+    background: var(--amarillo);
+    border-radius: 12px;
+    color: var(--texto);
+
+    strong {
+        font-size: 26px;
+    }
+}
+
+.aspectos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    span {
+        padding: 7px 14px;
+        background: var(--fondo);
+        border: 1px solid var(--borde);
+        border-radius: 20px;
+    }
+}
+
+.aviso {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: var(--fondo);
+    border-radius: 10px;
+    color: var(--texto-secundario);
+}
+
+.aceptar {
+    padding: 14px;
+    background: var(--verde);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:disabled {
+        opacity: .5;
+        cursor: not-allowed;
+    }
+}
+
+@media (max-width: 800px) {
+    .detalle {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,154 @@
+:host {
+    display: block;
+}
+
+.trabajos {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.encabezado {
+    h2 {
+        font-family: var(--fuente-titulo);
+        font-size: 28px;
+        margin: 0 0 8px;
+    }
+
+    p {
+        margin: 0;
+        color: var(--texto-secundario);
+    }
+}
+
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    background: var(--superficie);
+    border: 2px solid var(--borde);
+    border-radius: 16px;
+    box-shadow: 3px 3px 0 var(--borde);
+
+    h3 {
+        font-size: 22px;
+        margin: 0 0 5px;
+    }
+
+    p {
+        margin: 0;
+        color: var(--texto-secundario);
+        line-height: 1.6;
+    }
+}
+
+.tarjeta-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.recompensa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    min-width: 90px;
+    padding: 12px;
+    background: var(--amarillo);
+    border-radius: 12px;
+
+    strong {
+        font-size: 24px;
+    }
+
+    span {
+        font-size: 13px;
+    }
+}
+
+.aspectos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    span {
+        padding: 6px 12px;
+        border: 1px solid var(--borde);
+        border-radius: 20px;
+        background: var(--fondo);
+        font-size: 14px;
+    }
+}
+
+.tarjeta-pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.estado {
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+
+    &.aceptada {
+        background: var(--amarillo);
+    }
+
+    &.entregada {
+        background: var(--azul);
+        color: white;
+    }
+
+    &.completada {
+        background: var(--verde);
+        color: white;
+    }
+}
+
+.boton-entregar {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    background: var(--azul);
+    color: white;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.vacio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    padding: 50px 20px;
+    background: var(--superficie);
+    border: 2px dashed var(--borde);
+    border-radius: 16px;
+
+    i {
+        font-size: 48px;
+        color: var(--texto-secundario);
+    }
+
+    h3, p {
+        margin: 0;
+    }
+
+    p {
+        color: var(--texto-secundario);
+    }
+
+    a {
+        color: var(--azul);
+        font-weight: 700;
+    }
+}

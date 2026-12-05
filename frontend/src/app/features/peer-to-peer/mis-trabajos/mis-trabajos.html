@@ -1,1 +1,80 @@
-<p>mis-trabajos works!</p>
+<section class="trabajos">
+
+    <div class="encabezado">
+        <h2>Mis trabajos</h2>
+        <p>Gestiona las solicitudes de retroalimentación que has aceptado.</p>
+    </div>
+
+    @for (trabajo of trabajos(); track trabajo.id) {
+
+        <article class="tarjeta">
+
+            <div class="tarjeta-encabezado">
+
+                <div>
+                    <h3>{{ trabajo.titulo }}</h3>
+                    <p>Por {{ trabajo.autorNombre }}</p>
+                </div>
+
+                <div class="recompensa">
+                    <i class="pi pi-wallet"></i>
+                    <strong>{{ trabajo.recompensa }}</strong>
+                    <span>Créditos</span>
+                </div>
+
+            </div>
+
+            <p>{{ trabajo.descripcion }}</p>
+
+            <div class="aspectos">
+                @for (aspecto of trabajo.aspectos; track aspecto) {
+                    <span>{{ aspecto }}</span>
+                }
+            </div>
+
+            <div class="tarjeta-pie">
+
+                <span class="estado" [class]="trabajo.estado">
+                    @switch (trabajo.estado) {
+                        @case ('aceptada') {
+                            En progreso
+                        }
+                        @case ('entregada') {
+                            Entregada
+                        }
+                        @case ('completada') {
+                            Completada
+                        }
+                    }
+                </span>
+
+                @if (trabajo.estado === 'aceptada') {
+                    <a
+                        class="boton-entregar"
+                        [routerLink]="['/peer-to-peer/entregar', trabajo.id]">
+
+                        <i class="pi pi-pencil"></i>
+                        Elaborar reseña
+
+                    </a>
+                }
+
+            </div>
+
+        </article>
+
+    } @empty {
+
+        <div class="vacio">
+            <i class="pi pi-inbox"></i>
+            <h3>No tienes trabajos asignados</h3>
+            <p>Acepta una solicitud para comenzar a ofrecer retroalimentación.</p>
+
+            <a routerLink="/peer-to-peer">
+                Explorar solicitudes
+            </a>
+        </div>
+
+    }
+
+</section>

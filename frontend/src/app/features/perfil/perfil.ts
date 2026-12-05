@@ -1,9 +1,32 @@
-import { Component } from '@angular/core';
+import { Component, inject, computed } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { SesionService } from '../../core/services/sesion.service';
 
 @Component({
-  imports: [],
-  selector: 'app-perfil',
-  styleUrl: './perfil.less',
-  templateUrl: './perfil.html',
+    selector: 'app-perfil',
+    imports: [RouterLink],
+    templateUrl: './perfil.html',
+    styleUrl: './perfil.less'
 })
-export class Perfil {}
+export class Perfil {
+
+    private sesion = inject(SesionService);
+    private router = inject(Router);
+
+    usuario = this.sesion.usuarioActual;
+
+    saldo = this.sesion.saldo;
+
+    inicial = computed(
+        () => this.usuario()?.nombre.charAt(0).toUpperCase() ?? ''
+    );
+
+    cerrarSesion(): void {
+
+        this.sesion.cerrarSesion();
+
+        this.router.navigate(['/sesion']);
+
+    }
+
+}

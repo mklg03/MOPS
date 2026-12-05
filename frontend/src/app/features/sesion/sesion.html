@@ -1,1 +1,131 @@
-<p>sesion works!</p>
+<main class="pagina-sesion">
+
+    <section class="presentacion">
+
+        <div class="logo">
+            <span class="rojo">M</span>
+            <span class="amarillo">O</span>
+            <span class="azul">P</span>
+            <span class="verde">S</span>
+        </div>
+
+        <h1>El arte crece cuando se comparte.</h1>
+
+        <p>
+            Publica tus obras, descubre nuevas perspectivas
+            y forma parte de una comunidad creativa.
+        </p>
+
+        <div class="beneficios">
+
+            <div>
+                <i class="pi pi-image"></i>
+                <span>Comparte tus creaciones</span>
+            </div>
+
+            <div>
+                <i class="pi pi-comments"></i>
+                <span>Intercambia retroalimentación</span>
+            </div>
+
+            <div>
+                <i class="pi pi-chart-bar"></i>
+                <span>Comprende nuevas perspectivas</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>
+            {{ esRegistro() ? 'Crea tu cuenta' : '¡Bienvenido!' }}
+        </h2>
+
+        <p class="subtitulo">
+            {{
+                esRegistro()
+                    ? 'Comienza a compartir tu creatividad.'
+                    : 'Continúa explorando tu mundo creativo.'
+            }}
+        </p>
+
+        <form (ngSubmit)="continuar()">
+
+            @if (esRegistro()) {
+
+                <label for="nombre">Nombre</label>
+
+                <div class="campo">
+                    <i class="pi pi-user"></i>
+
+                    <input
+                        id="nombre"
+                        name="nombre"
+                        type="text"
+                        placeholder="Tu nombre"
+                        [ngModel]="nombre()"
+                        (ngModelChange)="nombre.set($event)"
+                        required>
+                </div>
+
+            }
+
+            <label for="correo">Correo electrónico</label>
+
+            <div class="campo">
+                <i class="pi pi-envelope"></i>
+
+                <input
+                    id="correo"
+                    name="correo"
+                    type="email"
+                    placeholder="correo@ejemplo.com"
+                    [ngModel]="correo()"
+                    (ngModelChange)="correo.set($event)"
+                    required>
+            </div>
+
+            @if (error()) {
+                <p class="error">{{ error() }}</p>
+            }
+
+            <button
+                class="continuar"
+                type="submit"
+                [disabled]="!puedeContinuar()">
+
+                {{ esRegistro() ? 'Crear cuenta' : 'Iniciar sesión' }}
+
+                <i class="pi pi-arrow-right"></i>
+
+            </button>
+
+        </form>
+
+        <div class="alternativa">
+
+            <span>
+                {{
+                    esRegistro()
+                        ? '¿Ya tienes una cuenta?'
+                        : '¿Todavía no tienes una cuenta?'
+                }}
+            </span>
+
+            <button type="button" (click)="cambiarModo()">
+
+                {{ esRegistro() ? 'Inicia sesión' : 'Regístrate' }}
+
+            </button>
+
+        </div>
+
+        <p class="aviso">
+            Modo de demostración
+        </p>
+
+    </section>
+
+</main>

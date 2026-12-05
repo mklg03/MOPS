@@ -1,1 +1,129 @@
-<p>mis-solicitudes works!</p>
+<section class="mis-solicitudes">
+
+    <div class="encabezado">
+        <h2>Mis solicitudes</h2>
+        <p>Consulta y realiza el seguimiento de tus solicitudes de retroalimentación.</p>
+    </div>
+
+    <div class="estadisticas">
+
+        <div class="indicador azul">
+            <i class="pi pi-list"></i>
+            <strong>{{ disponibles() }}</strong>
+            <span>Disponibles</span>
+        </div>
+
+        <div class="indicador amarillo">
+            <i class="pi pi-clock"></i>
+            <strong>{{ enProgreso() }}</strong>
+            <span>En progreso</span>
+        </div>
+
+        <div class="indicador naranja">
+            <i class="pi pi-envelope"></i>
+            <strong>{{ entregadas() }}</strong>
+            <span>Entregadas</span>
+        </div>
+
+        <div class="indicador verde">
+            <i class="pi pi-check-circle"></i>
+            <strong>{{ completadas() }}</strong>
+            <span>Completadas</span>
+        </div>
+
+    </div>
+
+    @for (solicitud of solicitudes(); track solicitud.id) {
+
+        <article class="tarjeta">
+
+            <div class="tarjeta-encabezado">
+
+                <div>
+                    <h3>{{ solicitud.titulo }}</h3>
+                    <p>{{ solicitud.descripcion }}</p>
+                </div>
+
+                <div class="recompensa">
+                    <i class="pi pi-wallet"></i>
+                    <strong>{{ solicitud.recompensa }}</strong>
+                    <span>Créditos</span>
+                </div>
+
+            </div>
+
+            <div class="aspectos">
+                @for (aspecto of solicitud.aspectos; track aspecto) {
+                    <span>{{ aspecto }}</span>
+                }
+            </div>
+
+            <div class="tarjeta-pie">
+
+                <span class="estado" [class]="solicitud.estado">
+
+                    @switch (solicitud.estado) {
+
+                        @case ('disponible') {
+                            Disponible
+                        }
+
+                        @case ('aceptada') {
+                            En progreso
+                        }
+
+                        @case ('entregada') {
+                            Pendiente de confirmación
+                        }
+
+                        @case ('completada') {
+                            Completada
+                        }
+
+                    }
+
+                </span>
+
+                @if (
+                    solicitud.estado === 'entregada' ||
+                    solicitud.estado === 'completada'
+                ) {
+
+                    <a
+                        class="boton"
+                        routerLink="/peer-to-peer/resenas-recibidas">
+
+                        <i class="pi pi-comment"></i>
+                        Consultar reseñas
+
+                    </a>
+
+                }
+
+            </div>
+
+        </article>
+
+    } @empty {
+
+        <div class="vacio">
+
+            <i class="pi pi-inbox"></i>
+
+            <h3>No tienes solicitudes publicadas</h3>
+
+            <p>Solicita retroalimentación para conocer otras perspectivas sobre tus obras.</p>
+
+            <a
+                class="boton"
+                routerLink="/peer-to-peer/crear-solicitud">
+
+                Crear solicitud
+
+            </a>
+
+        </div>
+
+    }
+
+</section>
