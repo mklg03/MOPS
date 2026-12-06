@@ -1,1 +1,242 @@
-<p>crear-solicitud works!</p>
+<section class="crear-solicitud">
+
+    <a routerLink="/peer-to-peer/mis-solicitudes" class="volver">
+        <i class="pi pi-arrow-left"></i>
+        Volver a mis solicitudes
+    </a>
+
+    <header class="encabezado">
+        <h2>Solicitar retroalimentación</h2>
+        <p>Recibe nuevas perspectivas sobre tus creaciones.</p>
+    </header>
+
+    <form (ngSubmit)="crear()">
+
+        <section class="bloque">
+
+            <h3>1. Selecciona una de tus obras</h3>
+
+            <p>¿Sobre cuál de tus obras deseas recibir retroalimentación?</p>
+
+            <div class="obras">
+
+                @for (obra of obras(); track obra.id) {
+
+                    <button
+                        type="button"
+                        class="obra"
+                        [class.seleccionada]="obraId() === obra.id"
+                        (click)="obraId.set(obra.id)">
+
+                       <div class="imagen">
+
+    @if (obra.imagen) {
+
+        <img
+            [src]="obra.imagen"
+            [alt]="obra.titulo"
+            (error)="ocultarImagen($event)"
+        />
+
+    }
+
+    <i class="pi pi-image"></i>
+
+</div>
+
+                        <div class="obra-info">
+
+                            <strong>{{ obra.titulo }}</strong>
+
+                            @if (obraId() === obra.id) {
+                                <i class="pi pi-check-circle"></i>
+                            }
+
+                        </div>
+
+                    </button>
+
+                } @empty {
+
+                    <div class="sin-obras">
+
+                        <i class="pi pi-images"></i>
+
+                      <p>Todavía no tienes obras almacenadas.</p>
+
+                        <a routerLink="/publicar">
+                            Almacenar una obra
+                        </a>
+
+                    </div>
+
+                }
+
+            </div>
+
+        </section>
+
+        <section class="bloque">
+
+            <h3>2. Describe tu solicitud</h3>
+
+            <p>Explica qué deseas mejorar o conocer sobre tu obra.</p>
+
+            <textarea
+                name="descripcion"
+                rows="5"
+                placeholder="Me gustaría recibir recomendaciones sobre..."
+                [ngModel]="descripcion()"
+                (ngModelChange)="descripcion.set($event)">
+            </textarea>
+
+            <small class="contador">
+                {{ descripcion().trim().length }} caracteres.
+                Mínimo 20.
+            </small>
+
+        </section>
+
+        <section class="bloque">
+
+            <h3>3. Aspectos a evaluar</h3>
+
+            <p>Selecciona entre uno y tres aspectos de tu obra.</p>
+
+            <div class="aspectos">
+
+                @for (aspecto of aspectosDisponibles; track aspecto) {
+
+                    <button
+                        type="button"
+                        class="aspecto"
+                        [class.seleccionado]="aspectosSeleccionados().includes(aspecto)"
+                        [disabled]="recompensa() >= 3 && !aspectosSeleccionados().includes(aspecto)"
+                        (click)="alternarAspecto(aspecto)">
+
+                        @if (aspectosSeleccionados().includes(aspecto)) {
+                            <i class="pi pi-check"></i>
+                        }
+
+                        {{ aspecto }}
+
+                    </button>
+
+                }
+
+            </div>
+
+            <small class="contador">
+                {{ recompensa() }} de 3 aspectos seleccionados.
+            </small>
+
+        </section>
+
+      <section class="resumen">
+
+    <div class="resumen-info">
+
+        <i class="pi pi-wallet"></i>
+
+        <div>
+
+            <h3>Resumen de créditos</h3>
+
+            <p>Un crédito por cada aspecto seleccionado.</p>
+
+        </div>
+
+    </div>
+
+    <div class="resumen-economico">
+
+        <div class="fila-saldo">
+
+            <span>Saldo disponible</span>
+
+            <strong>{{ saldoDisponible() }} créditos</strong>
+
+        </div>
+
+        <div class="fila-saldo">
+
+            <span>Recompensa de la solicitud</span>
+
+            <strong>-{{ recompensa() }} créditos</strong>
+
+        </div>
+
+        <div class="fila-saldo saldo-final"
+            [class.insuficiente]="!saldoSuficiente()">
+
+            <span>Saldo restante</span>
+
+            <strong>{{ saldoRestante() }} créditos</strong>
+
+        </div>
+
+    </div>
+
+    @if (!saldoSuficiente()) {
+
+        <div class="aviso-creditos insuficientes">
+
+            <i class="pi pi-exclamation-circle"></i>
+
+            <span>
+
+                No tienes suficientes créditos.
+                Te faltan {{ recompensa() - saldoDisponible() }}.
+
+            </span>
+
+        </div>
+
+    } @else if (recompensa() > 0) {
+
+        <div class="aviso-creditos">
+
+            <i class="pi pi-lock"></i>
+
+            <span>
+
+                Los créditos quedarán reservados hasta que
+                confirmes la recepción de la reseña.
+
+            </span>
+
+        </div>
+
+    }
+
+</section>
+
+        @if (error()) {
+            <p class="error">{{ error() }}</p>
+        }
+
+        <div class="acciones">
+
+            <a
+                routerLink="/peer-to-peer/mis-solicitudes"
+                class="cancelar">
+
+                Cancelar
+
+            </a>
+
+            <button
+                type="submit"
+                class="boton-crear"
+                [disabled]="!puedeCrear()">
+
+                <i class="pi pi-check"></i>
+                Crear solicitud
+
+            </button>
+
+        </div>
+
+    </form>
+
+</section>

@@ -1,1 +1,148 @@
-<p>explorar works!</p>
+<section class="explorar">
+
+    <header class="encabezado">
+
+        <h1>Explorar</h1>
+
+        <p>
+            Descubre nuevas perspectivas, estilos y creaciones.
+        </p>
+
+    </header>
+
+    <section class="panel-filtros">
+
+        <div class="buscador">
+
+            <i class="pi pi-search"></i>
+
+            <input
+                type="search"
+                aria-label="Buscar obras"
+                placeholder="Buscar obras, artistas o etiquetas..."
+                [ngModel]="busqueda()"
+                (ngModelChange)="busqueda.set($event)"
+            />
+
+            @if (busqueda()) {
+
+                <button
+                    type="button"
+                    aria-label="Limpiar búsqueda"
+                    (click)="busqueda.set('')">
+
+                    <i class="pi pi-times"></i>
+
+                </button>
+
+            }
+
+        </div>
+
+        <div class="categorias">
+
+            @for (opcion of categorias; track opcion) {
+
+                <button
+                    type="button"
+                    [class.activa]="categoria() === opcion"
+                    (click)="categoria.set(opcion)">
+
+                    {{ opcion }}
+
+                </button>
+
+            }
+
+        </div>
+
+    </section>
+
+    <div class="barra-resultados">
+
+        <div class="cantidad">
+
+            <strong>{{ totalResultados() }}</strong>
+
+            {{ totalResultados() === 1
+                ? 'obra encontrada'
+                : 'obras encontradas' }}
+
+        </div>
+
+        <div class="controles">
+
+            <button
+                type="button"
+                class="limpiar"
+                (click)="limpiarFiltros()">
+
+                <i class="pi pi-filter-slash"></i>
+
+                Limpiar filtros
+
+            </button>
+
+            <div class="orden">
+
+                <label for="orden">Ordenar por:</label>
+
+                <select
+                    id="orden"
+                    [ngModel]="orden()"
+                    (ngModelChange)="orden.set($event)">
+
+                    <option value="recientes">
+                        Más recientes
+                    </option>
+
+                    <option value="vistas">
+                        Más vistas
+                    </option>
+
+                    <option value="descargas">
+                        Más descargadas
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="galeria">
+
+        @for (obra of obras(); track obra.id) {
+
+            <app-tarjeta-obra [obra]="obra" />
+
+        } @empty {
+
+            <div class="vacio">
+
+                <i class="pi pi-search"></i>
+
+                <h2>No encontramos obras</h2>
+
+                <p>
+                    Intenta utilizar otras palabras
+                    o modificar los filtros.
+                </p>
+
+                <button
+                    type="button"
+                    (click)="limpiarFiltros()">
+
+                    Limpiar filtros
+
+                </button>
+
+            </div>
+
+        }
+
+    </div>
+
+</section>

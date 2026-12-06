@@ -1,9 +1,38 @@
-import { Component } from '@angular/core';
+import { Component, inject, computed } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+import { SesionService } from '../../core/services/sesion.service';
+import { ObrasService } from '../../core/services/obras.service';
+
+import { TarjetaObra } from '../../shared/components/tarjeta-obra/tarjeta-obra';
 
 @Component({
-  imports: [],
-  selector: 'app-inicio',
-  styleUrl: './inicio.less',
-  templateUrl: './inicio.html',
+    selector: 'app-inicio',
+    imports: [RouterLink, TarjetaObra],
+    templateUrl: './inicio.html',
+    styleUrl: './inicio.less'
 })
-export class Inicio {}
+export class Inicio {
+
+    private sesion = inject(SesionService);
+    private servicioObras = inject(ObrasService);
+
+    nombre = computed(() =>
+        this.sesion.usuarioActual()?.nombre.split(' ')[0]
+        ?? 'Artista'
+    );
+
+    obrasRecientes = computed(() =>
+
+        [...this.servicioObras.obtenerObrasPublicas()]
+            .sort((a, b) =>
+                new Date(b.fechaPublicacion).getTime() -
+                new Date(a.fechaPublicacion).getTime()
+            )
+            .slice(0, 8)
+
+    );
+
+  
+
+}

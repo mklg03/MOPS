@@ -1,0 +1,92 @@
+<article class="tarjeta">
+
+    <a
+        class="imagen"
+        [routerLink]="['/obra', obra().id]">
+
+        @if (obra().imagen && !imagenError()) {
+
+            <img
+                [src]="obra().imagen"
+                [alt]="obra().titulo"
+                (error)="imagenError.set(true)"
+                loading="lazy"
+            />
+
+        } @else {
+
+            <div class="sin-imagen">
+
+                <i class="pi pi-image"></i>
+
+            </div>
+
+        }
+
+    </a>
+
+    <div class="informacion">
+
+        <div class="encabezado">
+
+            <span class="categoria">
+                {{ obra().categoria }}
+            </span>
+
+            @if (mostrarVisibilidad()) {
+
+                <span
+                    class="visibilidad"
+                    [class.privada]="obra().visibilidad === 'privada'"
+                    [class.publica]="obra().visibilidad === 'publica'">
+
+                    <i [class]="obra().visibilidad === 'privada'
+                        ? 'pi pi-lock'
+                        : 'pi pi-globe'">
+                    </i>
+
+                    {{ obra().visibilidad === 'privada'
+                        ? 'Privada'
+                        : 'Pública' }}
+
+                </span>
+
+            }
+
+        </div>
+
+        <a
+            class="titulo"
+            [routerLink]="['/obra', obra().id]">
+
+            {{ obra().titulo }}
+
+        </a>
+
+        <p class="autor">
+            {{ obra().autorNombre }}
+        </p>
+
+        <div class="estadisticas">
+
+            <span title="Visualizaciones">
+
+                <i class="pi pi-eye"></i>
+
+                {{ obra().visualizaciones }}
+
+            </span>
+
+            <span title="Descargas">
+
+                <i class="pi pi-download"></i>
+
+                {{ obra().descargas }}
+
+            </span>
+
+        </div>
+
+    </div>
+
+</article>

@@ -11,6 +11,7 @@
         font-family: var(--fuente-titulo);
         font-weight: 400;
         font-size: 26px;
+        margin: 0;
     }
 }
 
@@ -19,6 +20,7 @@
     flex-direction: column;
     gap: 16px;
     padding: 24px;
+
     background: var(--superficie);
     border: 2px solid var(--borde);
     border-radius: 12px;
@@ -30,17 +32,99 @@
     justify-content: space-between;
     align-items: flex-start;
     gap: 16px;
+}
+
+.identificacion {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex: 1;
+    min-width: 0;
+}
+
+.miniatura {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: 140px;
+    height: 110px;
+    flex-shrink: 0;
+
+    box-sizing: border-box;
+    overflow: hidden;
+
+    background: var(--fondo);
+    border: 2px solid var(--borde);
+    border-radius: 10px;
+
+    img {
+        position: absolute;
+        inset: 0;
+
+        width: 100%;
+        height: 100%;
+
+        object-fit: contain;
+        z-index: 1;
+    }
+
+    i {
+        font-size: 30px;
+        color: var(--texto-secundario);
+    }
+
+    small {
+        font-size: 11px;
+        font-weight: 700;
+        text-align: center;
+        color: var(--texto-secundario);
+    }
+}
+
+.datos-obra {
+    min-width: 0;
 
     h3 {
-        font-size: 22px;
-        font-weight: 800;
+        margin: 0;
+        font-family: var(--fuente-titulo);
+        font-size: 24px;
+        font-weight: 400;
+        overflow-wrap: anywhere;
     }
 }
 
 .autor {
-    margin-top: 5px;
+    margin: 6px 0 12px;
     color: var(--texto-secundario);
     font-size: 14px;
+}
+
+.visibilidad {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 5px 10px;
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    &.publica {
+        background: #E1EBDD;
+        color: #42633E;
+    }
+
+    &.privada {
+        background: var(--fondo);
+        color: var(--texto-secundario);
+        border: 1px solid var(--borde);
+    }
 }
 
 .recompensa {
@@ -49,8 +133,10 @@
     align-items: center;
     flex-shrink: 0;
     gap: 4px;
+
     min-width: 90px;
     padding: 12px;
+
     background: #EAD8A3;
     border: 2px solid var(--borde);
     border-radius: 10px;
@@ -72,7 +158,9 @@
 }
 
 .descripcion {
+    margin: 0;
     line-height: 1.6;
+    overflow-wrap: anywhere;
 }
 
 .tarjeta h4 {
@@ -88,6 +176,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+
     list-style: none;
     padding: 0;
     margin: 0;
@@ -114,13 +203,18 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
+
     padding: 12px 18px;
+
     border: 2px solid var(--borde);
     border-radius: 9px;
+
     background: var(--azul);
     color: white;
+
     font-weight: 800;
     box-shadow: 3px 4px 0 var(--borde);
+
     transition: transform .15s, box-shadow .15s;
 
     &:hover {
@@ -138,17 +232,40 @@
     padding: 40px;
     text-align: center;
     color: var(--texto-secundario);
+
+    background: var(--superficie);
     border: 2px dashed #D9D1C1;
     border-radius: 12px;
+
+    i {
+        font-size: 45px;
+        color: var(--azul);
+    }
+
+    h3 {
+        font-family: var(--fuente-titulo);
+        color: var(--texto);
+        font-weight: 400;
+    }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
+
     .tarjeta {
         padding: 16px;
     }
 
-    .tarjeta-encabezado h3 {
-        font-size: 18px;
+    .identificacion {
+        gap: 12px;
+    }
+
+    .miniatura {
+        width: 90px;
+        height: 90px;
+    }
+
+    .datos-obra h3 {
+        font-size: 20px;
     }
 
     .recompensa {
@@ -159,4 +276,18 @@
     .boton-ver {
         width: 100%;
     }
+}
+
+@media (max-width: 450px) {
+
+    .identificacion {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .miniatura {
+        width: 100%;
+        height: 120px;
+    }
+
 }

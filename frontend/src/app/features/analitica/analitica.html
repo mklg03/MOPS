@@ -1,1 +1,788 @@
-<p>analitica works!</p>
+<section class="analitica">
+
+    <header class="encabezado">
+
+        <h2>Analítica</h2>
+
+        <p>
+            Explora las percepciones y la retroalimentación
+            recibida sobre tus obras.
+        </p>
+
+    </header>
+
+    @if (obraSeleccionada(); as obra) {
+
+        <button
+            type="button"
+            class="volver"
+            (click)="cambiarObra()">
+
+            <i class="pi pi-arrow-left"></i>
+
+            Cambiar obra
+
+        </button>
+
+        <section class="obra-seleccionada">
+
+            <div class="vista-previa">
+
+                @if (obra.imagen && !imagenError()) {
+
+                    <img
+                        [src]="obra.imagen"
+                        [alt]="obra.titulo"
+                        (error)="imagenError.set(true)" />
+
+                } @else {
+
+                    <i class="pi pi-image"></i>
+
+                }
+
+            </div>
+
+            <div class="informacion-obra">
+
+                <span class="categoria">
+                    {{ obra.categoria }}
+                </span>
+
+                <h3>{{ obra.titulo }}</h3>
+
+                <p>{{ obra.descripcion }}</p>
+
+                <span
+                    class="visibilidad"
+                    [class.privada]="obra.visibilidad === 'privada'">
+
+                    <i
+                        [class]="obra.visibilidad === 'privada'
+                            ? 'pi pi-lock'
+                            : 'pi pi-globe'">
+                    </i>
+
+                    {{ obra.visibilidad === 'privada'
+                        ? 'Obra privada'
+                        : 'Obra pública' }}
+
+                </span>
+
+                <a
+                    class="enlace-obra"
+                    [routerLink]="['/obra', obra.id]">
+
+                    Consultar obra
+
+                    <i class="pi pi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </section>
+
+      <section class="estadisticas">
+
+    <article class="indicador azul">
+
+        <i class="pi pi-eye"></i>
+
+        <strong>{{ visualizaciones() }}</strong>
+
+        <span>Visualizaciones</span>
+
+    </article>
+
+    <article class="indicador verde">
+
+        <i class="pi pi-download"></i>
+
+        <strong>{{ descargas() }}</strong>
+
+        <span>Descargas</span>
+
+    </article>
+
+    <article class="indicador naranja">
+
+        <i class="pi pi-comments"></i>
+
+        <strong>{{ totalResenas() }}</strong>
+
+        <span>Reseñas recibidas</span>
+
+    </article>
+
+    <article class="indicador amarillo">
+
+        <i class="pi pi-star"></i>
+
+        <strong>{{ totalValoraciones() }}</strong>
+
+        <span>Valoraciones individuales</span>
+
+    </article>
+
+    <article class="indicador verde">
+
+        <i class="pi pi-check-circle"></i>
+
+        <strong>{{ solicitudesCompletadas() }}</strong>
+
+        <span>Evaluaciones confirmadas</span>
+
+    </article>
+
+    <article class="indicador azul">
+
+        <i class="pi pi-tags"></i>
+
+        <strong>{{ totalAspectos() }}</strong>
+
+        <span>Aspectos evaluados</span>
+
+    </article>
+
+</section>
+
+       <section class="panel">
+
+    <div class="panel-encabezado">
+
+        <i class="pi pi-chart-bar"></i>
+
+        <div>
+
+            <h3>Valoración promedio por aspecto</h3>
+
+            <p>
+                Consulta cómo han sido valoradas las
+                diferentes características de tu obra.
+            </p>
+
+        </div>
+
+    </div>
+
+    @if (aspectosEvaluados().length > 0) {
+
+        <div class="grafico-barras">
+
+            @for (
+                aspecto of aspectosEvaluados();
+                track aspecto.aspecto
+            ) {
+
+                <div class="barra">
+
+                    <div class="barra-informacion">
+
+                        <strong>{{ aspecto.aspecto }}</strong>
+
+                        <span class="promedio">
+
+                            {{ aspecto.promedio | number:'1.1-2' }}/5
+
+                        </span>
+
+                    </div>
+
+                    <div
+                        class="barra-fondo"
+                        role="meter"
+                        [attr.aria-label]="aspecto.aspecto"
+                        aria-valuemin="0"
+                        aria-valuemax="5"
+                        [attr.aria-valuenow]="aspecto.promedio">
+
+                        <div
+                            class="barra-valor"
+                            [style.width.%]="aspecto.promedio / 5 * 100">
+
+                        </div>
+
+                    </div>
+
+                    <div class="barra-detalles">
+
+                        <span>
+
+                            {{ aspecto.cantidad }}
+
+                            {{ aspecto.cantidad === 1
+                                ? 'valoración'
+                                : 'valoraciones' }}
+
+                        </span>
+
+                        <span>
+
+                            Mínima: {{ aspecto.minimo }}
+                            · Máxima: {{ aspecto.maximo }}
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            }
+
+            <div class="eje-puntuaciones">
+
+                @for (nivel of [0, 1, 2, 3, 4, 5]; track nivel) {
+
+                    <span>{{ nivel }}</span>
+
+                }
+
+            </div>
+
+        </div>
+
+        <p class="nota">
+
+            <i class="pi pi-info-circle"></i>
+
+            Cada promedio se calcula únicamente a partir
+            de las puntuaciones recibidas para ese aspecto.
+            La cantidad de valoraciones puede variar
+            entre aspectos.
+
+        </p>
+
+    } @else {
+
+        <div class="vacio">
+
+            <i class="pi pi-chart-bar"></i>
+
+            <h4>No hay puntuaciones registradas</h4>
+
+            <p>
+                Las estadísticas cuantitativas aparecerán
+                cuando esta obra reciba valoraciones numéricas.
+            </p>
+
+        </div>
+
+    }
+
+</section>
+
+<section class="panel">
+
+    <div class="panel-encabezado">
+
+        <i class="pi pi-chart-bar"></i>
+
+        <div>
+
+            <h3>Distribución de puntuaciones</h3>
+
+            <p>
+                Explora la diversidad de valoraciones
+                recibidas para cada aspecto.
+            </p>
+
+        </div>
+
+    </div>
+
+    @if (aspectosEvaluados().length > 0) {
+
+        <div class="selector-aspecto">
+
+            <label for="aspecto">
+
+                Aspecto a consultar
+
+            </label>
+
+            <select
+                id="aspecto"
+                [value]="aspectoSeleccionado()"
+                (change)="seleccionarAspecto($any($event.target).value)">
+
+                <option value="" disabled>
+
+                    Selecciona un aspecto
+
+                </option>
+
+                @for (
+                    aspecto of aspectosEvaluados();
+                    track aspecto.aspecto
+                ) {
+
+                    <option [value]="aspecto.aspecto">
+
+                        {{ aspecto.aspecto }}
+
+                    </option>
+
+                }
+
+            </select>
+
+        </div>
+
+        @if (estadisticaSeleccionada(); as datos) {
+
+            <div class="resumen-distribucion">
+
+                <article>
+
+                    <span>Puntuación promedio</span>
+
+                    <strong>
+
+                        {{ datos.promedio | number:'1.1-2' }}/5
+
+                    </strong>
+
+                </article>
+
+                <article>
+
+                    <span>Valoraciones recibidas</span>
+
+                    <strong>{{ datos.cantidad }}</strong>
+
+                </article>
+
+                <article>
+
+                    <span>Puntuación mínima</span>
+
+                    <strong>{{ datos.minimo }}/5</strong>
+
+                </article>
+
+                <article>
+
+                    <span>Puntuación máxima</span>
+
+                    <strong>{{ datos.maximo }}/5</strong>
+
+                </article>
+
+            </div>
+
+            <div class="distribucion">
+
+                @for (
+                    elemento of distribucionPuntuaciones();
+                    track elemento.nivel
+                ) {
+
+                    <div class="fila-distribucion">
+
+                        <div class="nivel">
+
+                            <strong>{{ elemento.nivel }}</strong>
+
+                            <i class="pi pi-star-fill"></i>
+
+                        </div>
+
+                        <div
+                            class="distribucion-fondo"
+                            role="meter"
+                            [attr.aria-label]="elemento.nivel + ' estrellas'"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            [attr.aria-valuenow]="elemento.porcentaje">
+
+                            <div
+                                class="distribucion-valor"
+                                [style.width.%]="elemento.porcentaje">
+
+                            </div>
+
+                        </div>
+
+                        <span class="cantidad-distribucion">
+
+                            {{ elemento.cantidad }}
+
+                            ({{ elemento.porcentaje | number:'1.0-1' }}%)
+
+                        </span>
+
+                    </div>
+
+                }
+
+            </div>
+
+            <p class="nota">
+
+                <i class="pi pi-info-circle"></i>
+
+                Los porcentajes representan la proporción
+                de puntuaciones recibidas en cada nivel
+                para el aspecto seleccionado.
+
+            </p>
+
+        } @else {
+
+            <div class="vacio">
+
+                <i class="pi pi-chart-bar"></i>
+
+                <h4>Selecciona un aspecto</h4>
+
+                <p>
+                    Consulta cómo se distribuyen las
+                    puntuaciones asignadas por los evaluadores.
+                </p>
+
+            </div>
+
+        }
+
+    } @else {
+
+        <div class="vacio">
+
+            <i class="pi pi-star"></i>
+
+            <h4>No hay valoraciones disponibles</h4>
+
+        </div>
+
+    }
+
+</section>
+
+<section class="panel">
+
+    <div class="panel-encabezado">
+
+        <i class="pi pi-chart-line"></i>
+
+        <div>
+
+            <h3>Perfil de valoración de la obra</h3>
+
+            <p>
+                Representación gráfica de las puntuaciones
+                promedio de los aspectos evaluados.
+            </p>
+
+        </div>
+
+    </div>
+
+    @if (totalAspectos() >= 3) {
+
+        <div class="contenedor-radar">
+
+            <svg
+                class="grafico-radar"
+                viewBox="0 0 440 440"
+                role="img"
+                aria-label="Gráfico radial de valoraciones">
+
+                @for (nivel of niveles; track nivel) {
+
+                    <polygon
+                        class="radar-rejilla"
+                        [attr.points]="obtenerPoligonoRadar(nivel)">
+                    </polygon>
+
+                }
+
+                @for (eje of ejesRadar(); track eje.aspecto) {
+
+                    <line
+                        class="radar-eje"
+                        [attr.x1]="centroRadar"
+                        [attr.y1]="centroRadar"
+                        [attr.x2]="eje.x"
+                        [attr.y2]="eje.y">
+                    </line>
+
+                }
+
+                <polygon
+                    class="radar-area"
+                    [attr.points]="poligonoValoraciones()">
+                </polygon>
+
+                @for (punto of puntosRadar(); track punto.aspecto) {
+
+                    <circle
+                        class="radar-punto"
+                        [attr.cx]="punto.puntoX"
+                        [attr.cy]="punto.puntoY"
+                        r="5">
+
+                        <title>
+                            {{ punto.aspecto }}:
+                            {{ punto.promedio | number:'1.1-2' }}/5
+                        </title>
+
+                    </circle>
+
+                }
+
+                @for (eje of ejesRadar(); track eje.aspecto) {
+
+                    <text
+                        class="radar-etiqueta"
+                        [attr.x]="eje.etiquetaX"
+                        [attr.y]="eje.etiquetaY"
+                        text-anchor="middle"
+                        dominant-baseline="middle">
+
+                        {{ eje.aspecto }}
+
+                    </text>
+
+                }
+
+                @for (nivel of niveles; track nivel) {
+
+                    <text
+                        class="radar-nivel"
+                        [attr.x]="centroRadar + 8"
+                        [attr.y]="centroRadar - radioRadar * nivel / 5">
+
+                        {{ nivel }}
+
+                    </text>
+
+                }
+
+            </svg>
+
+            <div class="leyenda-radar">
+
+                @for (eje of ejesRadar(); track eje.aspecto) {
+
+                    <div class="leyenda-aspecto">
+
+                        <div>
+
+                            <strong>{{ eje.aspecto }}</strong>
+
+                            <small>
+
+                                {{ eje.cantidad }}
+
+                                {{ eje.cantidad === 1
+                                    ? 'valoración'
+                                    : 'valoraciones' }}
+
+                            </small>
+
+                        </div>
+
+                        <span>
+
+                            {{ eje.promedio | number:'1.1-2' }}/5
+
+                        </span>
+
+                    </div>
+
+                }
+
+            </div>
+
+        </div>
+
+        <p class="nota">
+
+            <i class="pi pi-info-circle"></i>
+
+            El gráfico representa las percepciones
+            de los evaluadores sobre los aspectos
+            valorados de la obra.
+
+        </p>
+
+    } @else {
+
+        <div class="vacio">
+
+            <i class="pi pi-chart-line"></i>
+
+            <h4>Aspectos insuficientes</h4>
+
+            <p>
+                Se necesitan al menos tres aspectos
+                diferentes evaluados para generar
+                el gráfico radial.
+            </p>
+
+            <span class="contador-resenas">
+
+                {{ totalAspectos() }} de 3 aspectos requeridos
+
+            </span>
+
+        </div>
+
+    }
+
+</section>
+        <section class="panel">
+
+            <div class="panel-encabezado">
+
+                <i class="pi pi-sitemap"></i>
+
+                <div>
+
+                    <h3>Análisis semántico</h3>
+
+                    <p>
+                        Identifica similitudes y agrupaciones
+                        en las percepciones sobre tu obra.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="vacio">
+
+                <i class="pi pi-chart-scatter"></i>
+
+                <h4>Análisis semántico pendiente</h4>
+
+                <p>
+                    El procesamiento semántico estará disponible
+                    cuando se integre el servicio de análisis.
+                </p>
+
+                <span class="contador-resenas">
+
+                    {{ totalResenas() }}
+                    {{ totalResenas() === 1
+                        ? 'reseña disponible'
+                        : 'reseñas disponibles' }}
+
+                </span>
+
+            </div>
+
+        </section>
+
+    } @else {
+
+        <section class="selector-obras">
+
+            <div class="selector-encabezado">
+
+                <h3>Selecciona una obra</h3>
+
+                <p>
+                    Elige la obra que deseas analizar
+                    para consultar sus estadísticas
+                    y retroalimentación.
+                </p>
+
+            </div>
+
+            <div class="galeria">
+
+                @for (obra of obras(); track obra.id) {
+
+                    <button
+                        type="button"
+                        class="tarjeta-obra"
+                        (click)="seleccionarObra(obra.id)">
+
+                        <div class="miniatura">
+
+                            <i class="pi pi-image"></i>
+
+                            @if (obra.imagen) {
+
+                                <img
+                                    [src]="obra.imagen"
+                                    [alt]="obra.titulo"
+                                    loading="lazy"
+                                    (error)="$any($event.target).hidden = true" />
+
+                            }
+
+                        </div>
+
+                        <div class="tarjeta-informacion">
+
+                            <span class="categoria">
+                                {{ obra.categoria }}
+                            </span>
+
+                            <h4>{{ obra.titulo }}</h4>
+
+                            <span
+                                class="visibilidad"
+                                [class.privada]="obra.visibilidad === 'privada'">
+
+                                <i
+                                    [class]="obra.visibilidad === 'privada'
+                                        ? 'pi pi-lock'
+                                        : 'pi pi-globe'">
+                                </i>
+
+                                {{ obra.visibilidad === 'privada'
+                                    ? 'Privada'
+                                    : 'Pública' }}
+
+                            </span>
+
+                            <div class="analizar">
+
+                                <i class="pi pi-chart-bar"></i>
+
+                                Analizar obra
+
+                                <i class="pi pi-arrow-right"></i>
+
+                            </div>
+
+                        </div>
+
+                    </button>
+
+                } @empty {
+
+                <div class="vacio sin-obras">
+
+    <i class="pi pi-chart-bar"></i>
+
+    <h4>Todavía no tienes obras evaluadas</h4>
+
+    <p>
+        Las obras aparecerán en este módulo cuando
+        hayan recibido al menos una evaluación
+        de otro usuario.
+    </p>
+
+    <a class="boton" routerLink="/mis-obras">
+
+        <i class="pi pi-images"></i>
+
+        Consultar mis obras
+
+    </a>
+
+</div>
+                }
+
+            </div>
+
+        </section>
+
+    }
+
+</section>

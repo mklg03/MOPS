@@ -20,10 +20,9 @@
         color: var(--texto-secundario);
     }
 }
-
 .estadisticas {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 16px;
 }
 
@@ -198,4 +197,197 @@
     .estadisticas {
         grid-template-columns: repeat(2, 1fr);
     }
+}
+
+.indicador.gris {
+    background: #e8e2d6;
+    color: var(--texto-secundario);
+}
+
+.estado.cancelada {
+    background: #e8e2d6;
+    color: var(--texto-secundario);
+}
+
+.tarjeta-cancelada {
+
+    border-style: dashed;
+    box-shadow: none;
+
+    .recompensa {
+        background: var(--fondo);
+        color: var(--texto-secundario);
+    }
+
+}
+
+.recompensa {
+
+    small {
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+}
+
+.boton-cancelar {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 16px;
+
+    background: transparent;
+    border: 2px solid var(--rojo);
+    border-radius: 10px;
+
+    color: var(--rojo);
+    font: inherit;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+        background: var(--rojo);
+        color: white;
+    }
+
+    &:disabled {
+        opacity: .5;
+        cursor: not-allowed;
+    }
+
+}
+
+.confirmacion {
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    padding: 20px;
+
+    background: var(--fondo);
+    border: 2px dashed var(--rojo);
+    border-radius: 12px;
+
+}
+
+.confirmacion-info {
+
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    > i {
+        color: var(--rojo);
+        font-size: 24px;
+        flex-shrink: 0;
+    }
+
+    h4 {
+        margin: 0 0 8px;
+        color: var(--texto);
+        font-size: 18px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
+}
+
+.confirmacion-acciones {
+
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+
+}
+
+.mantener,
+.confirmar-cancelacion {
+
+    padding: 12px 18px;
+    border: 2px solid var(--borde);
+    border-radius: 10px;
+
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+
+}
+
+.mantener {
+    background: var(--superficie);
+    color: var(--texto);
+}
+
+.confirmar-cancelacion {
+    background: var(--rojo);
+    border-color: var(--rojo);
+    color: white;
+}
+
+.mensaje {
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 16px;
+    border-radius: 10px;
+
+    font-weight: 700;
+
+    i {
+        font-size: 20px;
+        flex-shrink: 0;
+    }
+
+    &.exito {
+        background: fade(#668C62, 12%);
+        color: var(--verde);
+    }
+
+    &.error {
+        background: fade(#BC5148, 12%);
+        color: var(--rojo);
+    }
+
+}
+
+@media (max-width: 1100px) {
+
+    .estadisticas {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 800px) {
+
+    .estadisticas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .tarjeta {
+        padding: 16px;
+    }
+
+    .confirmacion-acciones {
+        flex-direction: column;
+    }
+
+    .tarjeta-encabezado {
+        flex-wrap: wrap;
+    }
+
 }

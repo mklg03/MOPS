@@ -1,1 +1,166 @@
-<p>mis-obras works!</p>
+<section class="mis-obras">
+
+    <header class="encabezado">
+
+        <div>
+
+            <h1>Mis obras</h1>
+
+            <p>
+                Tu espacio para crear, desarrollar y compartir.
+            </p>
+
+        </div>
+
+        <a routerLink="/publicar" class="boton-subir">
+
+            <i class="pi pi-plus"></i>
+
+            Subir obra
+
+        </a>
+
+    </header>
+
+    <div class="estadisticas">
+
+        <div class="indicador azul">
+
+            <i class="pi pi-images"></i>
+
+            <div>
+                <strong>{{ totalObras() }}</strong>
+                <span>Total de obras</span>
+            </div>
+
+        </div>
+
+        <div class="indicador verde">
+
+            <i class="pi pi-globe"></i>
+
+            <div>
+                <strong>{{ totalPublicas() }}</strong>
+                <span>Obras públicas</span>
+            </div>
+
+        </div>
+
+        <div class="indicador amarillo">
+
+            <i class="pi pi-lock"></i>
+
+            <div>
+                <strong>{{ totalPrivadas() }}</strong>
+                <span>Obras privadas</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <nav class="filtros">
+
+        <button
+            type="button"
+            [class.activo]="filtro() === 'todas'"
+            (click)="filtro.set('todas')">
+
+            Todas
+
+        </button>
+
+        <button
+            type="button"
+            [class.activo]="filtro() === 'publica'"
+            (click)="filtro.set('publica')">
+
+            <i class="pi pi-globe"></i>
+            Públicas
+
+        </button>
+
+        <button
+            type="button"
+            [class.activo]="filtro() === 'privada'"
+            (click)="filtro.set('privada')">
+
+            <i class="pi pi-lock"></i>
+            Privadas
+
+        </button>
+
+    </nav>
+
+    @if (error()) {
+
+        <p class="error">{{ error() }}</p>
+
+    }
+
+    <div class="galeria">
+
+        @for (obra of obrasFiltradas(); track obra.id) {
+
+            <div class="elemento">
+
+                <app-tarjeta-obra
+                    [obra]="obra"
+                    [mostrarVisibilidad]="true"
+                />
+
+                <div class="administracion">
+
+                    @if (obra.visibilidad === 'privada') {
+
+                        <button
+                            type="button"
+                            (click)="cambiarVisibilidad(obra.id, 'publica')">
+
+                            <i class="pi pi-globe"></i>
+
+                            Hacer pública
+
+                        </button>
+
+                    } @else {
+
+                        <button
+                            type="button"
+                            (click)="cambiarVisibilidad(obra.id, 'privada')">
+
+                            <i class="pi pi-lock"></i>
+
+                            Hacer privada
+
+                        </button>
+
+                    }
+
+                </div>
+
+            </div>
+
+        } @empty {
+
+            <div class="vacio">
+
+                <i class="pi pi-images"></i>
+
+                <h2>No hay obras para mostrar</h2>
+
+                <p>
+                    Sube una nueva creación o cambia el filtro.
+                </p>
+
+                <a routerLink="/publicar">
+                    Subir una obra
+                </a>
+
+            </div>
+
+        }
+
+    </div>
+
+</section>

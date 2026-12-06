@@ -1,12 +1,34 @@
 <section class="resenas">
 
     <div class="encabezado">
+
         <h2>Reseñas recibidas</h2>
-        <p>Consulta las evaluaciones realizadas sobre tus obras.</p>
+
+        <p>
+            Consulta las valoraciones y percepciones
+            de otros usuarios sobre tus obras.
+        </p>
+
     </div>
 
     @if (error()) {
-        <p class="error">{{ error() }}</p>
+
+        <p class="error" role="alert">
+            {{ error() }}
+        </p>
+
+    }
+
+    @if (mensaje()) {
+
+        <div class="mensaje" role="status">
+
+            <i class="pi pi-check-circle"></i>
+
+            {{ mensaje() }}
+
+        </div>
+
     }
 
     @for (resena of resenas(); track resena.id) {
@@ -16,30 +38,116 @@
             <div class="tarjeta-encabezado">
 
                 <div>
+
                     <h3>{{ resena.solicitud?.titulo }}</h3>
 
                     <p>
+
                         Recibida el
                         {{ resena.fechaCreacion | date:'dd/MM/yyyy' }}
+
                     </p>
+
                 </div>
 
                 <div class="icono-resena">
+
                     <i class="pi pi-comment"></i>
+
                 </div>
 
             </div>
 
             <div class="evaluador">
+
                 <i class="pi pi-user"></i>
-                <span>Evaluador: {{ resena.evaluadorId }}</span>
+
+                <span>
+                    Evaluador: {{ resena.evaluadorNombre }}
+                </span>
+
             </div>
 
-            <div class="aspectos">
-                @for (aspecto of resena.aspectos; track aspecto) {
-                    <span>{{ aspecto }}</span>
-                }
+            <section class="valoraciones">
+
+                <div class="valoraciones-encabezado">
+
+                    <h4>Valoración de aspectos</h4>
+
+                    <span>Escala del 1 al 5</span>
+
+                </div>
+
+                <div class="lista-valoraciones">
+
+                    @for (
+                        valoracion of resena.valoraciones;
+                        track valoracion.aspecto
+                    ) {
+
+                        <article class="valoracion">
+
+                            <h5>{{ valoracion.aspecto }}</h5>
+
+                        <div
+    class="estrellas"
+    role="img"
+    [attr.aria-label]="valoracion.puntuacion + ' de 5 estrellas'">
+
+    @for (nivel of niveles; track nivel) {
+
+        <div class="estrella">
+
+            <i
+                class="pi pi-star estrella-base"
+                aria-hidden="true">
+            </i>
+
+            <div
+                class="estrella-relleno"
+                [style.width.%]="obtenerRellenoEstrella(
+                    valoracion.puntuacion,
+                    nivel
+                )">
+
+                <i
+                    class="pi pi-star-fill"
+                    aria-hidden="true">
+                </i>
+
             </div>
+
+        </div>
+
+    }
+
+</div>
+
+                            <div class="resultado">
+
+                                <strong>
+                                    {{ valoracion.puntuacion }}/5
+                                </strong>
+
+                                <span>
+                                    {{ obtenerEtiqueta(valoracion.puntuacion) }}
+                                </span>
+
+                            </div>
+
+                        </article>
+
+                    } @empty {
+
+                        <p class="sin-valoraciones">
+                            Esta reseña no contiene puntuaciones registradas.
+                        </p>
+
+                    }
+
+                </div>
+
+            </section>
 
             <div class="contenido-resena">
 
@@ -49,12 +157,26 @@
 
             </div>
 
+            <div class="enlaces-obra">
+
+                <a [routerLink]="['/obra', resena.obraId]">
+
+                    <i class="pi pi-image"></i>
+
+                    Consultar obra
+
+                </a>
+
+            </div>
+
             <div class="tarjeta-pie">
 
                 @if (resena.solicitud?.estado === 'entregada') {
 
                     <span class="pendiente">
+
                         Pendiente de confirmación
+
                     </span>
 
                     <button
@@ -62,6 +184,7 @@
                         (click)="confirmarRecepcion(resena.solicitudId)">
 
                         <i class="pi pi-check"></i>
+
                         Confirmar recepción
 
                     </button>
@@ -71,8 +194,11 @@
                 ) {
 
                     <span class="completada">
+
                         <i class="pi pi-check-circle"></i>
+
                         Evaluación completada
+
                     </span>
 
                 }
@@ -89,10 +215,15 @@
 
             <h3>Todavía no has recibido reseñas</h3>
 
-            <p>Las evaluaciones entregadas por otros usuarios aparecerán aquí.</p>
+            <p>
+                Las evaluaciones entregadas por otros
+                usuarios aparecerán aquí.
+            </p>
 
             <a routerLink="/peer-to-peer/mis-solicitudes">
+
                 Consultar mis solicitudes
+
             </a>
 
         </div>

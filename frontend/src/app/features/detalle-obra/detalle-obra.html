@@ -1,1 +1,416 @@
-<p>detalle-obra works!</p>
+<section class="detalle-obra">
+
+    <button
+        type="button"
+        class="volver"
+        (click)="volver()">
+
+        <i class="pi pi-arrow-left"></i>
+
+        Volver
+
+    </button>
+
+    @if (obra(); as datos) {
+
+        <div class="estructura">
+
+            <section class="visor">
+
+                @if (datos.imagen && !imagenError()) {
+
+                    <img
+                        [src]="datos.imagen"
+                        [alt]="datos.titulo"
+                        (error)="imagenError.set(true)"
+                    />
+
+                } @else {
+
+                    <div class="sin-imagen">
+
+                        <i class="pi pi-image"></i>
+
+                        <span>Imagen no disponible</span>
+
+                    </div>
+
+                }
+
+            </section>
+
+            <section class="informacion">
+
+               <div class="encabezado">
+
+    <span class="categoria">
+        {{ datos.categoria }}
+    </span>
+
+    @if (esPropietario()) {
+
+        <span
+            class="visibilidad"
+            [class.privada]="datos.visibilidad === 'privada'">
+
+            <i
+                [class]="datos.visibilidad === 'privada'
+                    ? 'pi pi-lock'
+                    : 'pi pi-globe'">
+            </i>
+
+            {{ datos.visibilidad === 'privada'
+                ? 'Obra privada'
+                : 'Obra pública' }}
+
+        </span>
+
+    }
+
+</div>
+
+                <h1>{{ datos.titulo }}</h1>
+
+                <div class="autor">
+
+                    <div class="avatar">
+
+                        {{ datos.autorNombre.charAt(0).toUpperCase() }}
+
+                    </div>
+
+                    <div>
+
+                        <strong>{{ datos.autorNombre }}</strong>
+
+                        <small>
+                            {{ datos.fechaPublicacion | date:'dd/MM/yyyy' }}
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <section class="descripcion">
+
+                    <h3>Sobre la obra</h3>
+
+                    <p>{{ datos.descripcion }}</p>
+
+                </section>
+
+                @if (datos.etiquetas.length > 0) {
+
+                    <div class="etiquetas">
+
+                        @for (etiqueta of datos.etiquetas; track etiqueta) {
+
+                            <span>{{ etiqueta }}</span>
+
+                        }
+
+                    </div>
+
+                }
+
+                <div class="estadisticas">
+
+                    <span>
+
+                        <i class="pi pi-eye"></i>
+
+                        {{ datos.visualizaciones }} vistas
+
+                    </span>
+
+                    <span>
+
+                        <i class="pi pi-download"></i>
+
+                        {{ datos.descargas }} descargas
+
+                    </span>
+
+                </div>
+
+              <div class="acciones">
+
+    @if (esPropietario()) {
+
+        <a
+            class="boton-retroalimentacion"
+            routerLink="/peer-to-peer/crear-solicitud"
+            [queryParams]="{ obraId: datos.id }">
+
+            <i class="pi pi-comments"></i>
+
+            Solicitar retroalimentación
+
+        </a>
+
+        <a
+            class="boton-secundario"
+            routerLink="/mis-obras">
+
+            <i class="pi pi-cog"></i>
+
+            Administrar obra
+
+        </a>
+
+    } @else {
+
+        <button
+            type="button"
+            class="boton-descargar"
+            [disabled]="descargando() || imagenError() || !datos.imagen"
+            (click)="descargar()">
+
+            <i [class]="descargando()
+                ? 'pi pi-spin pi-spinner'
+                : 'pi pi-download'">
+            </i>
+
+            {{ descargando()
+                ? 'Descargando...'
+                : 'Descargar obra' }}
+
+        </button>
+
+    }
+
+</div>
+
+@if (errorDescarga()) {
+
+    <p class="error-descarga">
+        {{ errorDescarga() }}
+    </p>
+
+}
+
+@if (mensajeDescarga()) {
+
+    <p class="mensaje-descarga">
+        {{ mensajeDescarga() }}
+    </p>
+
+}
+
+            </section>
+
+        </div>
+
+        @if (esPropietario()) {
+
+           <section class="retroalimentacion">
+
+    <header class="encabezado-resenas">
+
+        <div>
+
+            <h2>Retroalimentación recibida</h2>
+
+            <p>
+                Consulta las valoraciones y percepciones
+                sobre esta creación.
+            </p>
+
+        </div>
+
+        <span class="cantidad-resenas">
+
+            {{ totalResenas() }}
+            {{ totalResenas() === 1 ? 'reseña' : 'reseñas' }}
+
+        </span>
+
+    </header>
+
+    <div class="resenas">
+
+        @for (resena of resenas(); track resena.id) {
+
+            <article class="resena">
+
+                <div class="resena-encabezado">
+
+                    <div class="evaluador-resena">
+
+                        <div class="avatar-evaluador">
+
+                            <i class="pi pi-user"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                {{ resena.evaluadorNombre }}
+                            </strong>
+
+                            <span>Evaluación entre pares</span>
+
+                        </div>
+
+                    </div>
+
+                    <small>
+
+                        {{ resena.fechaCreacion | date:'dd/MM/yyyy' }}
+
+                    </small>
+
+                </div>
+
+                <section class="valoraciones-resena">
+
+                    <h4>Valoración de aspectos</h4>
+
+                    <div class="lista-valoraciones">
+
+                        @for (
+                            valoracion of resena.valoraciones;
+                            track valoracion.aspecto
+                        ) {
+
+                            <div class="valoracion">
+
+                                <strong>
+                                    {{ valoracion.aspecto }}
+                                </strong>
+
+                                <div class="resultado-valoracion">
+
+                                    <div
+                                        class="estrellas"
+                                        role="img"
+                                        [attr.aria-label]="
+                                            valoracion.puntuacion +
+                                            ' de 5 estrellas'
+                                        ">
+
+                                        @for (
+                                            nivel of niveles;
+                                            track nivel
+                                        ) {
+
+                                            <div class="estrella">
+
+                                                <i
+                                                    class="pi pi-star estrella-base"
+                                                    aria-hidden="true">
+                                                </i>
+
+                                                <div
+                                                    class="estrella-relleno"
+                                                    [style.width.%]="
+                                                        obtenerRellenoEstrella(
+                                                            valoracion.puntuacion,
+                                                            nivel
+                                                        )
+                                                    ">
+
+                                                    <i
+                                                        class="pi pi-star-fill"
+                                                        aria-hidden="true">
+                                                    </i>
+
+                                                </div>
+
+                                            </div>
+
+                                        }
+
+                                    </div>
+
+                                    <span class="puntuacion">
+
+                                        {{ valoracion.puntuacion }}/5
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        } @empty {
+
+                            <span class="sin-valoraciones">
+
+                                No hay puntuaciones registradas.
+
+                            </span>
+
+                        }
+
+                    </div>
+
+                </section>
+
+                <section class="contenido-resena">
+
+                    <h4>Retroalimentación</h4>
+
+                    <p>{{ resena.contenido }}</p>
+
+                </section>
+
+            </article>
+
+        } @empty {
+
+            <div class="vacio">
+
+                <i class="pi pi-comments"></i>
+
+                <h3>Todavía no hay reseñas</h3>
+
+                <p>
+                    Solicita retroalimentación para obtener
+                    nuevas perspectivas sobre tu obra.
+                </p>
+
+                <a
+                    class="enlace-retroalimentacion"
+                    routerLink="/peer-to-peer/crear-solicitud"
+                    [queryParams]="{ obraId: datos.id }">
+
+                    Solicitar retroalimentación
+
+                </a>
+
+            </div>
+
+        }
+
+    </div>
+
+</section>
+
+        }
+
+    } @else {
+
+        <div class="no-disponible">
+
+            <i class="pi pi-lock"></i>
+
+            <h1>Obra no disponible</h1>
+
+            <p>
+                La obra no existe o no tienes autorización
+                para acceder a ella.
+            </p>
+
+            <a routerLink="/explorar">
+
+                Explorar otras obras
+
+            </a>
+
+        </div>
+
+    }
+
+</section>

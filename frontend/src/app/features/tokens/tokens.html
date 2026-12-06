@@ -1,1 +1,244 @@
-<p>tokens works!</p>
+<section class="creditos">
+
+    <header class="encabezado">
+
+        <div>
+
+            <h2>Mis créditos</h2>
+
+            <p>
+                Administra tus créditos y consulta tus movimientos.
+            </p>
+
+        </div>
+
+        <a routerLink="/peer-to-peer" class="ganar-creditos">
+
+            <i class="pi pi-users"></i>
+
+            Ganar créditos
+
+        </a>
+
+    </header>
+
+    <div class="estadisticas">
+
+        <article class="indicador azul">
+
+            <i class="pi pi-wallet"></i>
+
+            <span>Saldo disponible</span>
+
+            <strong>{{ saldoDisponible() }}</strong>
+
+            <small>Créditos para utilizar</small>
+
+        </article>
+
+        <article class="indicador amarillo">
+
+            <i class="pi pi-lock"></i>
+
+            <span>Créditos reservados</span>
+
+            <strong>{{ creditosReservados() }}</strong>
+
+            <small>En solicitudes activas</small>
+
+        </article>
+
+        <article class="indicador verde">
+
+            <i class="pi pi-star"></i>
+
+            <span>Créditos ganados</span>
+
+            <strong>{{ creditosGanados() }}</strong>
+
+            <small>Por evaluar obras</small>
+
+        </article>
+
+        <article class="indicador naranja">
+
+            <i class="pi pi-replay"></i>
+
+            <span>Créditos devueltos</span>
+
+            <strong>{{ creditosDevueltos() }}</strong>
+
+            <small>Por cancelaciones</small>
+
+        </article>
+
+    </div>
+
+    <section class="historial">
+
+        <header class="historial-encabezado">
+
+            <div>
+
+                <h3>Historial de movimientos</h3>
+
+                <p>
+                    Consulta las operaciones realizadas con tus créditos.
+                </p>
+
+            </div>
+
+            <span class="total">
+
+                {{ totalMovimientos() }} movimientos
+
+            </span>
+
+        </header>
+
+        <div class="filtros">
+
+            <button
+                type="button"
+                [class.activo]="filtro() === 'todos'"
+                (click)="cambiarFiltro('todos')">
+
+                Todos
+
+            </button>
+
+            <button
+                type="button"
+                [class.activo]="filtro() === 'bienvenida'"
+                (click)="cambiarFiltro('bienvenida')">
+
+                Bienvenida
+
+            </button>
+
+            <button
+                type="button"
+                [class.activo]="filtro() === 'reserva'"
+                (click)="cambiarFiltro('reserva')">
+
+                Reservas
+
+            </button>
+
+            <button
+                type="button"
+                [class.activo]="filtro() === 'recompensa'"
+                (click)="cambiarFiltro('recompensa')">
+
+                Recompensas
+
+            </button>
+
+            <button
+                type="button"
+                [class.activo]="filtro() === 'devolucion'"
+                (click)="cambiarFiltro('devolucion')">
+
+                Devoluciones
+
+            </button>
+
+        </div>
+
+        <div class="movimientos">
+
+            @for (
+                movimiento of movimientosFiltrados();
+                track movimiento.id
+            ) {
+
+                <article class="movimiento">
+
+                    <div
+                        class="icono-movimiento"
+                        [class]="movimiento.tipo">
+
+                        <i [class]="'pi ' + obtenerIconoMovimiento(movimiento.tipo)"></i>
+
+                    </div>
+
+                    <div class="informacion">
+
+                        <h4>
+                            {{ obtenerNombreMovimiento(movimiento.tipo) }}
+                        </h4>
+
+                        <p>{{ movimiento.descripcion }}</p>
+
+                        <small>
+
+                            {{ movimiento.fecha | date:'dd/MM/yyyy HH:mm' }}
+
+                        </small>
+
+                    </div>
+
+                    <div class="importe">
+
+                        <strong
+                            [class.positivo]="movimiento.cantidad > 0"
+                            [class.negativo]="movimiento.cantidad < 0">
+
+                            {{ movimiento.cantidad > 0 ? '+' : '' }}{{ movimiento.cantidad }}
+
+                        </strong>
+
+                        <small>
+
+                            Saldo posterior: {{ movimiento.saldoPosterior }}
+
+                        </small>
+
+                    </div>
+
+                </article>
+
+            } @empty {
+
+                <div class="vacio">
+
+                    <i class="pi pi-wallet"></i>
+
+                    <h3>No hay movimientos</h3>
+
+                    @if (filtro() === 'todos') {
+
+                        <p>
+                            Tus operaciones aparecerán aquí cuando
+                            utilices o recibas créditos.
+                        </p>
+
+                        <a routerLink="/peer-to-peer">
+                            Explorar solicitudes
+                        </a>
+
+                    } @else {
+
+                        <p>
+                            No tienes movimientos de este tipo.
+                        </p>
+
+                        <button
+                            type="button"
+                            (click)="cambiarFiltro('todos')">
+
+                            Ver todos los movimientos
+
+                        </button>
+
+                    }
+
+                </div>
+
+            }
+
+        </div>
+
+    </section>
+
+</section>

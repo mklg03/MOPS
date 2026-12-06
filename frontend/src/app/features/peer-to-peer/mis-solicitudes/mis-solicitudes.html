@@ -1,8 +1,14 @@
 <section class="mis-solicitudes">
 
     <div class="encabezado">
+
         <h2>Mis solicitudes</h2>
-        <p>Consulta y realiza el seguimiento de tus solicitudes de retroalimentación.</p>
+
+        <p>
+            Consulta y realiza el seguimiento de tus solicitudes
+            de retroalimentación.
+        </p>
+
     </div>
 
     <div class="estadisticas">
@@ -31,31 +37,88 @@
             <span>Completadas</span>
         </div>
 
+        <div class="indicador gris">
+            <i class="pi pi-times-circle"></i>
+            <strong>{{ canceladas() }}</strong>
+            <span>Canceladas</span>
+        </div>
+
     </div>
+
+    @if (error()) {
+
+        <div class="mensaje error" role="alert">
+
+            <i class="pi pi-exclamation-circle"></i>
+
+            {{ error() }}
+
+        </div>
+
+    }
+
+    @if (mensaje()) {
+
+        <div class="mensaje exito" role="status">
+
+            <i class="pi pi-check-circle"></i>
+
+            {{ mensaje() }}
+
+        </div>
+
+    }
 
     @for (solicitud of solicitudes(); track solicitud.id) {
 
-        <article class="tarjeta">
+        <article
+            class="tarjeta"
+            [class.tarjeta-cancelada]="solicitud.estado === 'cancelada'">
 
             <div class="tarjeta-encabezado">
 
                 <div>
+
                     <h3>{{ solicitud.titulo }}</h3>
+
                     <p>{{ solicitud.descripcion }}</p>
+
                 </div>
 
                 <div class="recompensa">
+
                     <i class="pi pi-wallet"></i>
+
                     <strong>{{ solicitud.recompensa }}</strong>
+
                     <span>Créditos</span>
+
+                    @if (solicitud.estado === 'cancelada') {
+
+                        <small>Devueltos</small>
+
+                    } @else if (solicitud.estado === 'completada') {
+
+                        <small>Transferidos</small>
+
+                    } @else {
+
+                        <small>Reservados</small>
+
+                    }
+
                 </div>
 
             </div>
 
             <div class="aspectos">
+
                 @for (aspecto of solicitud.aspectos; track aspecto) {
+
                     <span>{{ aspecto }}</span>
+
                 }
+
             </div>
 
             <div class="tarjeta-pie">
@@ -80,9 +143,29 @@
                             Completada
                         }
 
+                        @case ('cancelada') {
+                            Cancelada
+                        }
+
                     }
 
                 </span>
+
+                @if (solicitud.estado === 'disponible') {
+
+                    <button
+                        type="button"
+                        class="boton-cancelar"
+                        [disabled]="solicitudPorCancelar() === solicitud.id"
+                        (click)="solicitarCancelacion(solicitud)">
+
+                        <i class="pi pi-times"></i>
+
+                        Cancelar solicitud
+
+                    </button>
+
+                }
 
                 @if (
                     solicitud.estado === 'entregada' ||
@@ -94,6 +177,7 @@
                         routerLink="/peer-to-peer/resenas-recibidas">
 
                         <i class="pi pi-comment"></i>
+
                         Consultar reseñas
 
                     </a>
@@ -101,6 +185,60 @@
                 }
 
             </div>
+
+            @if (
+                solicitudPorCancelar() === solicitud.id &&
+                solicitud.estado === 'disponible'
+            ) {
+
+                <div class="confirmacion">
+
+                    <div class="confirmacion-info">
+
+                        <i class="pi pi-exclamation-triangle"></i>
+
+                        <div>
+
+                            <h4>¿Cancelar esta solicitud?</h4>
+
+                            <p>
+
+                                La solicitud dejará de estar disponible
+                                para otros usuarios y se devolverán
+                                {{ solicitud.recompensa }} créditos
+                                a tu saldo.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="confirmacion-acciones">
+
+                        <button
+                            type="button"
+                            class="mantener"
+                            (click)="mantenerSolicitud()">
+
+                            Mantener solicitud
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="confirmar-cancelacion"
+                            (click)="confirmarCancelacion(solicitud)">
+
+                            Confirmar cancelación
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            }
 
         </article>
 
@@ -112,7 +250,10 @@
 
             <h3>No tienes solicitudes publicadas</h3>
 
-            <p>Solicita retroalimentación para conocer otras perspectivas sobre tus obras.</p>
+            <p>
+                Solicita retroalimentación para conocer
+                otras perspectivas sobre tus obras.
+            </p>
 
             <a
                 class="boton"

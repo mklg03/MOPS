@@ -1,1 +1,154 @@
-<p>descargas works!</p>
+<section class="descargas">
+
+    <header class="encabezado">
+
+        <h1>Mis descargas</h1>
+
+        <p>Consulta las obras que has descargado.</p>
+
+    </header>
+
+    <div class="estadisticas">
+
+        <div class="indicador azul">
+
+            <i class="pi pi-download"></i>
+
+            <div>
+                <strong>{{ totalDescargas() }}</strong>
+                <span>Total de descargas</span>
+            </div>
+
+        </div>
+
+        <div class="indicador verde">
+
+            <i class="pi pi-images"></i>
+
+            <div>
+                <strong>{{ totalObras() }}</strong>
+                <span>Obras diferentes</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <h2>Historial de descargas</h2>
+
+    @if (error()) {
+        <p class="error">{{ error() }}</p>
+    }
+
+    @if (mensaje()) {
+        <p class="mensaje">{{ mensaje() }}</p>
+    }
+
+    <div class="historial">
+
+        @for (descarga of historial(); track descarga.id) {
+
+            <article class="registro">
+
+                @if (descarga.obra; as obra) {
+
+                    <div class="miniatura">
+
+                        @if (obra.imagen) {
+
+                            <img
+                                [src]="obra.imagen"
+                                [alt]="obra.titulo"
+                            />
+
+                        } @else {
+
+                            <i class="pi pi-image"></i>
+
+                        }
+
+                    </div>
+
+                    <div class="informacion">
+
+                        <a [routerLink]="['/obra', obra.id]">
+                            {{ obra.titulo }}
+                        </a>
+
+                        <span>{{ obra.autorNombre }}</span>
+
+                        <small>
+
+                            <i class="pi pi-calendar"></i>
+
+                            {{ descarga.fechaDescarga
+                                | date:'dd/MM/yyyy HH:mm' }}
+
+                        </small>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="boton-descargar"
+                        [disabled]="!!descargandoId()"
+                        (click)="volverADescargar(obra.id)">
+
+                        <i [class]="descargandoId() === obra.id
+                            ? 'pi pi-spin pi-spinner'
+                            : 'pi pi-download'">
+                        </i>
+
+                        Volver a descargar
+
+                    </button>
+
+                } @else {
+
+                    <div class="miniatura">
+                        <i class="pi pi-lock"></i>
+                    </div>
+
+                    <div class="informacion">
+
+                        <strong>Obra no disponible</strong>
+
+                        <span>
+                            Ya no tienes acceso a esta obra.
+                        </span>
+
+                        <small>
+                            {{ descarga.fechaDescarga
+                                | date:'dd/MM/yyyy HH:mm' }}
+                        </small>
+
+                    </div>
+
+                }
+
+            </article>
+
+        } @empty {
+
+            <div class="vacio">
+
+                <i class="pi pi-download"></i>
+
+                <h2>Todavía no tienes descargas</h2>
+
+                <p>
+                    Explora las obras de la comunidad y
+                    descarga aquellas que sean de tu interés.
+                </p>
+
+                <a routerLink="/explorar">
+                    Explorar obras
+                </a>
+
+            </div>
+
+        }
+
+    </div>
+
+</section>

@@ -1,8 +1,17 @@
 import { Component, inject, signal, computed } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+
+import {
+    Router,
+    RouterLink,
+    ActivatedRoute
+} from '@angular/router';
+
 import { SolicitudesService } from '../../../core/services/solicitudes.service';
+import { SesionService } from '../../../core/services/sesion.service';
 import { Solicitud } from '../../../core/models/solicitud.model';
+import { ObrasService } from '../../../core/services/obras.service';
+import { CreditosService } from '../../../core/services/creditos.service';
 
 @Component({
     selector: 'app-crear-solicitud',
@@ -13,28 +22,20 @@ import { Solicitud } from '../../../core/models/solicitud.model';
 export class CrearSolicitud {
 
     private servicio = inject(SolicitudesService);
+    private sesion = inject(SesionService);
+    private servicioObras = inject(ObrasService);
+    private servicioCreditos = inject(CreditosService);
+
     private router = inject(Router);
+    private ruta = inject(ActivatedRoute);
 
-    private usuarioId = 'user001';
-    private usuarioNombre = 'Carlos Martínez';
+    obras = computed(() =>
 
-    obras = [
-        {
-            id: 'obra001',
-            titulo: 'Entre montañas',
-            imagen: '/obras/montanas.jpg'
-        },
-        {
-            id: 'obra004',
-            titulo: 'Atardecer urbano',
-            imagen: '/obras/atardecer.jpg'
-        },
-        {
-            id: 'obra005',
-            titulo: 'Contrastes',
-            imagen: '/obras/contrastes.jpg'
-        }
-    ];
+        this.servicioObras.obtenerMisObras(
+            this.sesion.usuarioId()
+        )
+
+    );
 
     aspectosDisponibles = [
         'Composición',
@@ -57,38 +58,88 @@ export class CrearSolicitud {
     error = signal('');
 
     obraSeleccionada = computed(() =>
-        this.obras.find(
+
+        this.obras().find(
             obra => obra.id === this.obraId()
         )
+
     );
 
-    recompensa = computed(
-        () => this.aspectosSeleccionados().length
+    recompensa = computed(() =>
+        this.aspectosSeleccionados().length
+    );
+
+    saldoDisponible = computed(() =>
+
+        this.servicioCreditos.obtenerSaldo(
+            this.sesion.usuarioId()
+        )
+
+    );
+
+    saldoRestante = computed(() =>
+        this.saldoDisponible() - this.recompensa()
+    );
+
+    saldoSuficiente = computed(() =>
+        this.saldoDisponible() >= this.recompensa()
     );
 
     puedeCrear = computed(() =>
+
+        this.sesion.autenticado() &&
         !!this.obraSeleccionada() &&
         this.descripcion().trim().length >= 20 &&
         this.recompensa() >= 1 &&
-        this.recompensa() <= 3
+        this.recompensa() <= 3 &&
+        this.saldoSuficiente()
+
     );
 
+    constructor() {
+
+        const obraId =
+            this.ruta.snapshot.queryParamMap.get('obraId');
+
+        if (
+            obraId &&
+            this.obras().some(obra => obra.id === obraId)
+        ) {
+
+            this.obraId.set(obraId);
+
+        }
+
+    }
+
+    ocultarImagen(evento: Event): void {
+
+        const imagen = evento.target as HTMLImageElement;
+
+        imagen.style.display = 'none';
+
+    }
+
     alternarAspecto(aspecto: string): void {
+
+        this.error.set('');
+
+        if (!this.aspectosDisponibles.includes(aspecto)) {
+            return;
+        }
 
         const seleccionados = this.aspectosSeleccionados();
 
         if (seleccionados.includes(aspecto)) {
 
-            this.aspectosSeleccionados.update(
-                actuales => actuales.filter(
-                    elemento => elemento !== aspecto
-                )
+            this.aspectosSeleccionados.update(actuales =>
+                actuales.filter(elemento => elemento !== aspecto)
             );
 
         } else if (seleccionados.length < 3) {
 
-            this.aspectosSeleccionados.update(
-                actuales => [...actuales, aspecto]
+            this.aspectosSeleccionados.update(actuales =>
+                [...actuales, aspecto]
             );
 
         }
@@ -97,29 +148,61 @@ export class CrearSolicitud {
 
     crear(): void {
 
-        const obra = this.obraSeleccionada();
+        this.error.set('');
 
-        if (!this.puedeCrear() || !obra) {
+        const obra = this.obraSeleccionada();
+        const usuario = this.sesion.usuarioActual();
+
+        if (!this.saldoSuficiente()) {
+
+            this.error.set(
+                'No tienes suficientes créditos para crear esta solicitud.'
+            );
+
+            return;
+
+        }
+
+        if (!this.puedeCrear() || !obra || !usuario) {
+
             this.error.set(
                 'Completa todos los campos requeridos.'
             );
+
             return;
+
         }
 
         const solicitud: Solicitud = {
+
             id: crypto.randomUUID(),
             obraId: obra.id,
-            autorId: this.usuarioId,
-            autorNombre: this.usuarioNombre,
+            autorId: usuario.id,
+            autorNombre: usuario.nombre,
             titulo: obra.titulo,
-            imagen: obra.imagen,
+
             descripcion: this.descripcion().trim(),
+
             aspectos: [...this.aspectosSeleccionados()],
+
             recompensa: this.recompensa(),
+
             estado: 'disponible'
+
         };
 
-        this.servicio.crearSolicitud(solicitud);
+        const creada =
+            this.servicio.crearSolicitud(solicitud);
+
+        if (!creada) {
+
+            this.error.set(
+                'No se pudo crear la solicitud ni reservar los créditos.'
+            );
+
+            return;
+
+        }
 
         this.router.navigate([
             '/peer-to-peer/mis-solicitudes'

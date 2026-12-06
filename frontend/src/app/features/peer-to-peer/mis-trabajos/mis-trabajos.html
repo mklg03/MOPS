@@ -27,36 +27,61 @@
             <p>{{ trabajo.descripcion }}</p>
 
             <div class="aspectos">
+
                 @for (aspecto of trabajo.aspectos; track aspecto) {
                     <span>{{ aspecto }}</span>
                 }
+
             </div>
 
             <div class="tarjeta-pie">
 
                 <span class="estado" [class]="trabajo.estado">
+
                     @switch (trabajo.estado) {
+
                         @case ('aceptada') {
                             En progreso
                         }
+
                         @case ('entregada') {
                             Entregada
                         }
+
                         @case ('completada') {
                             Completada
                         }
+
                     }
+
                 </span>
 
                 @if (trabajo.estado === 'aceptada') {
-                    <a
-                        class="boton-entregar"
-                        [routerLink]="['/peer-to-peer/entregar', trabajo.id]">
 
-                        <i class="pi pi-pencil"></i>
-                        Elaborar reseña
+                    <div class="acciones-trabajo">
 
-                    </a>
+                        <a
+                            class="boton-consultar"
+                            [routerLink]="['/obra', trabajo.obraId]">
+
+                            <i class="pi pi-image"></i>
+
+                            Consultar obra
+
+                        </a>
+
+                        <a
+                            class="boton-entregar"
+                            [routerLink]="['/peer-to-peer/entregar', trabajo.id]">
+
+                            <i class="pi pi-pencil"></i>
+
+                            Elaborar reseña
+
+                        </a>
+
+                    </div>
+
                 }
 
             </div>
@@ -66,13 +91,21 @@
     } @empty {
 
         <div class="vacio">
+
             <i class="pi pi-inbox"></i>
+
             <h3>No tienes trabajos asignados</h3>
-            <p>Acepta una solicitud para comenzar a ofrecer retroalimentación.</p>
+
+            <p>
+                Acepta una solicitud para comenzar a ofrecer retroalimentación.
+            </p>
 
             <a routerLink="/peer-to-peer">
+
                 Explorar solicitudes
+
             </a>
+
         </div>
 
     }

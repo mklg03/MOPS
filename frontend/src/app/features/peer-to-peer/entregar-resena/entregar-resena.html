@@ -1,6 +1,9 @@
 <a routerLink="/peer-to-peer/mis-trabajos" class="volver">
+
     <i class="pi pi-arrow-left"></i>
+
     Volver a mis trabajos
+
 </a>
 
 @if (solicitud(); as datos) {
@@ -8,100 +11,378 @@
     <section class="entrega">
 
         <div class="encabezado">
+
             <h2>Elaborar reseña</h2>
+
             <p>Comparte una evaluación constructiva de la obra.</p>
+
         </div>
 
-        <article class="informacion-obra">
+        <div class="estructura">
 
-            <div class="vista-previa">
-                <i class="pi pi-image"></i>
-            </div>
+            <article class="informacion-obra">
 
-            <div class="informacion">
-                <h3>{{ datos.titulo }}</h3>
-                <p>Por {{ datos.autorNombre }}</p>
-                <p>{{ datos.descripcion }}</p>
-            </div>
+                <div class="informacion">
 
-            <div class="recompensa">
-                <i class="pi pi-wallet"></i>
-                <strong>{{ datos.recompensa }}</strong>
-                <span>Créditos</span>
-            </div>
+                    <h3>{{ datos.titulo }}</h3>
 
-        </article>
+                    <p>Por {{ datos.autorNombre }}</p>
 
-        <section class="criterios">
+                </div>
 
-            <h3>Aspectos solicitados</h3>
+                <div class="vista-previa">
 
-            <p>Considera los siguientes criterios durante tu evaluación.</p>
+                    @if (obra(); as datosObra) {
 
-            <div class="aspectos">
-                @for (aspecto of datos.aspectos; track aspecto) {
-                    <span>{{ aspecto }}</span>
-                }
-            </div>
+                        @if (datosObra.imagen && !imagenError()) {
 
-        </section>
+                            <img
+                                [src]="datosObra.imagen"
+                                [alt]="datosObra.titulo"
+                                (error)="imagenError.set(true)"
+                            />
 
-        <form class="formulario" (ngSubmit)="entregar()">
+                        } @else {
 
-            <label for="resena">Tu retroalimentación</label>
+                            <i class="pi pi-image"></i>
 
-            <textarea
-                id="resena"
-                name="resena"
-                [ngModel]="contenido()"
-                (ngModelChange)="contenido.set($event)"
-                placeholder="Describe los aspectos positivos de la obra, los elementos que podrían mejorar y tus recomendaciones..."
-                rows="10">
-            </textarea>
+                            <span>Imagen no disponible</span>
 
-            <div class="contador"
-                [class.valido]="caracteres() >= 50">
+                        }
 
-                {{ caracteres() }} caracteres
-                · Mínimo 50
+                    } @else {
 
-            </div>
+                        <i class="pi pi-lock"></i>
 
-            <div class="aviso">
-                <i class="pi pi-info-circle"></i>
-                <p>
-                    Procura que tu reseña sea respetuosa,
-                    específica y fundamentada.
-                </p>
-            </div>
+                        <span>Obra no disponible</span>
 
-            @if (error()) {
-                <p class="error">{{ error() }}</p>
-            }
+                    }
 
-            <div class="acciones">
-
-                <a routerLink="/peer-to-peer/mis-trabajos">
-                    Cancelar
-                </a>
+                </div>
 
                 <button
-                    type="submit"
-                    [disabled]="!puedeEntregar()">
+                    class="boton-descargar"
+                    type="button"
+                    [disabled]="descargando() || !obra()?.imagen || imagenError()"
+                    (click)="descargar()">
 
-                    <i class="pi pi-send"></i>
-                    Entregar reseña
+                    <i [class]="descargando()
+                        ? 'pi pi-spin pi-spinner'
+                        : 'pi pi-download'">
+                    </i>
+
+                    {{ descargando()
+                        ? 'Descargando...'
+                        : 'Descargar obra' }}
 
                 </button>
 
+                @if (errorDescarga()) {
+
+                    <p class="error">{{ errorDescarga() }}</p>
+
+                }
+
+                @if (mensajeDescarga()) {
+
+                    <p class="mensaje">{{ mensajeDescarga() }}</p>
+
+                }
+
+                <section class="descripcion">
+
+                    <h3>Descripción de la solicitud</h3>
+
+                    <p>{{ datos.descripcion }}</p>
+
+                </section>
+
+                <section class="criterios">
+
+                    <h3>Aspectos solicitados</h3>
+
+                    <p>
+                        Considera los siguientes criterios
+                        durante tu evaluación.
+                    </p>
+
+                    <div class="aspectos">
+
+                        @for (aspecto of datos.aspectos; track aspecto) {
+
+                            <span>{{ aspecto }}</span>
+
+                        }
+
+                    </div>
+
+                </section>
+
+            </article>
+
+          <form class="formulario" (ngSubmit)="entregar()">
+
+    <section class="evaluacion-aspectos">
+
+        <div class="evaluacion-encabezado">
+
+            <h3>Valoración de aspectos</h3>
+
+            <p>
+                Puntúa cada aspecto solicitado según
+                tu percepción de la obra.
+            </p>
+
+        </div>
+
+       <div class="escala">
+
+    <i class="pi pi-info-circle"></i>
+
+    <span>
+        Escala de valoración del 1 al 5.
+        
+    </span>
+
+</div>
+
+        <div class="lista-valoraciones">
+
+            @for (aspecto of datos.aspectos; track aspecto) {
+
+                <article
+                    class="valoracion"
+                    [class.valorada]="obtenerPuntuacion(aspecto) > 0">
+
+                    <div class="valoracion-encabezado">
+
+                        <h4>{{ aspecto }}</h4>
+
+                        <span class="puntuacion">
+
+                            @if (obtenerPuntuacion(aspecto) > 0) {
+
+                                {{ obtenerPuntuacion(aspecto) }}/5
+
+                            } @else {
+
+                                Sin valorar
+
+                            }
+
+                        </span>
+
+                    </div>
+
+                 <div
+    class="estrellas"
+    role="group"
+    [attr.aria-label]="'Valoración de ' + aspecto">
+
+    @for (nivel of niveles; track nivel) {
+
+        <div class="estrella">
+
+            <i
+                class="pi pi-star estrella-base"
+                aria-hidden="true">
+            </i>
+
+            <div
+                class="estrella-relleno"
+                [style.width.%]="obtenerRellenoEstrella(
+                    aspecto,
+                    nivel
+                )">
+
+                <i
+                    class="pi pi-star-fill"
+                    aria-hidden="true">
+                </i>
+
             </div>
 
-        </form>
+            @if (nivel > 1) {
+
+                <button
+                    type="button"
+                    class="mitad izquierda"
+                    [attr.aria-label]="(nivel - 0.5) + ' de 5'"
+                    [attr.aria-pressed]="
+                        obtenerPuntuacion(aspecto) === nivel - 0.5
+                    "
+                    [title]="(nivel - 0.5) + '/5'"
+                    (click)="puntuarAspecto(
+                        aspecto,
+                        nivel - 0.5
+                    )">
+
+                </button>
+
+            }
+
+            <button
+                type="button"
+                class="mitad derecha"
+                [class.completa]="nivel === 1"
+                [attr.aria-label]="nivel + ' de 5'"
+                [attr.aria-pressed]="
+                    obtenerPuntuacion(aspecto) === nivel
+                "
+                [title]="nivel + '/5'"
+                (click)="puntuarAspecto(aspecto, nivel)">
+
+            </button>
+
+        </div>
+
+    }
+
+</div>
+
+                    <span class="etiqueta-valoracion">
+
+                        {{ obtenerEtiqueta(
+                            obtenerPuntuacion(aspecto)
+                        ) }}
+
+                    </span>
+
+                </article>
+
+            }
+
+        </div>
+
+        <div
+            class="progreso-valoracion"
+            [class.completo]="valoracionesCompletas()">
+
+            <i
+                [class]="valoracionesCompletas()
+                    ? 'pi pi-check-circle'
+                    : 'pi pi-clock'">
+            </i>
+
+            <span>
+
+                {{ aspectosValorados() }} de
+                {{ totalAspectos() }} aspectos valorados
+
+            </span>
+
+        </div>
+
+    </section>
+
+    <div class="separador"></div>
+
+    <label for="resena">Tu retroalimentación</label>
+              <p class="instrucciones">
+
+    Fundamenta las puntuaciones asignadas mediante
+    observaciones, argumentos y sugerencias de mejora
+    sobre la obra.
+
+</p>
+
+                <textarea
+                    id="resena"
+                    name="resena"
+                    [ngModel]="contenido()"
+                    (ngModelChange)="contenido.set($event)"
+                    placeholder="Describe los aspectos positivos de la obra, los elementos que podrían mejorar y tus recomendaciones..."
+                    rows="12">
+                </textarea>
+
+                <div
+                    class="contador"
+                    [class.valido]="caracteres() >= 50">
+
+                    {{ caracteres() }} caracteres
+                    · Mínimo 50
+
+                </div>
+
+                <div class="aviso">
+
+                    <i class="pi pi-info-circle"></i>
+
+                    <p>
+                        Procura que tu reseña sea respetuosa,
+                        específica y fundamentada.
+                    </p>
+
+                </div>
+
+                <div class="recompensa">
+
+                    <i class="pi pi-wallet"></i>
+
+                    <div>
+
+                        <strong>{{ datos.recompensa }} créditos</strong>
+
+                   <span>
+    Recibirás estos créditos cuando el autor
+    confirme la recepción de tu evaluación.
+</span>
+
+                    </div>
+
+                </div>
+
+                @if (error()) {
+
+                    <p class="error">{{ error() }}</p>
+
+                }
+
+                <div class="acciones">
+
+                    <a routerLink="/peer-to-peer/mis-trabajos">
+
+                        Cancelar
+
+                    </a>
+
+                    <button
+                        type="submit"
+                        [disabled]="!puedeEntregar() || descargando()">
+
+                        <i class="pi pi-send"></i>
+
+                        Entregar reseña
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
 
     </section>
 
 } @else {
 
-    <p>No se encontró la solicitud.</p>
+    <div class="no-disponible">
+
+        <i class="pi pi-lock"></i>
+
+        <h3>Solicitud no disponible</h3>
+
+        <p>
+            La solicitud no existe, ya fue entregada
+            o no está asignada a tu cuenta.
+        </p>
+
+        <a routerLink="/peer-to-peer/mis-trabajos">
+
+            Volver a mis trabajos
+
+        </a>
+
+    </div>
 
 }

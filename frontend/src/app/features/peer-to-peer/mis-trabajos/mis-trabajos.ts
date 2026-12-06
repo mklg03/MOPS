@@ -1,6 +1,7 @@
 import { Component, inject, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SolicitudesService } from '../../../core/services/solicitudes.service';
+import { SesionService } from '../../../core/services/sesion.service';
 
 @Component({
     selector: 'app-mis-trabajos',
@@ -11,11 +12,12 @@ import { SolicitudesService } from '../../../core/services/solicitudes.service';
 export class MisTrabajos {
 
     private servicio = inject(SolicitudesService);
+    private sesion = inject(SesionService);
 
-    private usuarioId = 'user004';
-
-    trabajos = computed(
-        () => this.servicio.obtenerMisTrabajos(this.usuarioId)
+    trabajos = computed(() =>
+        this.servicio.obtenerMisTrabajos(
+            this.sesion.usuarioId()
+        )
     );
 
 }

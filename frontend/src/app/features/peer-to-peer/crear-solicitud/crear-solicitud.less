@@ -1,0 +1,401 @@
+:host {
+    display: block;
+}
+
+.crear-solicitud {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--azul);
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.encabezado {
+    margin-bottom: 25px;
+
+    h2 {
+        font-family: var(--fuente-titulo);
+        font-size: 30px;
+        margin: 0;
+    }
+
+    p {
+        color: var(--texto-secundario);
+    }
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.bloque {
+    padding: 24px;
+    background: var(--superficie);
+    border: 2px solid var(--borde);
+    border-radius: 16px;
+    box-shadow: 4px 4px 0 var(--borde);
+
+    h3 {
+        font-family: var(--fuente-titulo);
+        font-size: 22px;
+        margin: 0 0 10px;
+    }
+
+    p {
+        color: var(--texto-secundario);
+        margin: 0 0 20px;
+    }
+}
+
+.obras {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.obra {
+    padding: 10px;
+    background: var(--fondo);
+    border: 2px solid var(--borde);
+    border-radius: 12px;
+    color: var(--texto);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+        border-color: var(--azul);
+    }
+
+    &.seleccionada {
+        border-color: var(--verde);
+        box-shadow: 0 0 0 2px var(--verde);
+    }
+}
+
+.imagen {
+    display: grid;
+    place-items: center;
+    height: 130px;
+    background: #e8e2d6;
+    border-radius: 8px;
+
+    i {
+        font-size: 42px;
+        color: var(--texto-secundario);
+    }
+}
+
+.obra-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 4px 4px;
+
+    i {
+        color: var(--verde);
+        font-size: 20px;
+    }
+}
+
+textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 16px;
+    background: var(--fondo);
+    border: 2px solid var(--borde);
+    border-radius: 10px;
+    font: inherit;
+    color: var(--texto);
+    resize: vertical;
+
+    &:focus {
+        outline: none;
+        border-color: var(--azul);
+    }
+}
+
+.contador {
+    display: block;
+    margin-top: 12px;
+    color: var(--texto-secundario);
+}
+
+.aspectos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.aspecto {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 2px solid var(--borde);
+    border-radius: 24px;
+    background: var(--fondo);
+    color: var(--texto);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+
+    &.seleccionado {
+        background: var(--verde);
+        border-color: var(--verde);
+        color: white;
+    }
+
+    &:disabled {
+        opacity: .4;
+        cursor: not-allowed;
+    }
+}
+
+.acciones {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.cancelar,
+.boton-crear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border: 2px solid var(--borde);
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.cancelar {
+    background: var(--superficie);
+    color: var(--texto);
+}
+
+.boton-crear {
+    background: var(--verde);
+    color: white;
+
+    &:disabled {
+        opacity: .5;
+        cursor: not-allowed;
+    }
+}
+
+.sin-obras {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 30px;
+
+    i {
+        font-size: 36px;
+        color: var(--azul);
+        margin-bottom: 15px;
+    }
+
+    a {
+        color: var(--azul);
+        font-weight: 800;
+    }
+}
+
+.error {
+    color: var(--rojo);
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .bloque {
+        padding: 16px;
+    }
+
+    .acciones {
+        flex-direction: column;
+    }
+}
+
+.imagen {
+    position: relative;
+    overflow: hidden;
+
+    img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+    }
+}
+
+
+.resumen {
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+
+    padding: 24px;
+    background: var(--superficie);
+    border: 2px solid var(--amarillo);
+    border-radius: 16px;
+
+    .resumen-info {
+
+        display: flex;
+        align-items: center;
+        gap: 15px;
+
+        > i {
+            font-size: 30px;
+            color: var(--azul);
+        }
+
+        h3 {
+            margin: 0 0 5px;
+            color: var(--texto);
+        }
+
+        p {
+            margin: 0;
+            color: var(--texto-secundario);
+            font-size: 14px;
+        }
+
+    }
+
+}
+
+.resumen-economico {
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    padding: 18px;
+    background: var(--fondo);
+    border-radius: 12px;
+
+}
+
+.fila-saldo {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    span {
+        color: var(--texto-secundario);
+        font-size: 14px;
+    }
+
+    strong {
+        color: var(--texto);
+        font-size: 16px;
+        text-align: right;
+    }
+
+}
+
+.saldo-final {
+
+    padding-top: 15px;
+    border-top: 2px dashed var(--borde);
+
+    span {
+        font-weight: 700;
+        color: var(--texto);
+    }
+
+    strong {
+        color: var(--verde);
+        font-size: 22px;
+    }
+
+    &.insuficiente {
+
+        strong {
+            color: var(--rojo);
+        }
+
+    }
+
+}
+
+.aviso-creditos {
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px;
+    background: var(--fondo);
+    border-radius: 10px;
+
+    color: var(--texto-secundario);
+    font-size: 13px;
+    line-height: 1.5;
+
+    i {
+        flex-shrink: 0;
+        color: var(--azul);
+        font-size: 18px;
+    }
+
+    &.insuficientes {
+
+        color: var(--rojo);
+        background: fade(#BC5148, 10%);
+
+        i {
+            color: var(--rojo);
+        }
+
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .resumen {
+        padding: 16px;
+    }
+
+    .resumen-economico {
+        padding: 12px;
+    }
+
+    .fila-saldo {
+
+        strong {
+            font-size: 14px;
+        }
+
+    }
+
+    .saldo-final {
+
+        strong {
+            font-size: 18px;
+        }
+
+    }
+
+}

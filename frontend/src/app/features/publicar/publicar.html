@@ -1,1 +1,322 @@
-<p>publicar works!</p>
+<section class="publicar-obra">
+
+    <header class="encabezado">
+
+        <h1>Subir obra</h1>
+
+        <p>
+            Almacena, desarrolla y comparte tus creaciones visuales.
+        </p>
+
+    </header>
+
+    <form (ngSubmit)="guardar()">
+
+        <div class="estructura">
+
+            <section class="bloque">
+
+                <h2>Archivo visual</h2>
+
+                <p>Selecciona la imagen de tu obra.</p>
+
+                <input
+                    #selectorArchivo
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    (change)="seleccionarArchivo($event)"
+                    hidden
+                />
+
+                @if (vistaPrevia()) {
+
+                    <div class="vista-previa">
+
+                        <img
+                            [src]="vistaPrevia()"
+                            alt="Vista previa de la obra"
+                        />
+
+                    </div>
+
+                    <div class="archivo-info">
+
+                        <i class="pi pi-file"></i>
+
+                        <span>{{ archivo()?.name }}</span>
+
+                    </div>
+
+                    <div class="acciones-archivo">
+
+                        <button
+                            type="button"
+                            class="cambiar"
+                            (click)="selectorArchivo.click()">
+
+                            <i class="pi pi-refresh"></i>
+                            Cambiar imagen
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="quitar"
+                            (click)="quitarArchivo()">
+
+                            <i class="pi pi-trash"></i>
+                            Quitar
+
+                        </button>
+
+                    </div>
+
+                } @else {
+
+                    <button
+                        type="button"
+                        class="zona-archivo"
+                        (click)="selectorArchivo.click()">
+
+                        <i class="pi pi-cloud-upload"></i>
+
+                        <strong>Selecciona una imagen</strong>
+
+                        <span>JPG, PNG o WEBP</span>
+
+                        <span class="elegir">
+                            Elegir archivo
+                        </span>
+
+                    </button>
+
+                }
+
+                @if (cargando()) {
+
+                    <p>Leyendo archivo...</p>
+
+                }
+
+                <small class="limite">
+                    Tamaño máximo permitido: 10 MB.
+                </small>
+
+            </section>
+
+            <section class="bloque">
+
+                <h2>Información de la obra</h2>
+
+                <div class="campo">
+
+                    <label for="titulo">Título</label>
+
+                    <input
+                        id="titulo"
+                        name="titulo"
+                        type="text"
+                        placeholder="Nombre de tu obra"
+                        maxlength="100"
+                        [ngModel]="titulo()"
+                        (ngModelChange)="titulo.set($event)"
+                    />
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="descripcion">
+                        Descripción
+                    </label>
+
+                    <textarea
+                        id="descripcion"
+                        name="descripcion"
+                        rows="5"
+                        maxlength="2000"
+                        placeholder="Cuéntanos sobre tu creación..."
+                        [ngModel]="descripcion()"
+                        (ngModelChange)="descripcion.set($event)">
+                    </textarea>
+
+                    <small>
+                        {{ descripcion().length }} / 2000
+                    </small>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="categoria">
+                        Categoría
+                    </label>
+
+                    <select
+                        id="categoria"
+                        name="categoria"
+                        [ngModel]="categoria()"
+                        (ngModelChange)="categoria.set($event)">
+
+                        <option value="">
+                            Selecciona una categoría
+                        </option>
+
+                        @for (opcion of categorias; track opcion) {
+
+                            <option [value]="opcion">
+                                {{ opcion }}
+                            </option>
+
+                        }
+
+                    </select>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="etiquetas">
+                        Etiquetas
+                    </label>
+
+                    <input
+                        id="etiquetas"
+                        name="etiquetas"
+                        type="text"
+                        maxlength="250"
+                        placeholder="Paisaje, naturaleza, color..."
+                        [ngModel]="etiquetas()"
+                        (ngModelChange)="etiquetas.set($event)"
+                    />
+
+                    <small>
+                        Separa las etiquetas mediante comas.
+                    </small>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <section class="bloque bloque-visibilidad">
+
+            <h2>Visibilidad de la obra</h2>
+
+            <p>
+                Decide quién podrá acceder a tu creación.
+            </p>
+
+            <div class="opciones-visibilidad">
+
+                <button
+                    type="button"
+                    class="opcion-visibilidad"
+                    [class.seleccionada]="visibilidad() === 'privada'"
+                    [attr.aria-pressed]="visibilidad() === 'privada'"
+                    (click)="visibilidad.set('privada')">
+
+                    <i class="pi pi-lock"></i>
+
+                    <div>
+
+                        <strong>Privada</strong>
+
+                        <small>
+                            Conserva tu obra en tu espacio personal
+                            mientras continúas desarrollándola.
+                        </small>
+
+                    </div>
+
+                    @if (visibilidad() === 'privada') {
+
+                        <i class="pi pi-check-circle"></i>
+
+                    }
+
+                </button>
+
+                <button
+                    type="button"
+                    class="opcion-visibilidad"
+                    [class.seleccionada]="visibilidad() === 'publica'"
+                    [attr.aria-pressed]="visibilidad() === 'publica'"
+                    (click)="visibilidad.set('publica')">
+
+                    <i class="pi pi-globe"></i>
+
+                    <div>
+
+                        <strong>Pública</strong>
+
+                        <small>
+                            Comparte tu obra con la comunidad
+                            de MOPS.
+                        </small>
+
+                    </div>
+
+                    @if (visibilidad() === 'publica') {
+
+                        <i class="pi pi-check-circle"></i>
+
+                    }
+
+                </button>
+
+            </div>
+
+            <small class="aviso">
+
+                <i class="pi pi-info-circle"></i>
+
+                Podrás cambiar la visibilidad posteriormente
+                desde Mis obras.
+
+            </small>
+
+        </section>
+
+        @if (error()) {
+
+            <div class="error">
+
+                <i class="pi pi-exclamation-circle"></i>
+
+                {{ error() }}
+
+            </div>
+
+        }
+
+        <div class="acciones">
+
+            <a routerLink="/mis-obras" class="cancelar">
+
+                Cancelar
+
+            </a>
+
+            <button
+                type="submit"
+                class="boton-guardar"
+                [disabled]="!puedeGuardar()">
+
+                <i [class]="visibilidad() === 'privada'
+                    ? 'pi pi-save'
+                    : 'pi pi-upload'">
+                </i>
+
+                {{ visibilidad() === 'privada'
+                    ? 'Guardar obra'
+                    : 'Publicar obra' }}
+
+            </button>
+
+        </div>
+
+    </form>
+
+</section>

@@ -1,0 +1,103 @@
+<section class="inicio">
+
+    <section class="bienvenida">
+
+        <div class="bienvenida-texto">
+
+            <span class="subtitulo">
+                TU ESPACIO CREATIVO
+            </span>
+
+            <h1>¡Hola, {{ nombre() }}!</h1>
+
+            <h2>Crea, comparte y transforma tus ideas.</h2>
+
+            <p>
+                Cada creación tiene una historia y siempre
+                puede seguir evolucionando.
+            </p>
+
+            <div class="acciones">
+
+                <a routerLink="/publicar" class="boton-subir">
+
+                    <i class="pi pi-plus"></i>
+
+                    Subir obra
+
+                </a>
+
+                <a routerLink="/explorar" class="boton-explorar">
+
+                    Explorar obras
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="decoracion" aria-hidden="true">
+
+            <i class="pi pi-palette"></i>
+
+        </div>
+
+    </section>
+
+
+    <section class="recientes">
+
+        <header class="encabezado-seccion">
+
+            <div>
+
+                <h2>Obras recientes</h2>
+
+                <p>
+                    Descubre las creaciones de nuestra comunidad.
+                </p>
+
+            </div>
+
+            <a routerLink="/explorar">
+
+                Ver todas
+
+                <i class="pi pi-arrow-right"></i>
+
+            </a>
+
+        </header>
+
+        <div class="galeria">
+
+            @for (obra of obrasRecientes(); track obra.id) {
+
+                <app-tarjeta-obra [obra]="obra" />
+
+            } @empty {
+
+                <div class="vacio">
+
+                    <i class="pi pi-images"></i>
+
+                    <h3>Aún no hay obras públicas</h3>
+
+                    <p>
+                        Comparte una creación con la comunidad.
+                    </p>
+
+                    <a routerLink="/publicar">
+                        Subir obra
+                    </a>
+
+                </div>
+
+            }
+
+        </div>
+
+    </section>
+
+</section>
