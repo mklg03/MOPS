@@ -528,8 +528,8 @@
         color: var(--amarillo);
     }
 }
-
 .mitad {
+
     position: absolute;
     top: 0;
     z-index: 1;
@@ -541,9 +541,11 @@
 
     background: transparent;
     border: none;
-    border-radius: 4px;
 
     cursor: pointer;
+    appearance: none;
+
+    -webkit-tap-highlight-color: transparent;
 
     &.izquierda {
         left: 0;
@@ -557,14 +559,26 @@
         width: 100%;
     }
 
-    &:hover {
-        background: fade(#D5AC49, 15%);
+    &:hover,
+    &:active {
+
+        background: transparent;
+
     }
 
     &:focus-visible {
+
         outline: 2px solid var(--azul);
         outline-offset: 2px;
+
     }
+
+    &:disabled {
+
+        cursor: not-allowed;
+
+    }
+
 }
 
 .etiqueta-valoracion {
@@ -633,6 +647,24 @@
             height: 32px;
             font-size: 32px;
         }
+
+    }
+
+}
+
+.estrella-relleno {
+
+    transition: width 80ms ease-out;
+
+}
+
+.estrella {
+
+    transition: transform 120ms ease;
+
+    &:hover {
+
+        transform: scale(1.08);
 
     }
 

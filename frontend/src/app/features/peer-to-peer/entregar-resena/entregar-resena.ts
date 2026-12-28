@@ -30,38 +30,50 @@ export class EntregarResena {
 
     valoraciones = signal<ValoracionAspecto[]>([]);
 
-    solicitud = computed(() => {
+    valoracionPrevia = signal<ValoracionAspecto | null>(null);
 
-        const solicitud = this.servicio.obtenerPorId(this.id);
-        const usuarioId = this.sesion.usuarioId();
+procesando = this.servicio.procesando;
 
-        if (
-            !solicitud ||
-            !usuarioId ||
-            solicitud.evaluadorId !== usuarioId ||
-            solicitud.estado !== 'aceptada'
-        ) {
-            return undefined;
-        }
+cargando = signal(true);
+cargandoObra = signal(false);
+accesoObra = signal(false);
+solicitudConfirmada = signal(false);
 
-        return solicitud;
+private renovacionIntentada = false;
 
-    });
+   solicitud = computed(() => {
 
-    obra = computed(() => {
+    const solicitud = this.servicio.obtenerPorId(this.id);
+    const usuarioId = this.sesion.usuarioId();
 
-        const solicitud = this.solicitud();
+    if (
+        !this.solicitudConfirmada() ||
+        !solicitud ||
+        !usuarioId ||
+        solicitud.evaluadorId !== usuarioId ||
+        solicitud.estado !== 'aceptada'
+    ) {
+        return undefined;
+    }
 
-        if (!solicitud) {
-            return undefined;
-        }
+    return solicitud;
 
-        return this.servicioObras.obtenerObraAccesible(
-            solicitud.obraId,
-            this.sesion.usuarioId()
-        );
+});
 
-    });
+  obra = computed(() => {
+
+    const solicitud = this.solicitud();
+
+    if (!solicitud || !this.accesoObra()) {
+        return undefined;
+    }
+
+    return this.servicioObras.obtenerObraAccesible(
+        solicitud.obraId,
+        this.sesion.usuarioId()
+    );
+
+});
 
     contenido = signal('');
     error = signal('');
@@ -101,18 +113,21 @@ export class EntregarResena {
 
 });
 
-    puedeEntregar = computed(() => {
+  puedeEntregar = computed(() => {
 
-        const solicitud = this.solicitud();
+    const solicitud = this.solicitud();
 
-        return !!solicitud &&
-            solicitud.estado === 'aceptada' &&
-            solicitud.evaluadorId === this.sesion.usuarioId() &&
-            this.caracteres() >= 50 &&
-            this.valoracionesCompletas() &&
-            !this.descargando();
+    return !!solicitud &&
+        solicitud.estado === 'aceptada' &&
+        solicitud.evaluadorId === this.sesion.usuarioId() &&
+        this.caracteres() >= 50 &&
+        this.caracteres() <= 10000 &&
+        this.valoracionesCompletas() &&
+        !this.descargando() &&
+        !this.cargando() &&
+        !this.procesando();
 
-    });
+});
 
     obtenerPuntuacion(aspecto: string): number {
 
@@ -122,7 +137,48 @@ export class EntregarResena {
 
     }
 
-   puntuarAspecto(
+    previsualizarValoracion(
+    aspecto: string,
+    puntuacion: number
+): void {
+
+    if (
+        this.procesando() ||
+        !this.esPuntuacionValida(puntuacion)
+    ) {
+        return;
+    }
+
+    this.valoracionPrevia.set({
+
+        aspecto,
+        puntuacion
+
+    });
+
+}
+
+limpiarPrevisualizacion(): void {
+
+    this.valoracionPrevia.set(null);
+
+}
+
+obtenerPuntuacionVisual(aspecto: string): number {
+
+    const previa = this.valoracionPrevia();
+
+    if (previa?.aspecto === aspecto) {
+
+        return previa.puntuacion;
+
+    }
+
+    return this.obtenerPuntuacion(aspecto);
+
+}
+
+  puntuarAspecto(
     aspecto: string,
     puntuacion: number
 ): void {
@@ -130,6 +186,7 @@ export class EntregarResena {
     const solicitud = this.solicitud();
 
     if (
+        this.procesando() ||
         !solicitud ||
         !solicitud.aspectos.includes(aspecto) ||
         !this.esPuntuacionValida(puntuacion)
@@ -152,6 +209,8 @@ export class EntregarResena {
 
     ]);
 
+    this.limpiarPrevisualizacion();
+
 }
 
     esPuntuacionValida(puntuacion: number): boolean {
@@ -161,13 +220,13 @@ export class EntregarResena {
         puntuacion <= 5;
 
 }
-
 obtenerRellenoEstrella(
     aspecto: string,
     nivel: number
 ): number {
 
-    const puntuacion = this.obtenerPuntuacion(aspecto);
+    const puntuacion =
+        this.obtenerPuntuacionVisual(aspecto);
 
     return Math.max(
         0,
@@ -175,7 +234,6 @@ obtenerRellenoEstrella(
     ) * 100;
 
 }
-
    obtenerEtiqueta(puntuacion: number): string {
 
     switch (puntuacion) {
@@ -209,6 +267,61 @@ obtenerRellenoEstrella(
 
         default:
             return 'Sin valorar';
+
+    }
+
+}
+
+async renovarImagen(): Promise<void> {
+
+    if (this.renovacionIntentada) {
+
+        this.imagenError.set(true);
+
+        return;
+
+    }
+
+    const solicitud = this.solicitud();
+
+    if (!solicitud) {
+        return;
+    }
+
+    const usuarioId = this.sesion.usuarioId();
+
+    this.renovacionIntentada = true;
+
+    const imagenAnterior = this.obra()?.imagen;
+
+    this.imagenError.set(true);
+
+    const obra =
+        await this.servicioObras.cargarObra(
+            solicitud.obraId
+        );
+
+    if (
+        usuarioId !== this.sesion.usuarioId() ||
+        !this.solicitud()
+    ) {
+        return;
+    }
+
+    if (!obra) {
+
+        this.accesoObra.set(false);
+
+        return;
+
+    }
+
+    if (
+        obra.imagen &&
+        obra.imagen !== imagenAnterior
+    ) {
+
+        this.imagenError.set(false);
 
     }
 
@@ -259,43 +372,133 @@ obtenerRellenoEstrella(
 
     }
 
-    entregar(): void {
+    ngOnInit(): void {
 
-        this.error.set('');
+    void this.consultarSolicitud();
 
-        if (!this.puedeEntregar()) {
+}
+
+async consultarSolicitud(): Promise<void> {
+
+    const usuarioId = this.sesion.usuarioId();
+
+    this.cargando.set(true);
+    this.error.set('');
+    this.accesoObra.set(false);
+    this.solicitudConfirmada.set(false);
+    this.imagenError.set(false);
+    this.renovacionIntentada = false;
+
+    try {
+
+        const solicitud =
+            await this.servicio.cargarSolicitud(this.id);
+
+        if (usuarioId !== this.sesion.usuarioId()) {
+            return;
+        }
+
+        if (
+            !solicitud ||
+            solicitud.evaluadorId !== usuarioId ||
+            solicitud.estado !== 'aceptada'
+        ) {
 
             this.error.set(
-                'Completa todas las valoraciones y redacta una reseña de al menos 50 caracteres.'
+                this.servicio.error() ||
+                'La solicitud no está disponible para evaluación.'
             );
 
             return;
 
         }
 
-        const entregada = this.servicio.entregarResena(
+        this.solicitudConfirmada.set(true);
+        this.cargandoObra.set(true);
 
-            this.id,
-            this.sesion.usuarioId(),
-            this.contenido(),
-            this.valoraciones()
+        const obra =
+            await this.servicioObras.cargarObra(
+                solicitud.obraId
+            );
 
-        );
+        if (usuarioId !== this.sesion.usuarioId()) {
+            return;
+        }
 
-        if (entregada) {
+        this.accesoObra.set(!!obra);
 
-            this.router.navigate([
-                '/peer-to-peer/mis-trabajos'
-            ]);
+        if (!obra) {
 
-        } else {
-
-            this.error.set(
-                'No se pudo entregar la reseña.'
+            this.errorDescarga.set(
+                this.servicioObras.error() ||
+                'No se pudo recuperar la obra.'
             );
 
         }
 
+    } finally {
+
+        this.cargando.set(false);
+        this.cargandoObra.set(false);
+
     }
+
+}
+
+  async entregar(): Promise<void> {
+
+    if (this.procesando()) {
+        return;
+    }
+
+    this.error.set('');
+    this.limpiarPrevisualizacion();
+
+    if (!this.puedeEntregar()) {
+
+        this.error.set(
+            'Completa todas las valoraciones y redacta una reseña de entre 50 y 10000 caracteres.'
+        );
+
+        return;
+
+    }
+
+    const usuarioId = this.sesion.usuarioId();
+
+    const entregada =
+        await this.servicio.entregarResena(
+
+            this.id,
+            usuarioId,
+            this.contenido().trim(),
+            this.valoraciones()
+
+        );
+
+    if (usuarioId !== this.sesion.usuarioId()) {
+        return;
+    }
+
+    if (!entregada) {
+
+        this.error.set(
+
+            this.servicio.error() ||
+            'No se pudo entregar la reseña.'
+
+        );
+
+        return;
+
+    }
+
+    this.accesoObra.set(false);
+
+    await this.router.navigate([
+        '/peer-to-peer/mis-trabajos'
+    ]);
+
+}
 
 }

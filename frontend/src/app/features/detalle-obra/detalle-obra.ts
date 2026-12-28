@@ -55,13 +55,18 @@ mensajeDescarga = signal('');
         this.parametros().get('id') ?? ''
     );
 
-    obra = computed(() =>
-        this.servicioObras.obtenerObraAccesible(
-            this.obraId(),
-            this.sesion.usuarioId()
-        )
+    obra = computed(() => {
+
+    if (!this.accesoConfirmado()) {
+        return undefined;
+    }
+
+    return this.servicioObras.obtenerObraAccesible(
+        this.obraId(),
+        this.sesion.usuarioId()
     );
 
+});
     esPropietario = computed(() => {
 
         const obra = this.obra();
@@ -83,9 +88,8 @@ mensajeDescarga = signal('');
 
             ...resena,
 
-            evaluadorNombre: this.sesion.obtenerUsuarioPorId(
-                resena.evaluadorId
-            )?.nombre ?? 'Usuario no disponible'
+          evaluadorNombre:
+    resena.evaluadorNombre || 'Usuario no disponible'
 
         }))
         .sort((a, b) =>
@@ -99,6 +103,12 @@ mensajeDescarga = signal('');
     );
 
     imagenError = signal(false);
+    cargandoObra = signal(true);
+errorObra = signal('');
+accesoConfirmado = signal(false);
+
+private versionConsulta = 0;
+private renovacionIntentada = false;
 
     async descargar(): Promise<void> {
 
@@ -146,32 +156,153 @@ mensajeDescarga = signal('');
     }
 
 }
+constructor() {
 
-    constructor() {
+    effect(() => {
 
-        effect(() => {
+        const id = this.obraId();
+        const usuarioId = this.sesion.usuarioId();
 
-            const id = this.obraId();
-            const usuarioId = this.sesion.usuarioId();
+        untracked(() => {
 
-            this.imagenError.set(false);
-
-            if (id && usuarioId) {
-
-                untracked(() => {
-
-                    this.servicioObras.registrarVisualizacion(
-                        id,
-                        usuarioId
-                    );
-
-                });
-
-            }
+            void this.consultarObra(id, usuarioId);
 
         });
 
+    });
+
+}
+
+private async consultarObra(
+    id: string,
+    usuarioId: string
+): Promise<void> {
+
+    const version = ++this.versionConsulta;
+
+    this.accesoConfirmado.set(false);
+    this.imagenError.set(false);
+    this.errorObra.set('');
+    this.errorDescarga.set('');
+    this.mensajeDescarga.set('');
+
+    this.renovacionIntentada = false;
+
+    if (!id || !usuarioId) {
+
+        this.cargandoObra.set(false);
+
+        return;
+
     }
+
+    this.cargandoObra.set(true);
+
+    try {
+
+        const obra =
+            await this.servicioObras.cargarObra(id);
+
+        if (
+            version !== this.versionConsulta ||
+            id !== this.obraId() ||
+            usuarioId !== this.sesion.usuarioId()
+        ) {
+            return;
+        }
+
+        if (!obra) {
+
+            this.errorObra.set(
+                this.servicioObras.error() ||
+                'No se pudo consultar la obra.'
+            );
+
+            return;
+
+        }
+
+      this.accesoConfirmado.set(true);
+
+if (obra.autorId !== usuarioId) {
+
+    void this.servicioObras.registrarVisualizacion(
+        id,
+        usuarioId
+    );
+
+} else {
+
+    void this.servicioSolicitudes.cargarSolicitudes();
+
+}
+
+    } finally {
+
+        if (version === this.versionConsulta) {
+
+            this.cargandoObra.set(false);
+
+        }
+
+    }
+
+}
+
+async renovarImagen(): Promise<void> {
+
+    if (this.renovacionIntentada) {
+
+        this.imagenError.set(true);
+
+        return;
+
+    }
+
+    this.renovacionIntentada = true;
+
+    const id = this.obraId();
+    const usuarioId = this.sesion.usuarioId();
+    const version = this.versionConsulta;
+
+    const imagenAnterior = this.obra()?.imagen;
+
+    this.imagenError.set(true);
+
+    const obra =
+        await this.servicioObras.cargarObra(id);
+
+    if (
+        version !== this.versionConsulta ||
+        id !== this.obraId() ||
+        usuarioId !== this.sesion.usuarioId()
+    ) {
+        return;
+    }
+
+    if (!obra) {
+
+        this.accesoConfirmado.set(false);
+
+        this.errorObra.set(
+            this.servicioObras.error() ||
+            'No se pudo recuperar la obra.'
+        );
+
+        return;
+
+    }
+
+    if (
+        obra.imagen &&
+        obra.imagen !== imagenAnterior
+    ) {
+
+        this.imagenError.set(false);
+
+    }
+
+}
 
     obtenerRellenoEstrella(
     puntuacion: number,

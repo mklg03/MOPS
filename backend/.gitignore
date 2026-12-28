@@ -1,0 +1,39 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Credenciales privadas
+firebase-key.json
+*firebase-adminsdk*.json
+serviceAccountKey.json
+*.pem
+*.key
+
+# Compilaciones
+dist/
+build/
+.angular/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Python (futuro módulo de IA)
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+
+# Editores
+.vscode/
+.idea/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

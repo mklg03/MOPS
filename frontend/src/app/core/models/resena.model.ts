@@ -13,6 +13,7 @@ export interface Resena {
 
     autorId: string;
     evaluadorId: string;
+    evaluadorNombre?: string;
 
     contenido: string;
 

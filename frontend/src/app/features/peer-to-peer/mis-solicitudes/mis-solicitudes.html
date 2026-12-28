@@ -156,7 +156,11 @@
                     <button
                         type="button"
                         class="boton-cancelar"
-                        [disabled]="solicitudPorCancelar() === solicitud.id"
+                        [disabled]="
+    procesando() ||
+    cargando() ||
+    solicitudPorCancelar() === solicitud.id
+"
                         (click)="solicitarCancelacion(solicitud)">
 
                         <i class="pi pi-times"></i>
@@ -216,24 +220,34 @@
 
                     <div class="confirmacion-acciones">
 
-                        <button
-                            type="button"
-                            class="mantener"
-                            (click)="mantenerSolicitud()">
+                       <button
+    type="button"
+    class="mantener"
+    [disabled]="procesando()"
+    (click)="mantenerSolicitud()">
 
-                            Mantener solicitud
+    Mantener solicitud
 
-                        </button>
+</button>
+                     <button
+    type="button"
+    class="confirmar-cancelacion"
+    [disabled]="procesando() || cargando()"
+    (click)="confirmarCancelacion(solicitud)">
 
-                        <button
-                            type="button"
-                            class="confirmar-cancelacion"
-                            (click)="confirmarCancelacion(solicitud)">
+    @if (procesando()) {
 
-                            Confirmar cancelación
+        <i class="pi pi-spin pi-spinner"></i>
 
-                        </button>
+        Cancelando...
 
+    } @else {
+
+        Confirmar cancelación
+
+    }
+
+</button>
                     </div>
 
                 </div>
@@ -242,9 +256,36 @@
 
         </article>
 
-    } @empty {
+    }@empty {
 
-        <div class="vacio">
+    <div class="vacio">
+
+        @if (cargando()) {
+
+            <i class="pi pi-spin pi-spinner"></i>
+
+            <h3>Cargando solicitudes</h3>
+
+            <p>
+                Consultando tus solicitudes de retroalimentación.
+            </p>
+
+        } @else if (error()) {
+
+            <i class="pi pi-exclamation-circle"></i>
+
+            <h3>No se pudieron consultar las solicitudes</h3>
+
+            <button
+                type="button"
+                class="boton"
+                (click)="cargarSolicitudes()">
+
+                Reintentar
+
+            </button>
+
+        } @else {
 
             <i class="pi pi-inbox"></i>
 
@@ -263,8 +304,9 @@
 
             </a>
 
-        </div>
+        }
 
-    }
+    </div>
 
+}
 </section>

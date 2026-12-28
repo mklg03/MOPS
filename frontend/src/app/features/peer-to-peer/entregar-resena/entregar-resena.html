@@ -6,7 +6,19 @@
 
 </a>
 
-@if (solicitud(); as datos) {
+@if (cargando()) {
+
+    <div class="no-disponible">
+
+        <i class="pi pi-spin pi-spinner"></i>
+
+        <h3>Cargando solicitud</h3>
+
+        <p>Consultando la información de la evaluación.</p>
+
+    </div>
+
+} @else if (solicitud(); as datos) {
 
     <section class="entrega">
 
@@ -39,7 +51,7 @@
                             <img
                                 [src]="datosObra.imagen"
                                 [alt]="datosObra.titulo"
-                                (error)="imagenError.set(true)"
+                               (error)="renovarImagen()"
                             />
 
                         } @else {
@@ -63,7 +75,7 @@
                 <button
                     class="boton-descargar"
                     type="button"
-                    [disabled]="descargando() || !obra()?.imagen || imagenError()"
+                   [disabled]="descargando() || procesando() || !obra()"
                     (click)="descargar()">
 
                     <i [class]="descargando()
@@ -158,26 +170,27 @@
 
                         <h4>{{ aspecto }}</h4>
 
-                        <span class="puntuacion">
+                      <span class="puntuacion">
 
-                            @if (obtenerPuntuacion(aspecto) > 0) {
+    @if (obtenerPuntuacionVisual(aspecto) > 0) {
 
-                                {{ obtenerPuntuacion(aspecto) }}/5
+        {{ obtenerPuntuacionVisual(aspecto) }}/5
 
-                            } @else {
+    } @else {
 
-                                Sin valorar
+        Sin valorar
 
-                            }
+    }
 
-                        </span>
+</span>
 
                     </div>
 
-                 <div
+                <div
     class="estrellas"
     role="group"
-    [attr.aria-label]="'Valoración de ' + aspecto">
+    [attr.aria-label]="'Valoración de ' + aspecto"
+    (mouseleave)="limpiarPrevisualizacion()">
 
     @for (nivel of niveles; track nivel) {
 
@@ -207,11 +220,20 @@
                 <button
                     type="button"
                     class="mitad izquierda"
+                    [disabled]="procesando()"
                     [attr.aria-label]="(nivel - 0.5) + ' de 5'"
                     [attr.aria-pressed]="
                         obtenerPuntuacion(aspecto) === nivel - 0.5
                     "
-                    [title]="(nivel - 0.5) + '/5'"
+                    (mouseenter)="previsualizarValoracion(
+                        aspecto,
+                        nivel - 0.5
+                    )"
+                    (focus)="previsualizarValoracion(
+                        aspecto,
+                        nivel - 0.5
+                    )"
+                    (blur)="limpiarPrevisualizacion()"
                     (click)="puntuarAspecto(
                         aspecto,
                         nivel - 0.5
@@ -225,12 +247,24 @@
                 type="button"
                 class="mitad derecha"
                 [class.completa]="nivel === 1"
+                [disabled]="procesando()"
                 [attr.aria-label]="nivel + ' de 5'"
                 [attr.aria-pressed]="
                     obtenerPuntuacion(aspecto) === nivel
                 "
-                [title]="nivel + '/5'"
-                (click)="puntuarAspecto(aspecto, nivel)">
+                (mouseenter)="previsualizarValoracion(
+                    aspecto,
+                    nivel
+                )"
+                (focus)="previsualizarValoracion(
+                    aspecto,
+                    nivel
+                )"
+                (blur)="limpiarPrevisualizacion()"
+                (click)="puntuarAspecto(
+                    aspecto,
+                    nivel
+                )">
 
             </button>
 
@@ -239,14 +273,14 @@
     }
 
 </div>
+    
+                  <span class="etiqueta-valoracion">
 
-                    <span class="etiqueta-valoracion">
+    {{ obtenerEtiqueta(
+        obtenerPuntuacionVisual(aspecto)
+    ) }}
 
-                        {{ obtenerEtiqueta(
-                            obtenerPuntuacion(aspecto)
-                        ) }}
-
-                    </span>
+</span>
 
                 </article>
 
@@ -286,14 +320,16 @@
 
 </p>
 
-                <textarea
-                    id="resena"
-                    name="resena"
-                    [ngModel]="contenido()"
-                    (ngModelChange)="contenido.set($event)"
-                    placeholder="Describe los aspectos positivos de la obra, los elementos que podrían mejorar y tus recomendaciones..."
-                    rows="12">
-                </textarea>
+              <textarea
+    id="resena"
+    name="resena"
+    maxlength="10000"
+    [disabled]="procesando()"
+    [ngModel]="contenido()"
+    (ngModelChange)="contenido.set($event)"
+    placeholder="Describe los aspectos positivos de la obra, los elementos que podrían mejorar y tus recomendaciones..."
+    rows="12">
+</textarea>
 
                 <div
                     class="contador"
@@ -345,17 +381,25 @@
                         Cancelar
 
                     </a>
+<button
+    type="submit"
+    [disabled]="!puedeEntregar()">
 
-                    <button
-                        type="submit"
-                        [disabled]="!puedeEntregar() || descargando()">
+    @if (procesando()) {
 
-                        <i class="pi pi-send"></i>
+        <i class="pi pi-spin pi-spinner"></i>
 
-                        Entregar reseña
+        Entregando reseña...
 
-                    </button>
+    } @else {
 
+        <i class="pi pi-send"></i>
+
+        Entregar reseña
+
+    }
+
+</button>
                 </div>
 
             </form>
@@ -372,10 +416,12 @@
 
         <h3>Solicitud no disponible</h3>
 
-        <p>
-            La solicitud no existe, ya fue entregada
-            o no está asignada a tu cuenta.
-        </p>
+      <p>
+    {{
+        error() ||
+        'La solicitud no existe, ya fue entregada o no está asignada a tu cuenta.'
+    }}
+</p>
 
         <a routerLink="/peer-to-peer/mis-trabajos">
 

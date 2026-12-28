@@ -1,19 +1,36 @@
-import { Injectable, inject, signal } from '@angular/core';
+import {
+    Injectable,
+    inject,
+    signal,
+    effect,
+    untracked
+} from '@angular/core';
+
+import {
+    HttpClient,
+    HttpHeaders
+} from '@angular/common/http';
+
+import { firstValueFrom } from 'rxjs';
 
 import { SesionService } from './sesion.service';
 
 import {
-    MovimientoCredito,
-    TipoMovimientoCredito
+    MovimientoCredito
 } from '../models/movimiento-credito.model';
 
-interface ReservaCredito {
+interface RespuestaResumen {
 
-    solicitudId: string;
-    autorId: string;
-    cantidad: number;
+    success: boolean;
+    saldoDisponible: number;
+    creditosReservados: number;
 
-    estado: 'reservada' | 'transferida' | 'devuelta';
+}
+
+interface RespuestaMovimientos {
+
+    success: boolean;
+    movimientos: MovimientoCredito[];
 
 }
 
@@ -22,110 +39,290 @@ interface ReservaCredito {
 })
 export class CreditosService {
 
+    private http = inject(HttpClient);
     private sesion = inject(SesionService);
+
+    private readonly API_URL =
+        'http://127.0.0.1:3000/api/creditos';
 
     private movimientos = signal<MovimientoCredito[]>([]);
 
-    private reservas = signal<ReservaCredito[]>([]);
+    private reservados = signal(0);
+
+    private versionSesion = 0;
+    private versionCarga = 0;
+
+    cargando = signal(false);
+    error = signal('');
+
+    constructor() {
+
+        effect(() => {
+
+            const usuarioId = this.sesion.usuarioId();
+
+            this.versionSesion++;
+            this.versionCarga++;
+
+            this.movimientos.set([]);
+            this.reservados.set(0);
+
+            this.cargando.set(false);
+            this.error.set('');
+
+            if (usuarioId) {
+
+                untracked(() => {
+
+                    void this.cargarCreditos();
+
+                });
+
+            }
+
+        });
+
+    }
+
+    // =====================================================
+    // AUTENTICACIÓN
+    // =====================================================
+
+    private async obtenerHeaders(): Promise<HttpHeaders> {
+
+        const token = await this.sesion.obtenerToken();
+
+        if (!token) {
+
+            throw new Error('Debes iniciar sesión.');
+
+        }
+
+        return new HttpHeaders({
+
+            Authorization: `Bearer ${token}`
+
+        });
+
+    }
+
+    private sesionVigente(
+        usuarioId: string,
+        version: number
+    ): boolean {
+
+        return (
+            usuarioId === this.sesion.usuarioId() &&
+            version === this.versionSesion
+        );
+
+    }
+
+    // =====================================================
+    // CARGAR INFORMACIÓN ECONÓMICA
+    // =====================================================
+
+    async cargarCreditos(): Promise<boolean> {
+
+        const usuarioId = this.sesion.usuarioId();
+        const version = this.versionSesion;
+        const carga = ++this.versionCarga;
+
+        if (!usuarioId) {
+            return false;
+        }
+
+        this.cargando.set(true);
+        this.error.set('');
+
+        try {
+
+            const headers = await this.obtenerHeaders();
+
+            if (!this.sesionVigente(usuarioId, version)) {
+                return false;
+            }
+
+            const [resumen, historial] = await Promise.all([
+
+                firstValueFrom(
+
+                    this.http.get<RespuestaResumen>(
+                        `${this.API_URL}/resumen`,
+                        { headers }
+                    )
+
+                ),
+
+                firstValueFrom(
+
+                    this.http.get<RespuestaMovimientos>(
+                        `${this.API_URL}/movimientos`,
+                        { headers }
+                    )
+
+                )
+
+            ]);
+
+            if (
+                !this.sesionVigente(usuarioId, version) ||
+                carga !== this.versionCarga
+            ) {
+                return false;
+            }
+
+            this.reservados.set(
+                resumen.creditosReservados
+            );
+
+            this.movimientos.set(
+                historial.movimientos
+            );
+
+            // Sincronizar el saldo del perfil y del header.
+
+            await this.sesion.actualizarPerfil();
+
+            if (
+                !this.sesionVigente(usuarioId, version) ||
+                carga !== this.versionCarga
+            ) {
+                return false;
+            }
+
+            return true;
+
+        } catch (error) {
+
+            if (
+                this.sesionVigente(usuarioId, version) &&
+                carga === this.versionCarga
+            ) {
+
+                this.error.set(
+                    this.obtenerMensajeError(error)
+                );
+
+            }
+
+            return false;
+
+        } finally {
+
+            if (
+                this.sesionVigente(usuarioId, version) &&
+                carga === this.versionCarga
+            ) {
+
+                this.cargando.set(false);
+
+            }
+
+        }
+
+    }
+
+    // =====================================================
+    // CONSULTAR SALDO
+    // =====================================================
 
     obtenerSaldo(usuarioId: string): number {
+
+        if (
+            !usuarioId ||
+            usuarioId !== this.sesion.usuarioId()
+        ) {
+            return 0;
+        }
 
         return this.sesion.obtenerSaldo(usuarioId);
 
     }
 
-    obtenerMovimientos(usuarioId: string): MovimientoCredito[] {
+    // =====================================================
+    // CONSULTAR MOVIMIENTOS
+    // =====================================================
+
+    obtenerMovimientos(
+        usuarioId: string
+    ): MovimientoCredito[] {
+
+        if (
+            !usuarioId ||
+            usuarioId !== this.sesion.usuarioId()
+        ) {
+            return [];
+        }
 
         return this.movimientos()
+
             .filter(movimiento =>
                 movimiento.usuarioId === usuarioId
             )
-            .reverse();
 
-    }
+            .sort((a, b) =>
 
-    obtenerCreditosReservados(usuarioId: string): number {
+                new Date(b.fecha).getTime() -
+                new Date(a.fecha).getTime()
 
-        return this.reservas()
-            .filter(reserva =>
-                reserva.autorId === usuarioId &&
-                reserva.estado === 'reservada'
-            )
-            .reduce(
-                (total, reserva) => total + reserva.cantidad,
-                0
             );
 
     }
+
+    // =====================================================
+    // CONSULTAR CRÉDITOS RESERVADOS
+    // =====================================================
+
+    obtenerCreditosReservados(
+        usuarioId: string
+    ): number {
+
+        if (
+            !usuarioId ||
+            usuarioId !== this.sesion.usuarioId()
+        ) {
+            return 0;
+        }
+
+        return this.reservados();
+
+    }
+
+    // =====================================================
+    // COMPROBAR SALDO DISPONIBLE
+    // =====================================================
 
     tieneSaldoSuficiente(
         usuarioId: string,
         cantidad: number
     ): boolean {
 
-        return !!this.sesion.obtenerUsuarioPorId(usuarioId) &&
+        return (
+
+            !!usuarioId &&
+
+            usuarioId === this.sesion.usuarioId() &&
+
             Number.isSafeInteger(cantidad) &&
+
             cantidad > 0 &&
-            this.obtenerSaldo(usuarioId) >= cantidad;
+
+            this.obtenerSaldo(usuarioId) >= cantidad
+
+        );
 
     }
 
-    private registrarMovimiento(
-        usuarioId: string,
-        tipo: TipoMovimientoCredito,
-        cantidad: number,
-        saldoAnterior: number,
-        saldoPosterior: number,
-        descripcion: string,
-        solicitudId?: string
-    ): void {
+    // =====================================================
+    // COMPATIBILIDAD TEMPORAL
+    // =====================================================
 
-        const movimiento: MovimientoCredito = {
+    registrarBienvenida(
+        usuarioId: string
+    ): boolean {
 
-            id: crypto.randomUUID(),
-            usuarioId,
-            tipo,
-            cantidad,
-            saldoAnterior,
-            saldoPosterior,
-            descripcion,
-            fecha: new Date().toISOString(),
-            solicitudId
-
-        };
-
-        this.movimientos.update(actuales => [
-            ...actuales,
-            movimiento
-        ]);
-
-    }
-
-    registrarBienvenida(usuarioId: string): boolean {
-
-        const usuario =
-            this.sesion.obtenerUsuarioPorId(usuarioId);
-
-        const registrada = this.movimientos().some(
-            movimiento =>
-                movimiento.usuarioId === usuarioId &&
-                movimiento.tipo === 'bienvenida'
-        );
-
-        if (!usuario || registrada || usuario.tokens !== 3) {
-            return false;
-        }
-
-        this.registrarMovimiento(
-            usuarioId,
-            'bienvenida',
-            3,
-            0,
-            3,
-            'Bonificación de bienvenida a MOPS'
-        );
-
-        return true;
+        return false;
 
     }
 
@@ -135,58 +332,7 @@ export class CreditosService {
         cantidad: number
     ): boolean {
 
-        const existe = this.reservas().some(
-            reserva => reserva.solicitudId === solicitudId
-        );
-
-        if (
-            !solicitudId ||
-            existe ||
-            cantidad < 1 ||
-            cantidad > 3 ||
-            !this.tieneSaldoSuficiente(autorId, cantidad)
-        ) {
-            return false;
-        }
-
-        const saldoAnterior = this.obtenerSaldo(autorId);
-
-        const saldoPosterior = saldoAnterior - cantidad;
-
-        const actualizado = this.sesion.actualizarSaldoUsuario(
-            autorId,
-            saldoPosterior
-        );
-
-        if (!actualizado) {
-            return false;
-        }
-
-        const reserva: ReservaCredito = {
-
-            solicitudId,
-            autorId,
-            cantidad,
-            estado: 'reservada'
-
-        };
-
-        this.reservas.update(actuales => [
-            ...actuales,
-            reserva
-        ]);
-
-        this.registrarMovimiento(
-            autorId,
-            'reserva',
-            -cantidad,
-            saldoAnterior,
-            saldoPosterior,
-            'Reserva de créditos para solicitud de retroalimentación',
-            solicitudId
-        );
-
-        return true;
+        return false;
 
     }
 
@@ -196,59 +342,7 @@ export class CreditosService {
         evaluadorId: string
     ): boolean {
 
-        const reserva = this.reservas().find(
-            reserva => reserva.solicitudId === solicitudId
-        );
-
-        if (
-            !reserva ||
-            reserva.estado !== 'reservada' ||
-            reserva.autorId !== autorId ||
-            reserva.autorId === evaluadorId ||
-            !this.sesion.obtenerUsuarioPorId(evaluadorId)
-        ) {
-            return false;
-        }
-
-        const saldoAnterior = this.obtenerSaldo(evaluadorId);
-
-        const saldoPosterior =
-            saldoAnterior + reserva.cantidad;
-
-        const actualizado = this.sesion.actualizarSaldoUsuario(
-            evaluadorId,
-            saldoPosterior
-        );
-
-        if (!actualizado) {
-            return false;
-        }
-
-        this.reservas.update(actuales =>
-
-            actuales.map(actual =>
-
-                actual.solicitudId === solicitudId
-
-                    ? { ...actual, estado: 'transferida' }
-
-                    : actual
-
-            )
-
-        );
-
-        this.registrarMovimiento(
-            evaluadorId,
-            'recompensa',
-            reserva.cantidad,
-            saldoAnterior,
-            saldoPosterior,
-            'Recompensa por evaluación completada',
-            solicitudId
-        );
-
-        return true;
+        return false;
 
     }
 
@@ -257,57 +351,25 @@ export class CreditosService {
         autorId: string
     ): boolean {
 
-        const reserva = this.reservas().find(
-            reserva => reserva.solicitudId === solicitudId
-        );
+        return false;
 
-        if (
-            !reserva ||
-            reserva.autorId !== autorId ||
-            reserva.estado !== 'reservada'
-        ) {
-            return false;
+    }
+
+    // =====================================================
+    // ERRORES
+    // =====================================================
+
+    private obtenerMensajeError(error: any): string {
+
+        if (error?.status === 0) {
+
+            return 'No se pudo establecer conexión con el servidor de MOPS.';
+
         }
 
-        const saldoAnterior = this.obtenerSaldo(autorId);
-
-        const saldoPosterior =
-            saldoAnterior + reserva.cantidad;
-
-        const actualizado = this.sesion.actualizarSaldoUsuario(
-            autorId,
-            saldoPosterior
-        );
-
-        if (!actualizado) {
-            return false;
-        }
-
-        this.reservas.update(actuales =>
-
-            actuales.map(actual =>
-
-                actual.solicitudId === solicitudId
-
-                    ? { ...actual, estado: 'devuelta' }
-
-                    : actual
-
-            )
-
-        );
-
-        this.registrarMovimiento(
-            autorId,
-            'devolucion',
-            reserva.cantidad,
-            saldoAnterior,
-            saldoPosterior,
-            'Devolución de créditos por solicitud cancelada',
-            solicitudId
-        );
-
-        return true;
+        return error?.error?.error
+            || error?.message
+            || 'No se pudo consultar la información de créditos.';
 
     }
 

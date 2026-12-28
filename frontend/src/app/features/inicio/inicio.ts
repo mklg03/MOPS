@@ -17,6 +17,16 @@ export class Inicio {
     private sesion = inject(SesionService);
     private servicioObras = inject(ObrasService);
 
+    cargando = this.servicioObras.cargando;
+
+    error = this.servicioObras.error;
+
+    ngOnInit(): void {
+
+    void this.servicioObras.cargarObras();
+
+}
+
     nombre = computed(() =>
         this.sesion.usuarioActual()?.nombre.split(' ')[0]
         ?? 'Artista'
@@ -26,13 +36,18 @@ export class Inicio {
 
         [...this.servicioObras.obtenerObrasPublicas()]
             .sort((a, b) =>
-                new Date(b.fechaPublicacion).getTime() -
-                new Date(a.fechaPublicacion).getTime()
+
+                new Date(
+                    b.fechaPublicacion ?? b.fechaCreacion
+                ).getTime() -
+
+                new Date(
+                    a.fechaPublicacion ?? a.fechaCreacion
+                ).getTime()
+
             )
             .slice(0, 8)
 
     );
-
-  
 
 }

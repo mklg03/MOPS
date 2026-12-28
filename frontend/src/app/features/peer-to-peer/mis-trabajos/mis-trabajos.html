@@ -5,6 +5,18 @@
         <p>Gestiona las solicitudes de retroalimentación que has aceptado.</p>
     </div>
 
+    @if (error()) {
+
+    <div class="error" role="alert">
+
+        <i class="pi pi-exclamation-circle"></i>
+
+        {{ error() }}
+
+    </div>
+
+}
+
     @for (trabajo of trabajos(); track trabajo.id) {
 
         <article class="tarjeta">
@@ -17,10 +29,24 @@
                 </div>
 
                 <div class="recompensa">
-                    <i class="pi pi-wallet"></i>
-                    <strong>{{ trabajo.recompensa }}</strong>
-                    <span>Créditos</span>
-                </div>
+
+    <i class="pi pi-wallet"></i>
+
+    <strong>{{ trabajo.recompensa }}</strong>
+
+    <span>Créditos</span>
+
+    @if (trabajo.estado === 'completada') {
+
+        <small>Recibidos</small>
+
+    } @else {
+
+        <small>Pendientes</small>
+
+    }
+
+</div>
 
             </div>
 
@@ -44,9 +70,9 @@
                             En progreso
                         }
 
-                        @case ('entregada') {
-                            Entregada
-                        }
+                      @case ('entregada') {
+    Pendiente de confirmación
+}
 
                         @case ('completada') {
                             Completada
@@ -90,14 +116,42 @@
 
     } @empty {
 
-        <div class="vacio">
+    <div class="vacio">
+
+        @if (cargando()) {
+
+            <i class="pi pi-spin pi-spinner"></i>
+
+            <h3>Cargando trabajos</h3>
+
+            <p>
+                Consultando las solicitudes que has aceptado.
+            </p>
+
+        } @else if (error()) {
+
+            <i class="pi pi-exclamation-circle"></i>
+
+            <h3>No se pudieron consultar los trabajos</h3>
+
+            <button
+                type="button"
+                class="boton-reintentar"
+                (click)="cargarTrabajos()">
+
+                Reintentar
+
+            </button>
+
+        } @else {
 
             <i class="pi pi-inbox"></i>
 
             <h3>No tienes trabajos asignados</h3>
 
             <p>
-                Acepta una solicitud para comenzar a ofrecer retroalimentación.
+                Acepta una solicitud para comenzar
+                a ofrecer retroalimentación.
             </p>
 
             <a routerLink="/peer-to-peer">
@@ -106,8 +160,10 @@
 
             </a>
 
-        </div>
+        }
 
-    }
+    </div>
+
+}
 
 </section>

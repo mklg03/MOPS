@@ -17,6 +17,10 @@ export class Explorar {
 
     private servicioObras = inject(ObrasService);
 
+    cargando = this.servicioObras.cargando;
+
+    error = this.servicioObras.error;
+
     busqueda = signal('');
     categoria = signal('Todas');
     orden = signal<OrdenObras>('recientes');
@@ -66,8 +70,15 @@ export class Explorar {
             default:
 
                 return ordenadas.sort((a, b) =>
-                    new Date(b.fechaPublicacion).getTime() -
-                    new Date(a.fechaPublicacion).getTime()
+
+                    new Date(
+                        b.fechaPublicacion ?? b.fechaCreacion
+                    ).getTime() -
+
+                    new Date(
+                        a.fechaPublicacion ?? a.fechaCreacion
+                    ).getTime()
+
                 );
 
         }
@@ -85,5 +96,11 @@ export class Explorar {
         this.orden.set('recientes');
 
     }
+
+    ngOnInit(): void {
+
+    void this.servicioObras.cargarObras();
+
+}
 
 }

@@ -1,0 +1,2930 @@
+{
+    "estado": "completado",
+    "experimento": "Prueba 4 - Polaridad de reseñas integrales",
+    "modelo": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+    "aspectos": [
+        "Composición",
+        "Iluminación",
+        "Color"
+    ],
+    "polaridades": [
+        "favorable",
+        "desfavorable",
+        "neutra",
+        "mixta"
+    ],
+    "totalResenas": 15,
+    "totalOpinionesReferencia": 45,
+    "totalPredicciones": 90,
+    "totalDiscrepanciasIntencionales": 5,
+    "tiempoCargaModeloSegundos": 4.7919,
+    "prueba4A": {
+        "nombre": "4A - Integral sin estrellas",
+        "estructura": "integral",
+        "utilizaEstrellas": false,
+        "totalResenas": 15,
+        "tiempoProcesamientoSegundos": 497.6278,
+        "evaluacionGeneral": {
+            "totalEvaluaciones": 45,
+            "aciertos": 15,
+            "exactitud": 0.3333333333333333,
+            "f1Macro": 0.2936594202898551,
+            "reporteClasificacion": {
+                "favorable": {
+                    "precision": 1.0,
+                    "recall": 0.14285714285714285,
+                    "f1-score": 0.25,
+                    "support": 14.0
+                },
+                "desfavorable": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1-score": 0.0,
+                    "support": 13.0
+                },
+                "neutra": {
+                    "precision": 0.6666666666666666,
+                    "recall": 0.4444444444444444,
+                    "f1-score": 0.5333333333333333,
+                    "support": 9.0
+                },
+                "mixta": {
+                    "precision": 0.24324324324324326,
+                    "recall": 1.0,
+                    "f1-score": 0.391304347826087,
+                    "support": 9.0
+                },
+                "accuracy": 0.3333333333333333,
+                "macro avg": {
+                    "precision": 0.47747747747747743,
+                    "recall": 0.3968253968253968,
+                    "f1-score": 0.2936594202898551,
+                    "support": 45.0
+                },
+                "weighted avg": {
+                    "precision": 0.4930930930930931,
+                    "recall": 0.3333333333333333,
+                    "f1-score": 0.26270531400966185,
+                    "support": 45.0
+                }
+            },
+            "matrizConfusion": [
+                [
+                    2,
+                    0,
+                    1,
+                    11
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    12
+                ],
+                [
+                    0,
+                    0,
+                    4,
+                    5
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    9
+                ]
+            ],
+            "ordenPolaridades": [
+                "favorable",
+                "desfavorable",
+                "neutra",
+                "mixta"
+            ]
+        },
+        "evaluacionPorAspecto": [
+            {
+                "aspecto": "Composición",
+                "totalEvaluaciones": 15,
+                "aciertos": 5,
+                "exactitud": 0.3333333333333333,
+                "f1Macro": 0.2833333333333333,
+                "reporteClasificacion": {
+                    "favorable": {
+                        "precision": 1.0,
+                        "recall": 0.2,
+                        "f1-score": 0.3333333333333333,
+                        "support": 5.0
+                    },
+                    "desfavorable": {
+                        "precision": 0.0,
+                        "recall": 0.0,
+                        "f1-score": 0.0,
+                        "support": 4.0
+                    },
+                    "neutra": {
+                        "precision": 0.5,
+                        "recall": 0.3333333333333333,
+                        "f1-score": 0.4,
+                        "support": 3.0
+                    },
+                    "mixta": {
+                        "precision": 0.25,
+                        "recall": 1.0,
+                        "f1-score": 0.4,
+                        "support": 3.0
+                    },
+                    "accuracy": 0.3333333333333333,
+                    "macro avg": {
+                        "precision": 0.4375,
+                        "recall": 0.3833333333333333,
+                        "f1-score": 0.2833333333333333,
+                        "support": 15.0
+                    },
+                    "weighted avg": {
+                        "precision": 0.48333333333333334,
+                        "recall": 0.3333333333333333,
+                        "f1-score": 0.2711111111111111,
+                        "support": 15.0
+                    }
+                },
+                "matrizConfusion": [
+                    [
+                        1,
+                        0,
+                        1,
+                        3
+                    ],
+                    [
+                        0,
+                        0,
+                        0,
+                        4
+                    ],
+                    [
+                        0,
+                        0,
+                        1,
+                        2
+                    ],
+                    [
+                        0,
+                        0,
+                        0,
+                        3
+                    ]
+                ],
+                "ordenPolaridades": [
+                    "favorable",
+                    "desfavorable",
+                    "neutra",
+                    "mixta"
+                ]
+            },
+            {
+                "aspecto": "Iluminación",
+                "totalEvaluaciones": 15,
+                "aciertos": 5,
+                "exactitud": 0.3333333333333333,
+                "f1Macro": 0.21764705882352942,
+                "reporteClasificacion": {
+                    "favorable": {
+                        "precision": 0.0,
+                        "recall": 0.0,
+                        "f1-score": 0.0,
+                        "support": 4.0
+                    },
+                    "desfavorable": {
+                        "precision": 0.0,
+                        "recall": 0.0,
+                        "f1-score": 0.0,
+                        "support": 4.0
+                    },
+                    "neutra": {
+                        "precision": 0.5,
+                        "recall": 0.3333333333333333,
+                        "f1-score": 0.4,
+                        "support": 3.0
+                    },
+                    "mixta": {
+                        "precision": 0.3076923076923077,
+                        "recall": 1.0,
+                        "f1-score": 0.47058823529411764,
+                        "support": 4.0
+                    },
+                    "accuracy": 0.3333333333333333,
+                    "macro avg": {
+                        "precision": 0.20192307692307693,
+                        "recall": 0.3333333333333333,
+                        "f1-score": 0.21764705882352942,
+                        "support": 15.0
+                    },
+                    "weighted avg": {
+                        "precision": 0.18205128205128204,
+                        "recall": 0.3333333333333333,
+                        "f1-score": 0.2054901960784314,
+                        "support": 15.0
+                    }
+                },
+                "matrizConfusion": [
+                    [
+                        0,
+                        0,
+                        0,
+                        4
+                    ],
+                    [
+                        0,
+                        0,
+                        1,
+                        3
+                    ],
+                    [
+                        0,
+                        0,
+                        1,
+                        2
+                    ],
+                    [
+                        0,
+                        0,
+                        0,
+                        4
+                    ]
+                ],
+                "ordenPolaridades": [
+                    "favorable",
+                    "desfavorable",
+                    "neutra",
+                    "mixta"
+                ]
+            },
+            {
+                "aspecto": "Color",
+                "totalEvaluaciones": 15,
+                "aciertos": 5,
+                "exactitud": 0.3333333333333333,
+                "f1Macro": 0.3547619047619047,
+                "reporteClasificacion": {
+                    "favorable": {
+                        "precision": 1.0,
+                        "recall": 0.2,
+                        "f1-score": 0.3333333333333333,
+                        "support": 5.0
+                    },
+                    "desfavorable": {
+                        "precision": 0.0,
+                        "recall": 0.0,
+                        "f1-score": 0.0,
+                        "support": 5.0
+                    },
+                    "neutra": {
+                        "precision": 1.0,
+                        "recall": 0.6666666666666666,
+                        "f1-score": 0.8,
+                        "support": 3.0
+                    },
+                    "mixta": {
+                        "precision": 0.16666666666666666,
+                        "recall": 1.0,
+                        "f1-score": 0.2857142857142857,
+                        "support": 2.0
+                    },
+                    "accuracy": 0.3333333333333333,
+                    "macro avg": {
+                        "precision": 0.5416666666666666,
+                        "recall": 0.4666666666666667,
+                        "f1-score": 0.3547619047619047,
+                        "support": 15.0
+                    },
+                    "weighted avg": {
+                        "precision": 0.5555555555555556,
+                        "recall": 0.3333333333333333,
+                        "f1-score": 0.30920634920634915,
+                        "support": 15.0
+                    }
+                },
+                "matrizConfusion": [
+                    [
+                        1,
+                        0,
+                        0,
+                        4
+                    ],
+                    [
+                        0,
+                        0,
+                        0,
+                        5
+                    ],
+                    [
+                        0,
+                        0,
+                        2,
+                        1
+                    ],
+                    [
+                        0,
+                        0,
+                        0,
+                        2
+                    ]
+                ],
+                "ordenPolaridades": [
+                    "favorable",
+                    "desfavorable",
+                    "neutra",
+                    "mixta"
+                ]
+            }
+        ],
+        "evaluacionConDiscrepancias": {
+            "totalEvaluaciones": 5,
+            "aciertos": 0,
+            "exactitud": 0.0,
+            "f1Macro": 0.0,
+            "reporteClasificacion": {
+                "favorable": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1-score": 0.0,
+                    "support": 3.0
+                },
+                "desfavorable": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1-score": 0.0,
+                    "support": 2.0
+                },
+                "neutra": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1-score": 0.0,
+                    "support": 0.0
+                },
+                "mixta": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1-score": 0.0,
+                    "support": 0.0
+                },
+                "accuracy": 0.0,
+                "macro avg": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1-score": 0.0,
+                    "support": 5.0
+                },
+                "weighted avg": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1-score": 0.0,
+                    "support": 5.0
+                }
+            },
+            "matrizConfusion": [
+                [
+                    0,
+                    0,
+                    1,
+                    2
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    2
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            ],
+            "ordenPolaridades": [
+                "favorable",
+                "desfavorable",
+                "neutra",
+                "mixta"
+            ]
+        },
+        "evaluacionSinDiscrepancias": {
+            "totalEvaluaciones": 40,
+            "aciertos": 15,
+            "exactitud": 0.375,
+            "f1Macro": 0.3269230769230769,
+            "reporteClasificacion": {
+                "favorable": {
+                    "precision": 1.0,
+                    "recall": 0.18181818181818182,
+                    "f1-score": 0.3076923076923077,
+                    "support": 11.0
+                },
+                "desfavorable": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1-score": 0.0,
+                    "support": 11.0
+                },
+                "neutra": {
+                    "precision": 0.8,
+                    "recall": 0.4444444444444444,
+                    "f1-score": 0.5714285714285714,
+                    "support": 9.0
+                },
+                "mixta": {
+                    "precision": 0.2727272727272727,
+                    "recall": 1.0,
+                    "f1-score": 0.42857142857142855,
+                    "support": 9.0
+                },
+                "accuracy": 0.375,
+                "macro avg": {
+                    "precision": 0.5181818181818182,
+                    "recall": 0.4065656565656566,
+                    "f1-score": 0.3269230769230769,
+                    "support": 40.0
+                },
+                "weighted avg": {
+                    "precision": 0.5163636363636364,
+                    "recall": 0.375,
+                    "f1-score": 0.30961538461538457,
+                    "support": 40.0
+                }
+            },
+            "matrizConfusion": [
+                [
+                    2,
+                    0,
+                    0,
+                    9
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    10
+                ],
+                [
+                    0,
+                    0,
+                    4,
+                    5
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    9
+                ]
+            ],
+            "ordenPolaridades": [
+                "favorable",
+                "desfavorable",
+                "neutra",
+                "mixta"
+            ]
+        },
+        "resenas": [
+            {
+                "resenaId": "resena001",
+                "contenido": "La distribución de los elementos es equilibrada. Las sombras ocultan demasiados detalles y la combinación de colores resulta armoniosa.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena001",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 4.5,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "favorable",
+                        "puntuacionModelo": 0.8091511130332947,
+                        "distribucion": {
+                            "favorable": 0.8091511130332947,
+                            "mixta": 0.18546037375926971,
+                            "neutra": 0.0035407734103500843,
+                            "desfavorable": 0.0018477238481864333
+                        },
+                        "coincidencia": true
+                    },
+                    {
+                        "resenaId": "resena001",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 2,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "desfavorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.947201132774353,
+                        "distribucion": {
+                            "mixta": 0.947201132774353,
+                            "favorable": 0.043785061687231064,
+                            "neutra": 0.007119848858565092,
+                            "desfavorable": 0.0018939559813588858
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena001",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 4.5,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "favorable",
+                        "puntuacionModelo": 0.8148910999298096,
+                        "distribucion": {
+                            "favorable": 0.8148910999298096,
+                            "mixta": 0.1782228946685791,
+                            "neutra": 0.005259762052446604,
+                            "desfavorable": 0.0016262190183624625
+                        },
+                        "coincidencia": true
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena002",
+                "contenido": "No sé dónde mirar primero porque hay demasiados elementos compitiendo. La luz natural resalta perfectamente las texturas. Los colores son convencionales, sin nada destacable.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena002",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 2,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "desfavorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.9083235859870911,
+                        "distribucion": {
+                            "mixta": 0.9083235859870911,
+                            "neutra": 0.04315714165568352,
+                            "favorable": 0.027973398566246033,
+                            "desfavorable": 0.020545877516269684
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena002",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 5,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.9656102657318115,
+                        "distribucion": {
+                            "mixta": 0.9656102657318115,
+                            "neutra": 0.019981976598501205,
+                            "favorable": 0.009365363977849483,
+                            "desfavorable": 0.0050423769280314445
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena002",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 3,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "neutra",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.8964245915412903,
+                        "distribucion": {
+                            "mixta": 0.8964245915412903,
+                            "neutra": 0.08763837069272995,
+                            "desfavorable": 0.010415928438305855,
+                            "favorable": 0.005521064158529043
+                        },
+                        "coincidencia": false
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena003",
+                "contenido": "El encuadre funciona bien, aunque dejaría más espacio alrededor del personaje. La iluminación es uniforme y no presenta características destacables. La saturación resulta excesiva.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena003",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 3.5,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "mixta",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.5600045919418335,
+                        "distribucion": {
+                            "mixta": 0.5600045919418335,
+                            "favorable": 0.18794475495815277,
+                            "neutra": 0.1765577495098114,
+                            "desfavorable": 0.07549291104078293
+                        },
+                        "coincidencia": true
+                    },
+                    {
+                        "resenaId": "resena003",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 3,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "neutra",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.8963570594787598,
+                        "distribucion": {
+                            "mixta": 0.8963570594787598,
+                            "neutra": 0.06367599219083786,
+                            "favorable": 0.025828121230006218,
+                            "desfavorable": 0.014138828031718731
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena003",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 2,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "desfavorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.3915526568889618,
+                        "distribucion": {
+                            "mixta": 0.3915526568889618,
+                            "neutra": 0.26057571172714233,
+                            "favorable": 0.19823555648326874,
+                            "desfavorable": 0.14963604509830475
+                        },
+                        "coincidencia": false
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena004",
+                "contenido": "Me encanta cómo diriges la mirada hacia el centro de la escena. La luz aporta profundidad y los tonos cálidos combinan perfectamente.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena004",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 5,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.6350608468055725,
+                        "distribucion": {
+                            "mixta": 0.6350608468055725,
+                            "favorable": 0.3646848499774933,
+                            "desfavorable": 0.0001416378072462976,
+                            "neutra": 0.00011270315008005127
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena004",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 4.5,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.697432816028595,
+                        "distribucion": {
+                            "mixta": 0.697432816028595,
+                            "favorable": 0.30231472849845886,
+                            "neutra": 0.00012820094707421958,
+                            "desfavorable": 0.0001242566213477403
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena004",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 5,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.6331890821456909,
+                        "distribucion": {
+                            "mixta": 0.6331890821456909,
+                            "favorable": 0.36646175384521484,
+                            "neutra": 0.00019189763406757265,
+                            "desfavorable": 0.00015723526303190738
+                        },
+                        "coincidencia": false
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena005",
+                "contenido": "La distribución es caótica y dificulta entender la imagen. Está demasiado oscura y los colores compiten entre sí constantemente.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena005",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 1.5,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "desfavorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.627777099609375,
+                        "distribucion": {
+                            "mixta": 0.627777099609375,
+                            "desfavorable": 0.3272806406021118,
+                            "neutra": 0.024484604597091675,
+                            "favorable": 0.02045765332877636
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena005",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 2,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "desfavorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.7300274968147278,
+                        "distribucion": {
+                            "mixta": 0.7300274968147278,
+                            "desfavorable": 0.23938952386379242,
+                            "neutra": 0.01900855079293251,
+                            "favorable": 0.011574393138289452
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena005",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 1.5,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "desfavorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.6946054697036743,
+                        "distribucion": {
+                            "mixta": 0.6946054697036743,
+                            "desfavorable": 0.2761601507663727,
+                            "neutra": 0.01942739076912403,
+                            "favorable": 0.009806939400732517
+                        },
+                        "coincidencia": false
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena006",
+                "contenido": "La composición sigue una estructura convencional, sin elementos especialmente destacables. La iluminación tiene buenos reflejos, pero algunas zonas están sobreexpuestas. La paleta cromática está muy bien trabajada.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena006",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 3,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "neutra",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.591214120388031,
+                        "distribucion": {
+                            "mixta": 0.591214120388031,
+                            "neutra": 0.2286020815372467,
+                            "favorable": 0.09290637075901031,
+                            "desfavorable": 0.08727745711803436
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena006",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 3.5,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "mixta",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.8853476047515869,
+                        "distribucion": {
+                            "mixta": 0.8853476047515869,
+                            "neutra": 0.0735304206609726,
+                            "favorable": 0.02280091680586338,
+                            "desfavorable": 0.018321050330996513
+                        },
+                        "coincidencia": true
+                    },
+                    {
+                        "resenaId": "resena006",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 4.5,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.6544895172119141,
+                        "distribucion": {
+                            "mixta": 0.6544895172119141,
+                            "neutra": 0.2042418122291565,
+                            "favorable": 0.12267506122589111,
+                            "desfavorable": 0.01859365403652191
+                        },
+                        "coincidencia": false
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena007",
+                "contenido": "Esta brutal como organizaste los elementos. La luz no esta mal, pero las sombras se ven raras en algunas partes. Los colores no me gustan para nada.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena007",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 5,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.9151779413223267,
+                        "distribucion": {
+                            "mixta": 0.9151779413223267,
+                            "desfavorable": 0.07934504747390747,
+                            "neutra": 0.004947605077177286,
+                            "favorable": 0.0005294271977618337
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena007",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 3.5,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "mixta",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.946152925491333,
+                        "distribucion": {
+                            "mixta": 0.946152925491333,
+                            "desfavorable": 0.04710618406534195,
+                            "neutra": 0.006301120854914188,
+                            "favorable": 0.0004398050077725202
+                        },
+                        "coincidencia": true
+                    },
+                    {
+                        "resenaId": "resena007",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 1.5,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "desfavorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.6107750535011292,
+                        "distribucion": {
+                            "mixta": 0.6107750535011292,
+                            "desfavorable": 0.3562619388103485,
+                            "neutra": 0.0323067307472229,
+                            "favorable": 0.000656253017950803
+                        },
+                        "coincidencia": false
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena008",
+                "contenido": "El personaje está demasiado cerca del borde. La iluminación representa perfectamente una atmósfera triste y desoladora. Los tonos fríos refuerzan admirablemente esa sensación.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena008",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 2,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "desfavorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.6111913919448853,
+                        "distribucion": {
+                            "mixta": 0.6111913919448853,
+                            "desfavorable": 0.20886322855949402,
+                            "favorable": 0.15236057341098785,
+                            "neutra": 0.02758481726050377
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena008",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 5,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.7143704295158386,
+                        "distribucion": {
+                            "mixta": 0.7143704295158386,
+                            "desfavorable": 0.24305228888988495,
+                            "favorable": 0.03932039439678192,
+                            "neutra": 0.0032569023314863443
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena008",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 4.5,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.38548243045806885,
+                        "distribucion": {
+                            "mixta": 0.38548243045806885,
+                            "favorable": 0.28534942865371704,
+                            "desfavorable": 0.27281466126441956,
+                            "neutra": 0.05635348707437515
+                        },
+                        "coincidencia": false
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena009",
+                "contenido": "La distribución de los objetos es habitual para este tipo de ilustración. La iluminación es estándar, sin particularidades. La paleta utilizada tampoco presenta rasgos destacables.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena009",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 3,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "neutra",
+                        "polaridadDetectada": "neutra",
+                        "puntuacionModelo": 0.6172813773155212,
+                        "distribucion": {
+                            "neutra": 0.6172813773155212,
+                            "mixta": 0.2957232594490051,
+                            "favorable": 0.06854633241891861,
+                            "desfavorable": 0.018448997288942337
+                        },
+                        "coincidencia": true
+                    },
+                    {
+                        "resenaId": "resena009",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 3,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "neutra",
+                        "polaridadDetectada": "neutra",
+                        "puntuacionModelo": 0.9218670725822449,
+                        "distribucion": {
+                            "neutra": 0.9218670725822449,
+                            "mixta": 0.06950787454843521,
+                            "favorable": 0.006956540048122406,
+                            "desfavorable": 0.0016685383161529899
+                        },
+                        "coincidencia": true
+                    },
+                    {
+                        "resenaId": "resena009",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 3,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "neutra",
+                        "polaridadDetectada": "neutra",
+                        "puntuacionModelo": 0.6482762694358826,
+                        "distribucion": {
+                            "neutra": 0.6482762694358826,
+                            "mixta": 0.21252988278865814,
+                            "favorable": 0.09941638261079788,
+                            "desfavorable": 0.03977750241756439
+                        },
+                        "coincidencia": true
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena010",
+                "contenido": "El recorrido visual es interesante, pero el fondo distrae demasiado. Las sombras dificultan la lectura de la escena. Los colores principales combinan bien, aunque el fondo está muy saturado.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena010",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 3.5,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "mixta",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.6272668838500977,
+                        "distribucion": {
+                            "mixta": 0.6272668838500977,
+                            "desfavorable": 0.26716235280036926,
+                            "neutra": 0.05643948167562485,
+                            "favorable": 0.04913134127855301
+                        },
+                        "coincidencia": true
+                    },
+                    {
+                        "resenaId": "resena010",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 2,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "desfavorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.6016790866851807,
+                        "distribucion": {
+                            "mixta": 0.6016790866851807,
+                            "desfavorable": 0.3467828631401062,
+                            "neutra": 0.03100499138236046,
+                            "favorable": 0.020533109083771706
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena010",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 3.5,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "mixta",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.6127957105636597,
+                        "distribucion": {
+                            "mixta": 0.6127957105636597,
+                            "desfavorable": 0.31199365854263306,
+                            "neutra": 0.03863333910703659,
+                            "favorable": 0.03657731041312218
+                        },
+                        "coincidencia": true
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena011",
+                "contenido": "No cambiaría nada de la composición. La iluminación es bastante plana y elimina la sensación de volumen. Los tonos utilizados son normales para una escena nocturna.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena011",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 2,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": true,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "neutra",
+                        "puntuacionModelo": 0.8720574975013733,
+                        "distribucion": {
+                            "neutra": 0.8720574975013733,
+                            "mixta": 0.09703335165977478,
+                            "favorable": 0.02797754853963852,
+                            "desfavorable": 0.0029315841384232044
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena011",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 2,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "desfavorable",
+                        "polaridadDetectada": "neutra",
+                        "puntuacionModelo": 0.9465247988700867,
+                        "distribucion": {
+                            "neutra": 0.9465247988700867,
+                            "mixta": 0.048007238656282425,
+                            "favorable": 0.005328712519258261,
+                            "desfavorable": 0.00013925872917752713
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena011",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 3,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "neutra",
+                        "polaridadDetectada": "neutra",
+                        "puntuacionModelo": 0.8117832541465759,
+                        "distribucion": {
+                            "neutra": 0.8117832541465759,
+                            "mixta": 0.09629317373037338,
+                            "favorable": 0.07913129031658173,
+                            "desfavorable": 0.01279229111969471
+                        },
+                        "coincidencia": true
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena012",
+                "contenido": "La falta de jerarquía visual perjudica la comprensión de la obra. Los reflejos están muy bien logrados, pero la fuente principal de luz resulta incoherente. El contraste cromático es excelente.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena012",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 4.5,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": true,
+                        "polaridadReferencia": "desfavorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.7167441844940186,
+                        "distribucion": {
+                            "mixta": 0.7167441844940186,
+                            "desfavorable": 0.1359938383102417,
+                            "favorable": 0.0962459072470665,
+                            "neutra": 0.051016081124544144
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena012",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 3.5,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "mixta",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.6859317421913147,
+                        "distribucion": {
+                            "mixta": 0.6859317421913147,
+                            "desfavorable": 0.1918765753507614,
+                            "favorable": 0.06502820551395416,
+                            "neutra": 0.057163458317518234
+                        },
+                        "coincidencia": true
+                    },
+                    {
+                        "resenaId": "resena012",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 5,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.569112241268158,
+                        "distribucion": {
+                            "mixta": 0.569112241268158,
+                            "favorable": 0.3252217471599579,
+                            "desfavorable": 0.05309099331498146,
+                            "neutra": 0.05257504805922508
+                        },
+                        "coincidencia": false
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena013",
+                "contenido": "El encuadre es bastante típico, nada especial. Me gusta mucho cómo la luz define las figuras. Los tonos cálidos funcionan bien, pero algunos colores secundarios rompen la armonía.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena013",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 3,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "neutra",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.9598646759986877,
+                        "distribucion": {
+                            "mixta": 0.9598646759986877,
+                            "neutra": 0.023982852697372437,
+                            "favorable": 0.014891291968524456,
+                            "desfavorable": 0.001261153258383274
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena013",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 1.5,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": true,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.9839283227920532,
+                        "distribucion": {
+                            "mixta": 0.9839283227920532,
+                            "favorable": 0.011099874041974545,
+                            "neutra": 0.004850361030548811,
+                            "desfavorable": 0.00012142639752710238
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena013",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 3.5,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "mixta",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.9815614223480225,
+                        "distribucion": {
+                            "mixta": 0.9815614223480225,
+                            "neutra": 0.011377356015145779,
+                            "favorable": 0.006410225760191679,
+                            "desfavorable": 0.0006510200910270214
+                        },
+                        "coincidencia": true
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena014",
+                "contenido": "La simetría aporta orden, aunque vuelve la escena demasiado rígida. La iluminación no tiene características particulares. Los colores se ven apagados y sin vida.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena014",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 3.5,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "mixta",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.8878418803215027,
+                        "distribucion": {
+                            "mixta": 0.8878418803215027,
+                            "neutra": 0.060892269015312195,
+                            "desfavorable": 0.04520712420344353,
+                            "favorable": 0.006058662198483944
+                        },
+                        "coincidencia": true
+                    },
+                    {
+                        "resenaId": "resena014",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 3,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "neutra",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.9859737753868103,
+                        "distribucion": {
+                            "mixta": 0.9859737753868103,
+                            "neutra": 0.01072036661207676,
+                            "desfavorable": 0.0029827584512531757,
+                            "favorable": 0.0003230953589081764
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena014",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 5,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": true,
+                        "polaridadReferencia": "desfavorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.8709495067596436,
+                        "distribucion": {
+                            "mixta": 0.8709495067596436,
+                            "neutra": 0.06895480304956436,
+                            "desfavorable": 0.05535265430808067,
+                            "favorable": 0.004743111319839954
+                        },
+                        "coincidencia": false
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena015",
+                "contenido": "La composición está muy bien resuelta. La luz principal funciona perfectamente, aunque corregiría las sombras del fondo. La combinación cromática resulta confusa y perjudica la lectura de la imagen.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena015",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 1.5,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": true,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.9646723866462708,
+                        "distribucion": {
+                            "mixta": 0.9646723866462708,
+                            "desfavorable": 0.022422609850764275,
+                            "neutra": 0.006654052529484034,
+                            "favorable": 0.006250904407352209
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena015",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 4,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "mixta",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.9685873985290527,
+                        "distribucion": {
+                            "mixta": 0.9685873985290527,
+                            "desfavorable": 0.02310384064912796,
+                            "neutra": 0.004655028693377972,
+                            "favorable": 0.0036537740379571915
+                        },
+                        "coincidencia": true
+                    },
+                    {
+                        "resenaId": "resena015",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 2,
+                        "estrellasUtilizadas": false,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "desfavorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.5132289528846741,
+                        "distribucion": {
+                            "mixta": 0.5132289528846741,
+                            "desfavorable": 0.3875473439693451,
+                            "neutra": 0.06029459089040756,
+                            "favorable": 0.03892911225557327
+                        },
+                        "coincidencia": false
+                    }
+                ]
+            }
+        ]
+    },
+    "prueba4B": {
+        "nombre": "4B - Integral con estrellas",
+        "estructura": "integral",
+        "utilizaEstrellas": true,
+        "totalResenas": 15,
+        "tiempoProcesamientoSegundos": 605.7506,
+        "evaluacionGeneral": {
+            "totalEvaluaciones": 45,
+            "aciertos": 25,
+            "exactitud": 0.5555555555555556,
+            "f1Macro": 0.5510515640012811,
+            "reporteClasificacion": {
+                "favorable": {
+                    "precision": 0.6666666666666666,
+                    "recall": 0.7142857142857143,
+                    "f1-score": 0.6896551724137931,
+                    "support": 14.0
+                },
+                "desfavorable": {
+                    "precision": 0.8333333333333334,
+                    "recall": 0.38461538461538464,
+                    "f1-score": 0.5263157894736842,
+                    "support": 13.0
+                },
+                "neutra": {
+                    "precision": 0.625,
+                    "recall": 0.5555555555555556,
+                    "f1-score": 0.5882352941176471,
+                    "support": 9.0
+                },
+                "mixta": {
+                    "precision": 0.3125,
+                    "recall": 0.5555555555555556,
+                    "f1-score": 0.4,
+                    "support": 9.0
+                },
+                "accuracy": 0.5555555555555556,
+                "macro avg": {
+                    "precision": 0.609375,
+                    "recall": 0.5525030525030525,
+                    "f1-score": 0.5510515640012811,
+                    "support": 45.0
+                },
+                "weighted avg": {
+                    "precision": 0.6356481481481481,
+                    "recall": 0.5555555555555556,
+                    "f1-score": 0.5642532294224405,
+                    "support": 45.0
+                }
+            },
+            "matrizConfusion": [
+                [
+                    10,
+                    0,
+                    1,
+                    3
+                ],
+                [
+                    2,
+                    5,
+                    2,
+                    4
+                ],
+                [
+                    0,
+                    0,
+                    5,
+                    4
+                ],
+                [
+                    3,
+                    1,
+                    0,
+                    5
+                ]
+            ],
+            "ordenPolaridades": [
+                "favorable",
+                "desfavorable",
+                "neutra",
+                "mixta"
+            ]
+        },
+        "evaluacionPorAspecto": [
+            {
+                "aspecto": "Composición",
+                "totalEvaluaciones": 15,
+                "aciertos": 6,
+                "exactitud": 0.4,
+                "f1Macro": 0.40202020202020206,
+                "reporteClasificacion": {
+                    "favorable": {
+                        "precision": 0.5,
+                        "recall": 0.4,
+                        "f1-score": 0.4444444444444444,
+                        "support": 5.0
+                    },
+                    "desfavorable": {
+                        "precision": 1.0,
+                        "recall": 0.25,
+                        "f1-score": 0.4,
+                        "support": 4.0
+                    },
+                    "neutra": {
+                        "precision": 0.5,
+                        "recall": 0.3333333333333333,
+                        "f1-score": 0.4,
+                        "support": 3.0
+                    },
+                    "mixta": {
+                        "precision": 0.25,
+                        "recall": 0.6666666666666666,
+                        "f1-score": 0.36363636363636365,
+                        "support": 3.0
+                    },
+                    "accuracy": 0.4,
+                    "macro avg": {
+                        "precision": 0.5625,
+                        "recall": 0.4125,
+                        "f1-score": 0.40202020202020206,
+                        "support": 15.0
+                    },
+                    "weighted avg": {
+                        "precision": 0.5833333333333334,
+                        "recall": 0.4,
+                        "f1-score": 0.40754208754208754,
+                        "support": 15.0
+                    }
+                },
+                "matrizConfusion": [
+                    [
+                        2,
+                        0,
+                        1,
+                        2
+                    ],
+                    [
+                        1,
+                        1,
+                        0,
+                        2
+                    ],
+                    [
+                        0,
+                        0,
+                        1,
+                        2
+                    ],
+                    [
+                        1,
+                        0,
+                        0,
+                        2
+                    ]
+                ],
+                "ordenPolaridades": [
+                    "favorable",
+                    "desfavorable",
+                    "neutra",
+                    "mixta"
+                ]
+            },
+            {
+                "aspecto": "Iluminación",
+                "totalEvaluaciones": 15,
+                "aciertos": 7,
+                "exactitud": 0.4666666666666667,
+                "f1Macro": 0.4617424242424243,
+                "reporteClasificacion": {
+                    "favorable": {
+                        "precision": 0.75,
+                        "recall": 0.75,
+                        "f1-score": 0.75,
+                        "support": 4.0
+                    },
+                    "desfavorable": {
+                        "precision": 0.5,
+                        "recall": 0.25,
+                        "f1-score": 0.3333333333333333,
+                        "support": 4.0
+                    },
+                    "neutra": {
+                        "precision": 0.5,
+                        "recall": 0.3333333333333333,
+                        "f1-score": 0.4,
+                        "support": 3.0
+                    },
+                    "mixta": {
+                        "precision": 0.2857142857142857,
+                        "recall": 0.5,
+                        "f1-score": 0.36363636363636365,
+                        "support": 4.0
+                    },
+                    "accuracy": 0.4666666666666667,
+                    "macro avg": {
+                        "precision": 0.5089285714285714,
+                        "recall": 0.4583333333333333,
+                        "f1-score": 0.4617424242424243,
+                        "support": 15.0
+                    },
+                    "weighted avg": {
+                        "precision": 0.5095238095238095,
+                        "recall": 0.4666666666666667,
+                        "f1-score": 0.46585858585858586,
+                        "support": 15.0
+                    }
+                },
+                "matrizConfusion": [
+                    [
+                        3,
+                        0,
+                        0,
+                        1
+                    ],
+                    [
+                        0,
+                        1,
+                        1,
+                        2
+                    ],
+                    [
+                        0,
+                        0,
+                        1,
+                        2
+                    ],
+                    [
+                        1,
+                        1,
+                        0,
+                        2
+                    ]
+                ],
+                "ordenPolaridades": [
+                    "favorable",
+                    "desfavorable",
+                    "neutra",
+                    "mixta"
+                ]
+            },
+            {
+                "aspecto": "Color",
+                "totalEvaluaciones": 15,
+                "aciertos": 12,
+                "exactitud": 0.8,
+                "f1Macro": 0.7767857142857143,
+                "reporteClasificacion": {
+                    "favorable": {
+                        "precision": 0.7142857142857143,
+                        "recall": 1.0,
+                        "f1-score": 0.8333333333333334,
+                        "support": 5.0
+                    },
+                    "desfavorable": {
+                        "precision": 1.0,
+                        "recall": 0.6,
+                        "f1-score": 0.75,
+                        "support": 5.0
+                    },
+                    "neutra": {
+                        "precision": 0.75,
+                        "recall": 1.0,
+                        "f1-score": 0.8571428571428571,
+                        "support": 3.0
+                    },
+                    "mixta": {
+                        "precision": 1.0,
+                        "recall": 0.5,
+                        "f1-score": 0.6666666666666666,
+                        "support": 2.0
+                    },
+                    "accuracy": 0.8,
+                    "macro avg": {
+                        "precision": 0.8660714285714286,
+                        "recall": 0.775,
+                        "f1-score": 0.7767857142857143,
+                        "support": 15.0
+                    },
+                    "weighted avg": {
+                        "precision": 0.8547619047619047,
+                        "recall": 0.8,
+                        "f1-score": 0.7880952380952381,
+                        "support": 15.0
+                    }
+                },
+                "matrizConfusion": [
+                    [
+                        5,
+                        0,
+                        0,
+                        0
+                    ],
+                    [
+                        1,
+                        3,
+                        1,
+                        0
+                    ],
+                    [
+                        0,
+                        0,
+                        3,
+                        0
+                    ],
+                    [
+                        1,
+                        0,
+                        0,
+                        1
+                    ]
+                ],
+                "ordenPolaridades": [
+                    "favorable",
+                    "desfavorable",
+                    "neutra",
+                    "mixta"
+                ]
+            }
+        ],
+        "evaluacionConDiscrepancias": {
+            "totalEvaluaciones": 5,
+            "aciertos": 0,
+            "exactitud": 0.0,
+            "f1Macro": 0.0,
+            "reporteClasificacion": {
+                "favorable": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1-score": 0.0,
+                    "support": 3.0
+                },
+                "desfavorable": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1-score": 0.0,
+                    "support": 2.0
+                },
+                "neutra": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1-score": 0.0,
+                    "support": 0.0
+                },
+                "mixta": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1-score": 0.0,
+                    "support": 0.0
+                },
+                "accuracy": 0.0,
+                "macro avg": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1-score": 0.0,
+                    "support": 5.0
+                },
+                "weighted avg": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1-score": 0.0,
+                    "support": 5.0
+                }
+            },
+            "matrizConfusion": [
+                [
+                    0,
+                    0,
+                    1,
+                    2
+                ],
+                [
+                    2,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            ],
+            "ordenPolaridades": [
+                "favorable",
+                "desfavorable",
+                "neutra",
+                "mixta"
+            ]
+        },
+        "evaluacionSinDiscrepancias": {
+            "totalEvaluaciones": 40,
+            "aciertos": 25,
+            "exactitud": 0.625,
+            "f1Macro": 0.6203378090366582,
+            "reporteClasificacion": {
+                "favorable": {
+                    "precision": 0.7692307692307693,
+                    "recall": 0.9090909090909091,
+                    "f1-score": 0.8333333333333334,
+                    "support": 11.0
+                },
+                "desfavorable": {
+                    "precision": 0.8333333333333334,
+                    "recall": 0.45454545454545453,
+                    "f1-score": 0.5882352941176471,
+                    "support": 11.0
+                },
+                "neutra": {
+                    "precision": 0.7142857142857143,
+                    "recall": 0.5555555555555556,
+                    "f1-score": 0.625,
+                    "support": 9.0
+                },
+                "mixta": {
+                    "precision": 0.35714285714285715,
+                    "recall": 0.5555555555555556,
+                    "f1-score": 0.43478260869565216,
+                    "support": 9.0
+                },
+                "accuracy": 0.625,
+                "macro avg": {
+                    "precision": 0.6684981684981686,
+                    "recall": 0.6186868686868687,
+                    "f1-score": 0.6203378090366582,
+                    "support": 40.0
+                },
+                "weighted avg": {
+                    "precision": 0.6817765567765569,
+                    "recall": 0.625,
+                    "f1-score": 0.6293824595055415,
+                    "support": 40.0
+                }
+            },
+            "matrizConfusion": [
+                [
+                    10,
+                    0,
+                    0,
+                    1
+                ],
+                [
+                    0,
+                    5,
+                    2,
+                    4
+                ],
+                [
+                    0,
+                    0,
+                    5,
+                    4
+                ],
+                [
+                    3,
+                    1,
+                    0,
+                    5
+                ]
+            ],
+            "ordenPolaridades": [
+                "favorable",
+                "desfavorable",
+                "neutra",
+                "mixta"
+            ]
+        },
+        "resenas": [
+            {
+                "resenaId": "resena001",
+                "contenido": "La distribución de los elementos es equilibrada. Las sombras ocultan demasiados detalles y la combinación de colores resulta armoniosa.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena001",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 4.5,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "favorable",
+                        "puntuacionModelo": 0.6389107704162598,
+                        "distribucion": {
+                            "favorable": 0.6389107704162598,
+                            "mixta": 0.35979920625686646,
+                            "neutra": 0.0010115893092006445,
+                            "desfavorable": 0.0002784500829875469
+                        },
+                        "coincidencia": true
+                    },
+                    {
+                        "resenaId": "resena001",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 2,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "desfavorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.6822654604911804,
+                        "distribucion": {
+                            "mixta": 0.6822654604911804,
+                            "favorable": 0.21426543593406677,
+                            "neutra": 0.09545185416936874,
+                            "desfavorable": 0.00801726896315813
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena001",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 4.5,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "favorable",
+                        "puntuacionModelo": 0.5593811869621277,
+                        "distribucion": {
+                            "favorable": 0.5593811869621277,
+                            "mixta": 0.43906331062316895,
+                            "neutra": 0.0013000176986679435,
+                            "desfavorable": 0.00025548922712914646
+                        },
+                        "coincidencia": true
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena002",
+                "contenido": "No sé dónde mirar primero porque hay demasiados elementos compitiendo. La luz natural resalta perfectamente las texturas. Los colores son convencionales, sin nada destacable.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena002",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 2,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "desfavorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.6936172842979431,
+                        "distribucion": {
+                            "mixta": 0.6936172842979431,
+                            "neutra": 0.1836109161376953,
+                            "desfavorable": 0.10616210848093033,
+                            "favorable": 0.01660969853401184
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena002",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 5,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "favorable",
+                        "puntuacionModelo": 0.8924984335899353,
+                        "distribucion": {
+                            "favorable": 0.8924984335899353,
+                            "mixta": 0.1057642251253128,
+                            "neutra": 0.0010781805031001568,
+                            "desfavorable": 0.0006590784760192037
+                        },
+                        "coincidencia": true
+                    },
+                    {
+                        "resenaId": "resena002",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 3,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "neutra",
+                        "polaridadDetectada": "neutra",
+                        "puntuacionModelo": 0.372911274433136,
+                        "distribucion": {
+                            "neutra": 0.372911274433136,
+                            "mixta": 0.3103642761707306,
+                            "desfavorable": 0.2876012325286865,
+                            "favorable": 0.029123220592737198
+                        },
+                        "coincidencia": true
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena003",
+                "contenido": "El encuadre funciona bien, aunque dejaría más espacio alrededor del personaje. La iluminación es uniforme y no presenta características destacables. La saturación resulta excesiva.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena003",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 3.5,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "mixta",
+                        "polaridadDetectada": "favorable",
+                        "puntuacionModelo": 0.5150299072265625,
+                        "distribucion": {
+                            "favorable": 0.5150299072265625,
+                            "mixta": 0.41627010703086853,
+                            "neutra": 0.06383708864450455,
+                            "desfavorable": 0.004862862639129162
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena003",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 3,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "neutra",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.4719456732273102,
+                        "distribucion": {
+                            "mixta": 0.4719456732273102,
+                            "neutra": 0.32499730587005615,
+                            "desfavorable": 0.16893602907657623,
+                            "favorable": 0.03412092104554176
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena003",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 2,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "desfavorable",
+                        "polaridadDetectada": "neutra",
+                        "puntuacionModelo": 0.4327847361564636,
+                        "distribucion": {
+                            "neutra": 0.4327847361564636,
+                            "mixta": 0.27135926485061646,
+                            "desfavorable": 0.23947371542453766,
+                            "favorable": 0.05638226121664047
+                        },
+                        "coincidencia": false
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena004",
+                "contenido": "Me encanta cómo diriges la mirada hacia el centro de la escena. La luz aporta profundidad y los tonos cálidos combinan perfectamente.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena004",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 5,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "favorable",
+                        "puntuacionModelo": 0.582031786441803,
+                        "distribucion": {
+                            "favorable": 0.582031786441803,
+                            "mixta": 0.41758739948272705,
+                            "desfavorable": 0.0002022362605202943,
+                            "neutra": 0.00017847288108896464
+                        },
+                        "coincidencia": true
+                    },
+                    {
+                        "resenaId": "resena004",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 4.5,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "favorable",
+                        "puntuacionModelo": 0.5085160732269287,
+                        "distribucion": {
+                            "favorable": 0.5085160732269287,
+                            "mixta": 0.4909491240978241,
+                            "neutra": 0.000299391511362046,
+                            "desfavorable": 0.00023545451404061168
+                        },
+                        "coincidencia": true
+                    },
+                    {
+                        "resenaId": "resena004",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 5,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "favorable",
+                        "puntuacionModelo": 0.540721595287323,
+                        "distribucion": {
+                            "favorable": 0.540721595287323,
+                            "mixta": 0.4589043855667114,
+                            "desfavorable": 0.00018935593834612519,
+                            "neutra": 0.00018460859428159893
+                        },
+                        "coincidencia": true
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena005",
+                "contenido": "La distribución es caótica y dificulta entender la imagen. Está demasiado oscura y los colores compiten entre sí constantemente.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena005",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 1.5,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "desfavorable",
+                        "polaridadDetectada": "desfavorable",
+                        "puntuacionModelo": 0.5298739671707153,
+                        "distribucion": {
+                            "desfavorable": 0.5298739671707153,
+                            "mixta": 0.3441227972507477,
+                            "neutra": 0.11041872948408127,
+                            "favorable": 0.015584424138069153
+                        },
+                        "coincidencia": true
+                    },
+                    {
+                        "resenaId": "resena005",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 2,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "desfavorable",
+                        "polaridadDetectada": "desfavorable",
+                        "puntuacionModelo": 0.5438370704650879,
+                        "distribucion": {
+                            "desfavorable": 0.5438370704650879,
+                            "mixta": 0.41942474246025085,
+                            "neutra": 0.022326597943902016,
+                            "favorable": 0.014411616139113903
+                        },
+                        "coincidencia": true
+                    },
+                    {
+                        "resenaId": "resena005",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 1.5,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "desfavorable",
+                        "polaridadDetectada": "desfavorable",
+                        "puntuacionModelo": 0.4794520139694214,
+                        "distribucion": {
+                            "desfavorable": 0.4794520139694214,
+                            "mixta": 0.4434206783771515,
+                            "neutra": 0.05954345315694809,
+                            "favorable": 0.017583830282092094
+                        },
+                        "coincidencia": true
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena006",
+                "contenido": "La composición sigue una estructura convencional, sin elementos especialmente destacables. La iluminación tiene buenos reflejos, pero algunas zonas están sobreexpuestas. La paleta cromática está muy bien trabajada.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena006",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 3,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "neutra",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.4787300229072571,
+                        "distribucion": {
+                            "mixta": 0.4787300229072571,
+                            "neutra": 0.2402508705854416,
+                            "desfavorable": 0.22003643214702606,
+                            "favorable": 0.060982681810855865
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena006",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 3.5,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "mixta",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.38309505581855774,
+                        "distribucion": {
+                            "mixta": 0.38309505581855774,
+                            "favorable": 0.3488120436668396,
+                            "neutra": 0.22042308747768402,
+                            "desfavorable": 0.04766983538866043
+                        },
+                        "coincidencia": true
+                    },
+                    {
+                        "resenaId": "resena006",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 4.5,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "favorable",
+                        "puntuacionModelo": 0.7199620604515076,
+                        "distribucion": {
+                            "favorable": 0.7199620604515076,
+                            "mixta": 0.25322455167770386,
+                            "neutra": 0.02614789642393589,
+                            "desfavorable": 0.0006655579782091081
+                        },
+                        "coincidencia": true
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena007",
+                "contenido": "Esta brutal como organizaste los elementos. La luz no esta mal, pero las sombras se ven raras en algunas partes. Los colores no me gustan para nada.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena007",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 5,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.6212257742881775,
+                        "distribucion": {
+                            "mixta": 0.6212257742881775,
+                            "favorable": 0.3745911717414856,
+                            "desfavorable": 0.0021088607609272003,
+                            "neutra": 0.002074139192700386
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena007",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 3.5,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "mixta",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.40690478682518005,
+                        "distribucion": {
+                            "mixta": 0.40690478682518005,
+                            "desfavorable": 0.39284810423851013,
+                            "neutra": 0.197536438703537,
+                            "favorable": 0.002710753818973899
+                        },
+                        "coincidencia": true
+                    },
+                    {
+                        "resenaId": "resena007",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 1.5,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "desfavorable",
+                        "polaridadDetectada": "desfavorable",
+                        "puntuacionModelo": 0.441336065530777,
+                        "distribucion": {
+                            "desfavorable": 0.441336065530777,
+                            "mixta": 0.28718283772468567,
+                            "neutra": 0.27083924412727356,
+                            "favorable": 0.0006418526172637939
+                        },
+                        "coincidencia": true
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena008",
+                "contenido": "El personaje está demasiado cerca del borde. La iluminación representa perfectamente una atmósfera triste y desoladora. Los tonos fríos refuerzan admirablemente esa sensación.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena008",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 2,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "desfavorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.6203495860099792,
+                        "distribucion": {
+                            "mixta": 0.6203495860099792,
+                            "desfavorable": 0.35208651423454285,
+                            "neutra": 0.022137552499771118,
+                            "favorable": 0.005426365416496992
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena008",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 5,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "favorable",
+                        "puntuacionModelo": 0.6233757734298706,
+                        "distribucion": {
+                            "favorable": 0.6233757734298706,
+                            "mixta": 0.373691588640213,
+                            "desfavorable": 0.0021631713025271893,
+                            "neutra": 0.0007694217492826283
+                        },
+                        "coincidencia": true
+                    },
+                    {
+                        "resenaId": "resena008",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 4.5,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "favorable",
+                        "puntuacionModelo": 0.6531401872634888,
+                        "distribucion": {
+                            "favorable": 0.6531401872634888,
+                            "mixta": 0.3441806733608246,
+                            "neutra": 0.0014958434039726853,
+                            "desfavorable": 0.001183309475891292
+                        },
+                        "coincidencia": true
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena009",
+                "contenido": "La distribución de los objetos es habitual para este tipo de ilustración. La iluminación es estándar, sin particularidades. La paleta utilizada tampoco presenta rasgos destacables.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena009",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 3,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "neutra",
+                        "polaridadDetectada": "neutra",
+                        "puntuacionModelo": 0.3905908167362213,
+                        "distribucion": {
+                            "neutra": 0.3905908167362213,
+                            "mixta": 0.2758905589580536,
+                            "favorable": 0.2726763188838959,
+                            "desfavorable": 0.06084230914711952
+                        },
+                        "coincidencia": true
+                    },
+                    {
+                        "resenaId": "resena009",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 3,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "neutra",
+                        "polaridadDetectada": "neutra",
+                        "puntuacionModelo": 0.4958166480064392,
+                        "distribucion": {
+                            "neutra": 0.4958166480064392,
+                            "favorable": 0.24785572290420532,
+                            "mixta": 0.2079017460346222,
+                            "desfavorable": 0.04842587560415268
+                        },
+                        "coincidencia": true
+                    },
+                    {
+                        "resenaId": "resena009",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 3,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "neutra",
+                        "polaridadDetectada": "neutra",
+                        "puntuacionModelo": 0.46093058586120605,
+                        "distribucion": {
+                            "neutra": 0.46093058586120605,
+                            "favorable": 0.36462607979774475,
+                            "desfavorable": 0.09756442904472351,
+                            "mixta": 0.07687892764806747
+                        },
+                        "coincidencia": true
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena010",
+                "contenido": "El recorrido visual es interesante, pero el fondo distrae demasiado. Las sombras dificultan la lectura de la escena. Los colores principales combinan bien, aunque el fondo está muy saturado.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena010",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 3.5,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "mixta",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.6986633539199829,
+                        "distribucion": {
+                            "mixta": 0.6986633539199829,
+                            "favorable": 0.21287231147289276,
+                            "neutra": 0.05902958661317825,
+                            "desfavorable": 0.029434779658913612
+                        },
+                        "coincidencia": true
+                    },
+                    {
+                        "resenaId": "resena010",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 2,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "desfavorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.6384445428848267,
+                        "distribucion": {
+                            "mixta": 0.6384445428848267,
+                            "desfavorable": 0.2735210359096527,
+                            "neutra": 0.0688536986708641,
+                            "favorable": 0.01918076165020466
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena010",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 3.5,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "mixta",
+                        "polaridadDetectada": "favorable",
+                        "puntuacionModelo": 0.48474594950675964,
+                        "distribucion": {
+                            "favorable": 0.48474594950675964,
+                            "mixta": 0.4294610917568207,
+                            "desfavorable": 0.05066950246691704,
+                            "neutra": 0.03512345254421234
+                        },
+                        "coincidencia": false
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena011",
+                "contenido": "No cambiaría nada de la composición. La iluminación es bastante plana y elimina la sensación de volumen. Los tonos utilizados son normales para una escena nocturna.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena011",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 2,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": true,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "neutra",
+                        "puntuacionModelo": 0.5230690240859985,
+                        "distribucion": {
+                            "neutra": 0.5230690240859985,
+                            "mixta": 0.3364020884037018,
+                            "favorable": 0.0774441659450531,
+                            "desfavorable": 0.06308474391698837
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena011",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 2,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "desfavorable",
+                        "polaridadDetectada": "neutra",
+                        "puntuacionModelo": 0.4829420745372772,
+                        "distribucion": {
+                            "neutra": 0.4829420745372772,
+                            "mixta": 0.2816976308822632,
+                            "favorable": 0.14081892371177673,
+                            "desfavorable": 0.09454136341810226
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena011",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 3,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "neutra",
+                        "polaridadDetectada": "neutra",
+                        "puntuacionModelo": 0.5270059704780579,
+                        "distribucion": {
+                            "neutra": 0.5270059704780579,
+                            "favorable": 0.3579857647418976,
+                            "desfavorable": 0.06343554705381393,
+                            "mixta": 0.051572736352682114
+                        },
+                        "coincidencia": true
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena012",
+                "contenido": "La falta de jerarquía visual perjudica la comprensión de la obra. Los reflejos están muy bien logrados, pero la fuente principal de luz resulta incoherente. El contraste cromático es excelente.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena012",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 4.5,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": true,
+                        "polaridadReferencia": "desfavorable",
+                        "polaridadDetectada": "favorable",
+                        "puntuacionModelo": 0.867902934551239,
+                        "distribucion": {
+                            "favorable": 0.867902934551239,
+                            "mixta": 0.12601391971111298,
+                            "desfavorable": 0.0035158831160515547,
+                            "neutra": 0.0025672561023384333
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena012",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 3.5,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "mixta",
+                        "polaridadDetectada": "desfavorable",
+                        "puntuacionModelo": 0.46021708846092224,
+                        "distribucion": {
+                            "desfavorable": 0.46021708846092224,
+                            "mixta": 0.4125358760356903,
+                            "neutra": 0.07668499648571014,
+                            "favorable": 0.050562091171741486
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena012",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 5,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "favorable",
+                        "puntuacionModelo": 0.8952127695083618,
+                        "distribucion": {
+                            "favorable": 0.8952127695083618,
+                            "mixta": 0.10202179849147797,
+                            "desfavorable": 0.0018128734081983566,
+                            "neutra": 0.0009525223867967725
+                        },
+                        "coincidencia": true
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena013",
+                "contenido": "El encuadre es bastante típico, nada especial. Me gusta mucho cómo la luz define las figuras. Los tonos cálidos funcionan bien, pero algunos colores secundarios rompen la armonía.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena013",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 3,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "neutra",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.6724533438682556,
+                        "distribucion": {
+                            "mixta": 0.6724533438682556,
+                            "neutra": 0.2978171110153198,
+                            "favorable": 0.017972851172089577,
+                            "desfavorable": 0.011756707914173603
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena013",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 1.5,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": true,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.4552096724510193,
+                        "distribucion": {
+                            "mixta": 0.4552096724510193,
+                            "neutra": 0.40172114968299866,
+                            "desfavorable": 0.11713606864213943,
+                            "favorable": 0.025933191180229187
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena013",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 3.5,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "mixta",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.4396028220653534,
+                        "distribucion": {
+                            "mixta": 0.4396028220653534,
+                            "favorable": 0.3518536686897278,
+                            "neutra": 0.2048339694738388,
+                            "desfavorable": 0.0037094848230481148
+                        },
+                        "coincidencia": true
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena014",
+                "contenido": "La simetría aporta orden, aunque vuelve la escena demasiado rígida. La iluminación no tiene características particulares. Los colores se ven apagados y sin vida.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena014",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 3.5,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "mixta",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.7535898089408875,
+                        "distribucion": {
+                            "mixta": 0.7535898089408875,
+                            "favorable": 0.2036197930574417,
+                            "neutra": 0.024094343185424805,
+                            "desfavorable": 0.018696101382374763
+                        },
+                        "coincidencia": true
+                    },
+                    {
+                        "resenaId": "resena014",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 3,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "neutra",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.611994743347168,
+                        "distribucion": {
+                            "mixta": 0.611994743347168,
+                            "desfavorable": 0.3077302873134613,
+                            "neutra": 0.061429835855960846,
+                            "favorable": 0.01884513907134533
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena014",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 5,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": true,
+                        "polaridadReferencia": "desfavorable",
+                        "polaridadDetectada": "favorable",
+                        "puntuacionModelo": 0.8456992506980896,
+                        "distribucion": {
+                            "favorable": 0.8456992506980896,
+                            "mixta": 0.15251657366752625,
+                            "neutra": 0.0009086696663871408,
+                            "desfavorable": 0.000875567551702261
+                        },
+                        "coincidencia": false
+                    }
+                ]
+            },
+            {
+                "resenaId": "resena015",
+                "contenido": "La composición está muy bien resuelta. La luz principal funciona perfectamente, aunque corregiría las sombras del fondo. La combinación cromática resulta confusa y perjudica la lectura de la imagen.",
+                "valoraciones": [
+                    {
+                        "resenaId": "resena015",
+                        "aspecto": "Composición",
+                        "puntuacionUsuario": 1.5,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": true,
+                        "polaridadReferencia": "favorable",
+                        "polaridadDetectada": "mixta",
+                        "puntuacionModelo": 0.45412328839302063,
+                        "distribucion": {
+                            "mixta": 0.45412328839302063,
+                            "neutra": 0.38995251059532166,
+                            "desfavorable": 0.14585699141025543,
+                            "favorable": 0.010067240335047245
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena015",
+                        "aspecto": "Iluminación",
+                        "puntuacionUsuario": 4,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "mixta",
+                        "polaridadDetectada": "favorable",
+                        "puntuacionModelo": 0.8764533996582031,
+                        "distribucion": {
+                            "favorable": 0.8764533996582031,
+                            "mixta": 0.11224768310785294,
+                            "neutra": 0.006823788397014141,
+                            "desfavorable": 0.004475149791687727
+                        },
+                        "coincidencia": false
+                    },
+                    {
+                        "resenaId": "resena015",
+                        "aspecto": "Color",
+                        "puntuacionUsuario": 2,
+                        "estrellasUtilizadas": true,
+                        "discrepanciaIntencional": false,
+                        "polaridadReferencia": "desfavorable",
+                        "polaridadDetectada": "desfavorable",
+                        "puntuacionModelo": 0.4057575464248657,
+                        "distribucion": {
+                            "desfavorable": 0.4057575464248657,
+                            "mixta": 0.3147723078727722,
+                            "neutra": 0.24718829989433289,
+                            "favorable": 0.032281871885061264
+                        },
+                        "coincidencia": true
+                    }
+                ]
+            }
+        ]
+    },
+    "comparacion": {
+        "exactitudSinEstrellas": 0.3333333333333333,
+        "exactitudConEstrellas": 0.5555555555555556,
+        "diferenciaExactitudPuntosPorcentuales": 22.2222,
+        "f1MacroSinEstrellas": 0.2936594202898551,
+        "f1MacroConEstrellas": 0.5510515640012811,
+        "diferenciaF1Macro": 0.2574,
+        "aciertosEnAmbasPruebas": 11,
+        "erroresEnAmbasPruebas": 16,
+        "prediccionesCorregidasPorEstrellas": 14,
+        "prediccionesPerjudicadasPorEstrellas": 4,
+        "prediccionesSinCambios": 24,
+        "prediccionesModificadas": 21,
+        "detalleCambios": [
+            {
+                "resenaId": "resena002",
+                "aspecto": "Iluminación",
+                "puntuacionUsuario": 5,
+                "discrepanciaIntencional": false,
+                "polaridadReferencia": "favorable",
+                "prediccionSinEstrellas": "mixta",
+                "prediccionConEstrellas": "favorable",
+                "correctaSinEstrellas": false,
+                "correctaConEstrellas": true
+            },
+            {
+                "resenaId": "resena002",
+                "aspecto": "Color",
+                "puntuacionUsuario": 3,
+                "discrepanciaIntencional": false,
+                "polaridadReferencia": "neutra",
+                "prediccionSinEstrellas": "mixta",
+                "prediccionConEstrellas": "neutra",
+                "correctaSinEstrellas": false,
+                "correctaConEstrellas": true
+            },
+            {
+                "resenaId": "resena003",
+                "aspecto": "Composición",
+                "puntuacionUsuario": 3.5,
+                "discrepanciaIntencional": false,
+                "polaridadReferencia": "mixta",
+                "prediccionSinEstrellas": "mixta",
+                "prediccionConEstrellas": "favorable",
+                "correctaSinEstrellas": true,
+                "correctaConEstrellas": false
+            },
+            {
+                "resenaId": "resena003",
+                "aspecto": "Color",
+                "puntuacionUsuario": 2,
+                "discrepanciaIntencional": false,
+                "polaridadReferencia": "desfavorable",
+                "prediccionSinEstrellas": "mixta",
+                "prediccionConEstrellas": "neutra",
+                "correctaSinEstrellas": false,
+                "correctaConEstrellas": false
+            },
+            {
+                "resenaId": "resena004",
+                "aspecto": "Composición",
+                "puntuacionUsuario": 5,
+                "discrepanciaIntencional": false,
+                "polaridadReferencia": "favorable",
+                "prediccionSinEstrellas": "mixta",
+                "prediccionConEstrellas": "favorable",
+                "correctaSinEstrellas": false,
+                "correctaConEstrellas": true
+            },
+            {
+                "resenaId": "resena004",
+                "aspecto": "Iluminación",
+                "puntuacionUsuario": 4.5,
+                "discrepanciaIntencional": false,
+                "polaridadReferencia": "favorable",
+                "prediccionSinEstrellas": "mixta",
+                "prediccionConEstrellas": "favorable",
+                "correctaSinEstrellas": false,
+                "correctaConEstrellas": true
+            },
+            {
+                "resenaId": "resena004",
+                "aspecto": "Color",
+                "puntuacionUsuario": 5,
+                "discrepanciaIntencional": false,
+                "polaridadReferencia": "favorable",
+                "prediccionSinEstrellas": "mixta",
+                "prediccionConEstrellas": "favorable",
+                "correctaSinEstrellas": false,
+                "correctaConEstrellas": true
+            },
+            {
+                "resenaId": "resena005",
+                "aspecto": "Composición",
+                "puntuacionUsuario": 1.5,
+                "discrepanciaIntencional": false,
+                "polaridadReferencia": "desfavorable",
+                "prediccionSinEstrellas": "mixta",
+                "prediccionConEstrellas": "desfavorable",
+                "correctaSinEstrellas": false,
+                "correctaConEstrellas": true
+            },
+            {
+                "resenaId": "resena005",
+                "aspecto": "Iluminación",
+                "puntuacionUsuario": 2,
+                "discrepanciaIntencional": false,
+                "polaridadReferencia": "desfavorable",
+                "prediccionSinEstrellas": "mixta",
+                "prediccionConEstrellas": "desfavorable",
+                "correctaSinEstrellas": false,
+                "correctaConEstrellas": true
+            },
+            {
+                "resenaId": "resena005",
+                "aspecto": "Color",
+                "puntuacionUsuario": 1.5,
+                "discrepanciaIntencional": false,
+                "polaridadReferencia": "desfavorable",
+                "prediccionSinEstrellas": "mixta",
+                "prediccionConEstrellas": "desfavorable",
+                "correctaSinEstrellas": false,
+                "correctaConEstrellas": true
+            },
+            {
+                "resenaId": "resena006",
+                "aspecto": "Color",
+                "puntuacionUsuario": 4.5,
+                "discrepanciaIntencional": false,
+                "polaridadReferencia": "favorable",
+                "prediccionSinEstrellas": "mixta",
+                "prediccionConEstrellas": "favorable",
+                "correctaSinEstrellas": false,
+                "correctaConEstrellas": true
+            },
+            {
+                "resenaId": "resena007",
+                "aspecto": "Color",
+                "puntuacionUsuario": 1.5,
+                "discrepanciaIntencional": false,
+                "polaridadReferencia": "desfavorable",
+                "prediccionSinEstrellas": "mixta",
+                "prediccionConEstrellas": "desfavorable",
+                "correctaSinEstrellas": false,
+                "correctaConEstrellas": true
+            },
+            {
+                "resenaId": "resena008",
+                "aspecto": "Iluminación",
+                "puntuacionUsuario": 5,
+                "discrepanciaIntencional": false,
+                "polaridadReferencia": "favorable",
+                "prediccionSinEstrellas": "mixta",
+                "prediccionConEstrellas": "favorable",
+                "correctaSinEstrellas": false,
+                "correctaConEstrellas": true
+            },
+            {
+                "resenaId": "resena008",
+                "aspecto": "Color",
+                "puntuacionUsuario": 4.5,
+                "discrepanciaIntencional": false,
+                "polaridadReferencia": "favorable",
+                "prediccionSinEstrellas": "mixta",
+                "prediccionConEstrellas": "favorable",
+                "correctaSinEstrellas": false,
+                "correctaConEstrellas": true
+            },
+            {
+                "resenaId": "resena010",
+                "aspecto": "Color",
+                "puntuacionUsuario": 3.5,
+                "discrepanciaIntencional": false,
+                "polaridadReferencia": "mixta",
+                "prediccionSinEstrellas": "mixta",
+                "prediccionConEstrellas": "favorable",
+                "correctaSinEstrellas": true,
+                "correctaConEstrellas": false
+            },
+            {
+                "resenaId": "resena012",
+                "aspecto": "Composición",
+                "puntuacionUsuario": 4.5,
+                "discrepanciaIntencional": true,
+                "polaridadReferencia": "desfavorable",
+                "prediccionSinEstrellas": "mixta",
+                "prediccionConEstrellas": "favorable",
+                "correctaSinEstrellas": false,
+                "correctaConEstrellas": false
+            },
+            {
+                "resenaId": "resena012",
+                "aspecto": "Iluminación",
+                "puntuacionUsuario": 3.5,
+                "discrepanciaIntencional": false,
+                "polaridadReferencia": "mixta",
+                "prediccionSinEstrellas": "mixta",
+                "prediccionConEstrellas": "desfavorable",
+                "correctaSinEstrellas": true,
+                "correctaConEstrellas": false
+            },
+            {
+                "resenaId": "resena012",
+                "aspecto": "Color",
+                "puntuacionUsuario": 5,
+                "discrepanciaIntencional": false,
+                "polaridadReferencia": "favorable",
+                "prediccionSinEstrellas": "mixta",
+                "prediccionConEstrellas": "favorable",
+                "correctaSinEstrellas": false,
+                "correctaConEstrellas": true
+            },
+            {
+                "resenaId": "resena014",
+                "aspecto": "Color",
+                "puntuacionUsuario": 5,
+                "discrepanciaIntencional": true,
+                "polaridadReferencia": "desfavorable",
+                "prediccionSinEstrellas": "mixta",
+                "prediccionConEstrellas": "favorable",
+                "correctaSinEstrellas": false,
+                "correctaConEstrellas": false
+            },
+            {
+                "resenaId": "resena015",
+                "aspecto": "Iluminación",
+                "puntuacionUsuario": 4,
+                "discrepanciaIntencional": false,
+                "polaridadReferencia": "mixta",
+                "prediccionSinEstrellas": "mixta",
+                "prediccionConEstrellas": "favorable",
+                "correctaSinEstrellas": true,
+                "correctaConEstrellas": false
+            },
+            {
+                "resenaId": "resena015",
+                "aspecto": "Color",
+                "puntuacionUsuario": 2,
+                "discrepanciaIntencional": false,
+                "polaridadReferencia": "desfavorable",
+                "prediccionSinEstrellas": "mixta",
+                "prediccionConEstrellas": "desfavorable",
+                "correctaSinEstrellas": false,
+                "correctaConEstrellas": true
+            }
+        ]
+    }
+}

@@ -65,8 +65,12 @@
                         name="nombre"
                         type="text"
                         placeholder="Tu nombre"
+                        autocomplete="name"
+                        minlength="3"
+                        maxlength="100"
                         [ngModel]="nombre()"
                         (ngModelChange)="nombre.set($event)"
+                        [disabled]="procesando()"
                         required>
                 </div>
 
@@ -82,13 +86,61 @@
                     name="correo"
                     type="email"
                     placeholder="correo@ejemplo.com"
+                    autocomplete="email"
                     [ngModel]="correo()"
                     (ngModelChange)="correo.set($event)"
+                    [disabled]="procesando()"
                     required>
             </div>
 
+            <label for="contrasena">Contraseña</label>
+
+            <div class="campo">
+
+                <i class="pi pi-lock"></i>
+
+                <input
+                    id="contrasena"
+                    name="contrasena"
+                    [type]="mostrarContrasena() ? 'text' : 'password'"
+                    [attr.autocomplete]="esRegistro()
+                        ? 'new-password'
+                        : 'current-password'"
+                    placeholder="Tu contraseña"
+                    minlength="6"
+                    [ngModel]="contrasena()"
+                    (ngModelChange)="contrasena.set($event)"
+                    [disabled]="procesando()"
+                    required>
+
+                <button
+                    class="ver-contrasena"
+                    type="button"
+                    (click)="alternarContrasena()"
+                    [attr.aria-label]="mostrarContrasena()
+                        ? 'Ocultar contraseña'
+                        : 'Mostrar contraseña'">
+
+                    <i
+                        class="pi"
+                        [class.pi-eye]="!mostrarContrasena()"
+                        [class.pi-eye-slash]="mostrarContrasena()">
+                    </i>
+
+                </button>
+
+            </div>
+
+            @if (esRegistro()) {
+
+                <small class="ayuda-contrasena">
+                    Utiliza al menos 6 caracteres.
+                </small>
+
+            }
+
             @if (error()) {
-                <p class="error">{{ error() }}</p>
+                <p class="error" role="alert">{{ error() }}</p>
             }
 
             <button
@@ -96,9 +148,29 @@
                 type="submit"
                 [disabled]="!puedeContinuar()">
 
-                {{ esRegistro() ? 'Crear cuenta' : 'Iniciar sesión' }}
+                @if (inicializando()) {
 
-                <i class="pi pi-arrow-right"></i>
+                    Comprobando sesión...
+
+                    <i class="pi pi-spin pi-spinner"></i>
+
+                } @else if (procesando()) {
+
+                    {{ esRegistro()
+                        ? 'Creando cuenta...'
+                        : 'Iniciando sesión...' }}
+
+                    <i class="pi pi-spin pi-spinner"></i>
+
+                } @else {
+
+                    {{ esRegistro()
+                        ? 'Crear cuenta'
+                        : 'Iniciar sesión' }}
+
+                    <i class="pi pi-arrow-right"></i>
+
+                }
 
             </button>
 
@@ -114,17 +186,16 @@
                 }}
             </span>
 
-            <button type="button" (click)="cambiarModo()">
+            <button
+                type="button"
+                (click)="cambiarModo()"
+                [disabled]="procesando() || inicializando()">
 
                 {{ esRegistro() ? 'Inicia sesión' : 'Regístrate' }}
 
             </button>
 
         </div>
-
-        <p class="aviso">
-            Modo de demostración
-        </p>
 
     </section>
 

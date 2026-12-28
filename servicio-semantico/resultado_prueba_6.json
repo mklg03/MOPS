@@ -1,0 +1,1286 @@
+{
+    "estado": "completado",
+    "experimento": "Prueba 6 - Análisis cuantitativo y cualitativo de reseñas integrales",
+    "modelo": "paraphrase-multilingual-MiniLM-L12-v2",
+    "estructuraResenas": "integral",
+    "totalResenas": 15,
+    "totalValoraciones": 45,
+    "aspectos": [
+        "Composición",
+        "Iluminación",
+        "Color"
+    ],
+    "estrellasUtilizadasEnEmbeddings": false,
+    "estrellasUtilizadasEnAgrupacion": false,
+    "estrellasUtilizadasEnProyeccion": false,
+    "tiempoCargaModeloSegundos": 3.4636,
+    "tiempoGeneracionGraficosSegundos": 2.1709,
+    "analisis": {
+        "totalResenas": 15,
+        "dimensionesEmbeddings": 384,
+        "cantidadEmbeddings": 15,
+        "cantidadGrupos": 2,
+        "cantidadGruposUnitarios": 0,
+        "silueta": 0.18812958896160126,
+        "similitudPromedioResenas": 0.5703362822532654,
+        "evaluacionesK": [
+            {
+                "k": 2,
+                "silueta": 0.18812958896160126,
+                "inercia": 4.986286640167236
+            },
+            {
+                "k": 3,
+                "silueta": 0.12019197642803192,
+                "inercia": 4.26865816116333
+            },
+            {
+                "k": 4,
+                "silueta": 0.06430186331272125,
+                "inercia": 3.7355399131774902
+            },
+            {
+                "k": 5,
+                "silueta": 0.052760932594537735,
+                "inercia": 3.323981761932373
+            },
+            {
+                "k": 6,
+                "silueta": 0.050426874309778214,
+                "inercia": 2.751774787902832
+            },
+            {
+                "k": 7,
+                "silueta": 0.034810133278369904,
+                "inercia": 2.40824818611145
+            },
+            {
+                "k": 8,
+                "silueta": 0.035026904195547104,
+                "inercia": 2.0155744552612305
+            },
+            {
+                "k": 9,
+                "silueta": 0.03286752477288246,
+                "inercia": 1.6610417366027832
+            },
+            {
+                "k": 10,
+                "silueta": 0.033879950642585754,
+                "inercia": 1.3228124380111694
+            }
+        ],
+        "perplejidad": 5,
+        "iteracionesTSNE": 1000,
+        "estadisticasPorAspecto": [
+            {
+                "aspecto": "Composición",
+                "cantidad": 15,
+                "promedio": 3.1666666666666665,
+                "mediana": 3.0,
+                "minimo": 1.5,
+                "maximo": 5.0,
+                "desviacionEstandar": 1.1642832797715321,
+                "distribucionRecepcion": {
+                    "baja": 5,
+                    "intermedia": 3,
+                    "alta": 7
+                },
+                "porcentajesRecepcion": {
+                    "baja": 33.33,
+                    "intermedia": 20.0,
+                    "alta": 46.67
+                },
+                "distribucionPuntuaciones": [
+                    {
+                        "puntuacion": 1.0,
+                        "cantidad": 0
+                    },
+                    {
+                        "puntuacion": 1.5,
+                        "cantidad": 2
+                    },
+                    {
+                        "puntuacion": 2.0,
+                        "cantidad": 3
+                    },
+                    {
+                        "puntuacion": 2.5,
+                        "cantidad": 0
+                    },
+                    {
+                        "puntuacion": 3.0,
+                        "cantidad": 3
+                    },
+                    {
+                        "puntuacion": 3.5,
+                        "cantidad": 3
+                    },
+                    {
+                        "puntuacion": 4.0,
+                        "cantidad": 0
+                    },
+                    {
+                        "puntuacion": 4.5,
+                        "cantidad": 2
+                    },
+                    {
+                        "puntuacion": 5.0,
+                        "cantidad": 2
+                    }
+                ]
+            },
+            {
+                "aspecto": "Iluminación",
+                "cantidad": 15,
+                "promedio": 3.1666666666666665,
+                "mediana": 3.0,
+                "minimo": 1.5,
+                "maximo": 5.0,
+                "desviacionEstandar": 1.0903618155864085,
+                "distribucionRecepcion": {
+                    "baja": 5,
+                    "intermedia": 3,
+                    "alta": 7
+                },
+                "porcentajesRecepcion": {
+                    "baja": 33.33,
+                    "intermedia": 20.0,
+                    "alta": 46.67
+                },
+                "distribucionPuntuaciones": [
+                    {
+                        "puntuacion": 1.0,
+                        "cantidad": 0
+                    },
+                    {
+                        "puntuacion": 1.5,
+                        "cantidad": 1
+                    },
+                    {
+                        "puntuacion": 2.0,
+                        "cantidad": 4
+                    },
+                    {
+                        "puntuacion": 2.5,
+                        "cantidad": 0
+                    },
+                    {
+                        "puntuacion": 3.0,
+                        "cantidad": 3
+                    },
+                    {
+                        "puntuacion": 3.5,
+                        "cantidad": 3
+                    },
+                    {
+                        "puntuacion": 4.0,
+                        "cantidad": 1
+                    },
+                    {
+                        "puntuacion": 4.5,
+                        "cantidad": 1
+                    },
+                    {
+                        "puntuacion": 5.0,
+                        "cantidad": 2
+                    }
+                ]
+            },
+            {
+                "aspecto": "Color",
+                "cantidad": 15,
+                "promedio": 3.433333333333333,
+                "mediana": 3.5,
+                "minimo": 1.5,
+                "maximo": 5.0,
+                "desviacionEstandar": 1.2364824660660938,
+                "distribucionRecepcion": {
+                    "baja": 4,
+                    "intermedia": 3,
+                    "alta": 8
+                },
+                "porcentajesRecepcion": {
+                    "baja": 26.67,
+                    "intermedia": 20.0,
+                    "alta": 53.33
+                },
+                "distribucionPuntuaciones": [
+                    {
+                        "puntuacion": 1.0,
+                        "cantidad": 0
+                    },
+                    {
+                        "puntuacion": 1.5,
+                        "cantidad": 2
+                    },
+                    {
+                        "puntuacion": 2.0,
+                        "cantidad": 2
+                    },
+                    {
+                        "puntuacion": 2.5,
+                        "cantidad": 0
+                    },
+                    {
+                        "puntuacion": 3.0,
+                        "cantidad": 3
+                    },
+                    {
+                        "puntuacion": 3.5,
+                        "cantidad": 2
+                    },
+                    {
+                        "puntuacion": 4.0,
+                        "cantidad": 0
+                    },
+                    {
+                        "puntuacion": 4.5,
+                        "cantidad": 3
+                    },
+                    {
+                        "puntuacion": 5.0,
+                        "cantidad": 3
+                    }
+                ]
+            }
+        ],
+        "tiempoProcesamientoSegundos": 0.877,
+        "puntos": [
+            {
+                "resenaId": "resena001",
+                "contenido": "La distribución de los elementos es equilibrada. Las sombras ocultan demasiados detalles y la combinación de colores resulta armoniosa.",
+                "grupo": 1,
+                "valoraciones": [
+                    {
+                        "aspecto": "Composición",
+                        "puntuacion": 4.5,
+                        "recepcion": "alta"
+                    },
+                    {
+                        "aspecto": "Iluminación",
+                        "puntuacion": 2,
+                        "recepcion": "baja"
+                    },
+                    {
+                        "aspecto": "Color",
+                        "puntuacion": 4.5,
+                        "recepcion": "alta"
+                    }
+                ],
+                "x": -53.223121643066406,
+                "y": -22.629289627075195
+            },
+            {
+                "resenaId": "resena002",
+                "contenido": "No sé dónde mirar primero porque hay demasiados elementos compitiendo. La luz natural resalta perfectamente las texturas. Los colores son convencionales, sin nada destacable.",
+                "grupo": 1,
+                "valoraciones": [
+                    {
+                        "aspecto": "Composición",
+                        "puntuacion": 2,
+                        "recepcion": "baja"
+                    },
+                    {
+                        "aspecto": "Iluminación",
+                        "puntuacion": 5,
+                        "recepcion": "alta"
+                    },
+                    {
+                        "aspecto": "Color",
+                        "puntuacion": 3,
+                        "recepcion": "intermedia"
+                    }
+                ],
+                "x": -18.385265350341797,
+                "y": 13.09799575805664
+            },
+            {
+                "resenaId": "resena003",
+                "contenido": "El encuadre funciona bien, aunque dejaría más espacio alrededor del personaje. La iluminación es uniforme y no presenta características destacables. La saturación resulta excesiva.",
+                "grupo": 1,
+                "valoraciones": [
+                    {
+                        "aspecto": "Composición",
+                        "puntuacion": 3.5,
+                        "recepcion": "alta"
+                    },
+                    {
+                        "aspecto": "Iluminación",
+                        "puntuacion": 3,
+                        "recepcion": "intermedia"
+                    },
+                    {
+                        "aspecto": "Color",
+                        "puntuacion": 2,
+                        "recepcion": "baja"
+                    }
+                ],
+                "x": 34.18435287475586,
+                "y": 10.198576927185059
+            },
+            {
+                "resenaId": "resena004",
+                "contenido": "Me encanta cómo diriges la mirada hacia el centro de la escena. La luz aporta profundidad y los tonos cálidos combinan perfectamente.",
+                "grupo": 2,
+                "valoraciones": [
+                    {
+                        "aspecto": "Composición",
+                        "puntuacion": 5,
+                        "recepcion": "alta"
+                    },
+                    {
+                        "aspecto": "Iluminación",
+                        "puntuacion": 4.5,
+                        "recepcion": "alta"
+                    },
+                    {
+                        "aspecto": "Color",
+                        "puntuacion": 5,
+                        "recepcion": "alta"
+                    }
+                ],
+                "x": 61.795448303222656,
+                "y": -21.864721298217773
+            },
+            {
+                "resenaId": "resena005",
+                "contenido": "La distribución es caótica y dificulta entender la imagen. Está demasiado oscura y los colores compiten entre sí constantemente.",
+                "grupo": 1,
+                "valoraciones": [
+                    {
+                        "aspecto": "Composición",
+                        "puntuacion": 1.5,
+                        "recepcion": "baja"
+                    },
+                    {
+                        "aspecto": "Iluminación",
+                        "puntuacion": 2,
+                        "recepcion": "baja"
+                    },
+                    {
+                        "aspecto": "Color",
+                        "puntuacion": 1.5,
+                        "recepcion": "baja"
+                    }
+                ],
+                "x": -62.877777099609375,
+                "y": -43.02135467529297
+            },
+            {
+                "resenaId": "resena006",
+                "contenido": "La composición sigue una estructura convencional, sin elementos especialmente destacables. La iluminación tiene buenos reflejos, pero algunas zonas están sobreexpuestas. La paleta cromática está muy bien trabajada.",
+                "grupo": 1,
+                "valoraciones": [
+                    {
+                        "aspecto": "Composición",
+                        "puntuacion": 3,
+                        "recepcion": "intermedia"
+                    },
+                    {
+                        "aspecto": "Iluminación",
+                        "puntuacion": 3.5,
+                        "recepcion": "alta"
+                    },
+                    {
+                        "aspecto": "Color",
+                        "puntuacion": 4.5,
+                        "recepcion": "alta"
+                    }
+                ],
+                "x": -1.6592382192611694,
+                "y": 43.01224899291992
+            },
+            {
+                "resenaId": "resena007",
+                "contenido": "Esta brutal como organizaste los elementos. La luz no esta mal, pero las sombras se ven raras en algunas partes. Los colores no me gustan para nada.",
+                "grupo": 1,
+                "valoraciones": [
+                    {
+                        "aspecto": "Composición",
+                        "puntuacion": 5,
+                        "recepcion": "alta"
+                    },
+                    {
+                        "aspecto": "Iluminación",
+                        "puntuacion": 3.5,
+                        "recepcion": "alta"
+                    },
+                    {
+                        "aspecto": "Color",
+                        "puntuacion": 1.5,
+                        "recepcion": "baja"
+                    }
+                ],
+                "x": -31.497295379638672,
+                "y": -5.394046783447266
+            },
+            {
+                "resenaId": "resena008",
+                "contenido": "El personaje está demasiado cerca del borde. La iluminación representa perfectamente una atmósfera triste y desoladora. Los tonos fríos refuerzan admirablemente esa sensación.",
+                "grupo": 2,
+                "valoraciones": [
+                    {
+                        "aspecto": "Composición",
+                        "puntuacion": 2,
+                        "recepcion": "baja"
+                    },
+                    {
+                        "aspecto": "Iluminación",
+                        "puntuacion": 5,
+                        "recepcion": "alta"
+                    },
+                    {
+                        "aspecto": "Color",
+                        "puntuacion": 4.5,
+                        "recepcion": "alta"
+                    }
+                ],
+                "x": 60.551849365234375,
+                "y": -56.651824951171875
+            },
+            {
+                "resenaId": "resena009",
+                "contenido": "La distribución de los objetos es habitual para este tipo de ilustración. La iluminación es estándar, sin particularidades. La paleta utilizada tampoco presenta rasgos destacables.",
+                "grupo": 1,
+                "valoraciones": [
+                    {
+                        "aspecto": "Composición",
+                        "puntuacion": 3,
+                        "recepcion": "intermedia"
+                    },
+                    {
+                        "aspecto": "Iluminación",
+                        "puntuacion": 3,
+                        "recepcion": "intermedia"
+                    },
+                    {
+                        "aspecto": "Color",
+                        "puntuacion": 3,
+                        "recepcion": "intermedia"
+                    }
+                ],
+                "x": 5.981705665588379,
+                "y": 24.991594314575195
+            },
+            {
+                "resenaId": "resena010",
+                "contenido": "El recorrido visual es interesante, pero el fondo distrae demasiado. Las sombras dificultan la lectura de la escena. Los colores principales combinan bien, aunque el fondo está muy saturado.",
+                "grupo": 1,
+                "valoraciones": [
+                    {
+                        "aspecto": "Composición",
+                        "puntuacion": 3.5,
+                        "recepcion": "alta"
+                    },
+                    {
+                        "aspecto": "Iluminación",
+                        "puntuacion": 2,
+                        "recepcion": "baja"
+                    },
+                    {
+                        "aspecto": "Color",
+                        "puntuacion": 3.5,
+                        "recepcion": "alta"
+                    }
+                ],
+                "x": 35.127037048339844,
+                "y": -46.00101089477539
+            },
+            {
+                "resenaId": "resena011",
+                "contenido": "No cambiaría nada de la composición. La iluminación es bastante plana y elimina la sensación de volumen. Los tonos utilizados son normales para una escena nocturna.",
+                "grupo": 1,
+                "valoraciones": [
+                    {
+                        "aspecto": "Composición",
+                        "puntuacion": 2,
+                        "recepcion": "baja"
+                    },
+                    {
+                        "aspecto": "Iluminación",
+                        "puntuacion": 2,
+                        "recepcion": "baja"
+                    },
+                    {
+                        "aspecto": "Color",
+                        "puntuacion": 3,
+                        "recepcion": "intermedia"
+                    }
+                ],
+                "x": 40.47570037841797,
+                "y": 36.24513626098633
+            },
+            {
+                "resenaId": "resena012",
+                "contenido": "La falta de jerarquía visual perjudica la comprensión de la obra. Los reflejos están muy bien logrados, pero la fuente principal de luz resulta incoherente. El contraste cromático es excelente.",
+                "grupo": 1,
+                "valoraciones": [
+                    {
+                        "aspecto": "Composición",
+                        "puntuacion": 4.5,
+                        "recepcion": "alta"
+                    },
+                    {
+                        "aspecto": "Iluminación",
+                        "puntuacion": 3.5,
+                        "recepcion": "alta"
+                    },
+                    {
+                        "aspecto": "Color",
+                        "puntuacion": 5,
+                        "recepcion": "alta"
+                    }
+                ],
+                "x": 3.722907781600952,
+                "y": -48.00397872924805
+            },
+            {
+                "resenaId": "resena013",
+                "contenido": "El encuadre es bastante típico, nada especial. Me gusta mucho cómo la luz define las figuras. Los tonos cálidos funcionan bien, pero algunos colores secundarios rompen la armonía.",
+                "grupo": 1,
+                "valoraciones": [
+                    {
+                        "aspecto": "Composición",
+                        "puntuacion": 3,
+                        "recepcion": "intermedia"
+                    },
+                    {
+                        "aspecto": "Iluminación",
+                        "puntuacion": 1.5,
+                        "recepcion": "baja"
+                    },
+                    {
+                        "aspecto": "Color",
+                        "puntuacion": 3.5,
+                        "recepcion": "alta"
+                    }
+                ],
+                "x": -0.8526113033294678,
+                "y": -1.2425868511199951
+            },
+            {
+                "resenaId": "resena014",
+                "contenido": "La simetría aporta orden, aunque vuelve la escena demasiado rígida. La iluminación no tiene características particulares. Los colores se ven apagados y sin vida.",
+                "grupo": 1,
+                "valoraciones": [
+                    {
+                        "aspecto": "Composición",
+                        "puntuacion": 3.5,
+                        "recepcion": "alta"
+                    },
+                    {
+                        "aspecto": "Iluminación",
+                        "puntuacion": 3,
+                        "recepcion": "intermedia"
+                    },
+                    {
+                        "aspecto": "Color",
+                        "puntuacion": 5,
+                        "recepcion": "alta"
+                    }
+                ],
+                "x": -15.847959518432617,
+                "y": -22.284421920776367
+            },
+            {
+                "resenaId": "resena015",
+                "contenido": "La composición está muy bien resuelta. La luz principal funciona perfectamente, aunque corregiría las sombras del fondo. La combinación cromática resulta confusa y perjudica la lectura de la imagen.",
+                "grupo": 1,
+                "valoraciones": [
+                    {
+                        "aspecto": "Composición",
+                        "puntuacion": 1.5,
+                        "recepcion": "baja"
+                    },
+                    {
+                        "aspecto": "Iluminación",
+                        "puntuacion": 4,
+                        "recepcion": "alta"
+                    },
+                    {
+                        "aspecto": "Color",
+                        "puntuacion": 2,
+                        "recepcion": "baja"
+                    }
+                ],
+                "x": 19.692609786987305,
+                "y": -26.11611557006836
+            }
+        ],
+        "grupos": [
+            {
+                "id": 1,
+                "nombre": "Grupo 1",
+                "cantidad": 13,
+                "grupoUnitario": false,
+                "similitudInternaPromedio": 0.6247747540473938,
+                "estadisticasPorAspecto": [
+                    {
+                        "aspecto": "Composición",
+                        "cantidad": 13,
+                        "promedio": 3.1153846153846154,
+                        "mediana": 3.0,
+                        "minimo": 1.5,
+                        "maximo": 5.0,
+                        "desviacionEstandar": 1.0946345746736699,
+                        "distribucionRecepcion": {
+                            "baja": 4,
+                            "intermedia": 3,
+                            "alta": 6
+                        },
+                        "porcentajesRecepcion": {
+                            "baja": 30.77,
+                            "intermedia": 23.08,
+                            "alta": 46.15
+                        },
+                        "distribucionPuntuaciones": [
+                            {
+                                "puntuacion": 1.0,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 1.5,
+                                "cantidad": 2
+                            },
+                            {
+                                "puntuacion": 2.0,
+                                "cantidad": 2
+                            },
+                            {
+                                "puntuacion": 2.5,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 3.0,
+                                "cantidad": 3
+                            },
+                            {
+                                "puntuacion": 3.5,
+                                "cantidad": 3
+                            },
+                            {
+                                "puntuacion": 4.0,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 4.5,
+                                "cantidad": 2
+                            },
+                            {
+                                "puntuacion": 5.0,
+                                "cantidad": 1
+                            }
+                        ]
+                    },
+                    {
+                        "aspecto": "Iluminación",
+                        "cantidad": 13,
+                        "promedio": 2.923076923076923,
+                        "mediana": 3.0,
+                        "minimo": 1.5,
+                        "maximo": 5.0,
+                        "desviacionEstandar": 0.9576845844606717,
+                        "distribucionRecepcion": {
+                            "baja": 5,
+                            "intermedia": 3,
+                            "alta": 5
+                        },
+                        "porcentajesRecepcion": {
+                            "baja": 38.46,
+                            "intermedia": 23.08,
+                            "alta": 38.46
+                        },
+                        "distribucionPuntuaciones": [
+                            {
+                                "puntuacion": 1.0,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 1.5,
+                                "cantidad": 1
+                            },
+                            {
+                                "puntuacion": 2.0,
+                                "cantidad": 4
+                            },
+                            {
+                                "puntuacion": 2.5,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 3.0,
+                                "cantidad": 3
+                            },
+                            {
+                                "puntuacion": 3.5,
+                                "cantidad": 3
+                            },
+                            {
+                                "puntuacion": 4.0,
+                                "cantidad": 1
+                            },
+                            {
+                                "puntuacion": 4.5,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 5.0,
+                                "cantidad": 1
+                            }
+                        ]
+                    },
+                    {
+                        "aspecto": "Color",
+                        "cantidad": 13,
+                        "promedio": 3.230769230769231,
+                        "mediana": 3.0,
+                        "minimo": 1.5,
+                        "maximo": 5.0,
+                        "desviacionEstandar": 1.2028073670086068,
+                        "distribucionRecepcion": {
+                            "baja": 4,
+                            "intermedia": 3,
+                            "alta": 6
+                        },
+                        "porcentajesRecepcion": {
+                            "baja": 30.77,
+                            "intermedia": 23.08,
+                            "alta": 46.15
+                        },
+                        "distribucionPuntuaciones": [
+                            {
+                                "puntuacion": 1.0,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 1.5,
+                                "cantidad": 2
+                            },
+                            {
+                                "puntuacion": 2.0,
+                                "cantidad": 2
+                            },
+                            {
+                                "puntuacion": 2.5,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 3.0,
+                                "cantidad": 3
+                            },
+                            {
+                                "puntuacion": 3.5,
+                                "cantidad": 2
+                            },
+                            {
+                                "puntuacion": 4.0,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 4.5,
+                                "cantidad": 2
+                            },
+                            {
+                                "puntuacion": 5.0,
+                                "cantidad": 2
+                            }
+                        ]
+                    }
+                ],
+                "resenaRepresentativa": {
+                    "resenaId": "resena013",
+                    "contenido": "El encuadre es bastante típico, nada especial. Me gusta mucho cómo la luz define las figuras. Los tonos cálidos funcionan bien, pero algunos colores secundarios rompen la armonía.",
+                    "valoraciones": [
+                        {
+                            "aspecto": "Composición",
+                            "puntuacion": 3
+                        },
+                        {
+                            "aspecto": "Iluminación",
+                            "puntuacion": 1.5
+                        },
+                        {
+                            "aspecto": "Color",
+                            "puntuacion": 3.5
+                        }
+                    ]
+                },
+                "resenasIds": [
+                    "resena001",
+                    "resena002",
+                    "resena003",
+                    "resena005",
+                    "resena006",
+                    "resena007",
+                    "resena009",
+                    "resena010",
+                    "resena011",
+                    "resena012",
+                    "resena013",
+                    "resena014",
+                    "resena015"
+                ]
+            },
+            {
+                "id": 2,
+                "nombre": "Grupo 2",
+                "cantidad": 2,
+                "grupoUnitario": false,
+                "similitudInternaPromedio": 0.516416609287262,
+                "estadisticasPorAspecto": [
+                    {
+                        "aspecto": "Composición",
+                        "cantidad": 2,
+                        "promedio": 3.5,
+                        "mediana": 3.5,
+                        "minimo": 2.0,
+                        "maximo": 5.0,
+                        "desviacionEstandar": 1.5,
+                        "distribucionRecepcion": {
+                            "baja": 1,
+                            "intermedia": 0,
+                            "alta": 1
+                        },
+                        "porcentajesRecepcion": {
+                            "baja": 50.0,
+                            "intermedia": 0.0,
+                            "alta": 50.0
+                        },
+                        "distribucionPuntuaciones": [
+                            {
+                                "puntuacion": 1.0,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 1.5,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 2.0,
+                                "cantidad": 1
+                            },
+                            {
+                                "puntuacion": 2.5,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 3.0,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 3.5,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 4.0,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 4.5,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 5.0,
+                                "cantidad": 1
+                            }
+                        ]
+                    },
+                    {
+                        "aspecto": "Iluminación",
+                        "cantidad": 2,
+                        "promedio": 4.75,
+                        "mediana": 4.75,
+                        "minimo": 4.5,
+                        "maximo": 5.0,
+                        "desviacionEstandar": 0.25,
+                        "distribucionRecepcion": {
+                            "baja": 0,
+                            "intermedia": 0,
+                            "alta": 2
+                        },
+                        "porcentajesRecepcion": {
+                            "baja": 0.0,
+                            "intermedia": 0.0,
+                            "alta": 100.0
+                        },
+                        "distribucionPuntuaciones": [
+                            {
+                                "puntuacion": 1.0,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 1.5,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 2.0,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 2.5,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 3.0,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 3.5,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 4.0,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 4.5,
+                                "cantidad": 1
+                            },
+                            {
+                                "puntuacion": 5.0,
+                                "cantidad": 1
+                            }
+                        ]
+                    },
+                    {
+                        "aspecto": "Color",
+                        "cantidad": 2,
+                        "promedio": 4.75,
+                        "mediana": 4.75,
+                        "minimo": 4.5,
+                        "maximo": 5.0,
+                        "desviacionEstandar": 0.25,
+                        "distribucionRecepcion": {
+                            "baja": 0,
+                            "intermedia": 0,
+                            "alta": 2
+                        },
+                        "porcentajesRecepcion": {
+                            "baja": 0.0,
+                            "intermedia": 0.0,
+                            "alta": 100.0
+                        },
+                        "distribucionPuntuaciones": [
+                            {
+                                "puntuacion": 1.0,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 1.5,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 2.0,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 2.5,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 3.0,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 3.5,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 4.0,
+                                "cantidad": 0
+                            },
+                            {
+                                "puntuacion": 4.5,
+                                "cantidad": 1
+                            },
+                            {
+                                "puntuacion": 5.0,
+                                "cantidad": 1
+                            }
+                        ]
+                    }
+                ],
+                "resenaRepresentativa": {
+                    "resenaId": "resena004",
+                    "contenido": "Me encanta cómo diriges la mirada hacia el centro de la escena. La luz aporta profundidad y los tonos cálidos combinan perfectamente.",
+                    "valoraciones": [
+                        {
+                            "aspecto": "Composición",
+                            "puntuacion": 5
+                        },
+                        {
+                            "aspecto": "Iluminación",
+                            "puntuacion": 4.5
+                        },
+                        {
+                            "aspecto": "Color",
+                            "puntuacion": 5
+                        }
+                    ]
+                },
+                "resenasIds": [
+                    "resena004",
+                    "resena008"
+                ]
+            }
+        ],
+        "matrizSimilitudes": [
+            [
+                1.0000001192092896,
+                0.6121543645858765,
+                0.602476954460144,
+                0.3646511435508728,
+                0.6345969438552856,
+                0.6131813526153564,
+                0.651124119758606,
+                0.30256733298301697,
+                0.6024383306503296,
+                0.6289478540420532,
+                0.4425491690635681,
+                0.5726667642593384,
+                0.6087439060211182,
+                0.6454675197601318,
+                0.6240100860595703
+            ],
+            [
+                0.6121543645858765,
+                1.0,
+                0.5531229376792908,
+                0.48731330037117004,
+                0.5072293281555176,
+                0.7280066013336182,
+                0.7646921873092651,
+                0.3504773676395416,
+                0.7053596377372742,
+                0.597806453704834,
+                0.5527487397193909,
+                0.6186797618865967,
+                0.7877486944198608,
+                0.6736053228378296,
+                0.6645481586456299
+            ],
+            [
+                0.602476954460144,
+                0.5531229376792908,
+                0.9999998807907104,
+                0.43287721276283264,
+                0.4353489577770233,
+                0.6846369504928589,
+                0.6069241166114807,
+                0.43369776010513306,
+                0.665286660194397,
+                0.646316647529602,
+                0.6814886927604675,
+                0.6029932498931885,
+                0.7022629976272583,
+                0.6806713342666626,
+                0.6924182772636414
+            ],
+            [
+                0.3646511435508728,
+                0.48731330037117004,
+                0.43287721276283264,
+                1.0,
+                0.17850543558597565,
+                0.3914543390274048,
+                0.41223329305648804,
+                0.516416609287262,
+                0.37015169858932495,
+                0.5267436504364014,
+                0.41826575994491577,
+                0.34554195404052734,
+                0.6318341493606567,
+                0.4098982512950897,
+                0.5986777544021606
+            ],
+            [
+                0.6345969438552856,
+                0.5072293281555176,
+                0.4353489577770233,
+                0.17850543558597565,
+                0.9999999403953552,
+                0.3775064945220947,
+                0.5946703553199768,
+                0.3939811885356903,
+                0.4894164502620697,
+                0.5775867104530334,
+                0.2875670790672302,
+                0.4990028738975525,
+                0.48663821816444397,
+                0.5875375866889954,
+                0.459760844707489
+            ],
+            [
+                0.6131813526153564,
+                0.7280066013336182,
+                0.6846369504928589,
+                0.3914543390274048,
+                0.3775064945220947,
+                1.0,
+                0.5968868136405945,
+                0.26669731736183167,
+                0.7416858673095703,
+                0.5439450740814209,
+                0.6665933132171631,
+                0.6570580005645752,
+                0.7121757864952087,
+                0.6694323420524597,
+                0.6933693885803223
+            ],
+            [
+                0.651124119758606,
+                0.7646921873092651,
+                0.6069241166114807,
+                0.41223329305648804,
+                0.5946703553199768,
+                0.5968868136405945,
+                0.9999999403953552,
+                0.5078540444374084,
+                0.6063691973686218,
+                0.6770915985107422,
+                0.5528709888458252,
+                0.6416246294975281,
+                0.7741789817810059,
+                0.7334445714950562,
+                0.6572856903076172
+            ],
+            [
+                0.30256733298301697,
+                0.3504773676395416,
+                0.43369776010513306,
+                0.516416609287262,
+                0.3939811885356903,
+                0.26669731736183167,
+                0.5078540444374084,
+                1.0,
+                0.22377699613571167,
+                0.5547584891319275,
+                0.3672387897968292,
+                0.34198862314224243,
+                0.46506762504577637,
+                0.4154607057571411,
+                0.4447516202926636
+            ],
+            [
+                0.6024383306503296,
+                0.7053596377372742,
+                0.665286660194397,
+                0.37015169858932495,
+                0.4894164502620697,
+                0.7416858673095703,
+                0.6063691973686218,
+                0.22377699613571167,
+                1.000000238418579,
+                0.4996315538883209,
+                0.6514295339584351,
+                0.6730157136917114,
+                0.7588517665863037,
+                0.670974612236023,
+                0.648996889591217
+            ],
+            [
+                0.6289478540420532,
+                0.597806453704834,
+                0.646316647529602,
+                0.5267436504364014,
+                0.5775867104530334,
+                0.5439450740814209,
+                0.6770915985107422,
+                0.5547584891319275,
+                0.4996315538883209,
+                0.9999998807907104,
+                0.483034610748291,
+                0.6384995579719543,
+                0.6550670266151428,
+                0.6584734916687012,
+                0.7029329538345337
+            ],
+            [
+                0.4425491690635681,
+                0.5527487397193909,
+                0.6814886927604675,
+                0.41826575994491577,
+                0.2875670790672302,
+                0.6665933132171631,
+                0.5528709888458252,
+                0.3672387897968292,
+                0.6514295339584351,
+                0.483034610748291,
+                0.9999998807907104,
+                0.5016244649887085,
+                0.6631743311882019,
+                0.6514219045639038,
+                0.6228024959564209
+            ],
+            [
+                0.5726667642593384,
+                0.6186797618865967,
+                0.6029932498931885,
+                0.34554195404052734,
+                0.4990028738975525,
+                0.6570580005645752,
+                0.6416246294975281,
+                0.34198862314224243,
+                0.6730157136917114,
+                0.6384995579719543,
+                0.5016244649887085,
+                1.000000238418579,
+                0.6377903819084167,
+                0.6655997037887573,
+                0.7056229114532471
+            ],
+            [
+                0.6087439060211182,
+                0.7877486944198608,
+                0.7022629976272583,
+                0.6318341493606567,
+                0.48663821816444397,
+                0.7121757864952087,
+                0.7741789817810059,
+                0.46506762504577637,
+                0.7588517665863037,
+                0.6550670266151428,
+                0.6631743311882019,
+                0.6377903819084167,
+                0.9999999403953552,
+                0.7585248947143555,
+                0.7543556690216064
+            ],
+            [
+                0.6454675197601318,
+                0.6736053228378296,
+                0.6806713342666626,
+                0.4098982512950897,
+                0.5875375866889954,
+                0.6694323420524597,
+                0.7334445714950562,
+                0.4154607057571411,
+                0.670974612236023,
+                0.6584734916687012,
+                0.6514219045639038,
+                0.6655997037887573,
+                0.7585248947143555,
+                1.000000238418579,
+                0.6566524505615234
+            ],
+            [
+                0.6240100860595703,
+                0.6645481586456299,
+                0.6924182772636414,
+                0.5986777544021606,
+                0.459760844707489,
+                0.6933693885803223,
+                0.6572856903076172,
+                0.4447516202926636,
+                0.648996889591217,
+                0.7029329538345337,
+                0.6228024959564209,
+                0.7056229114532471,
+                0.7543556690216064,
+                0.6566524505615234,
+                1.0
+            ]
+        ]
+    }
+}

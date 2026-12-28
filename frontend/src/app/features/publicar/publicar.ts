@@ -1,10 +1,20 @@
-import { Component, inject, signal, computed } from '@angular/core';
+import {
+    Component,
+    inject,
+    signal,
+    computed
+} from '@angular/core';
+
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 
 import { ObrasService } from '../../core/services/obras.service';
 import { SesionService } from '../../core/services/sesion.service';
-import { Obra, VisibilidadObra } from '../../core/models/obra.model';
+
+import {
+    DatosPublicacionObra,
+    VisibilidadObra
+} from '../../core/models/obra.model';
 
 @Component({
     selector: 'app-publicar',
@@ -29,7 +39,16 @@ export class Publicar {
     vistaPrevia = signal('');
 
     error = signal('');
-    cargando = signal(false);
+
+    leyendoArchivo = signal(false);
+    subiendoArchivo = signal(false);
+
+    cargando = computed(() =>
+
+        this.leyendoArchivo() ||
+        this.subiendoArchivo()
+
+    );
 
     categorias = [
         'Fotografía',
@@ -42,23 +61,58 @@ export class Publicar {
         'Otro'
     ];
 
+    etiquetasProcesadas = computed(() => [
+
+        ...new Set(
+
+            this.etiquetas()
+                .split(',')
+                .map(etiqueta => etiqueta.trim())
+                .filter(Boolean)
+
+        )
+
+    ]);
+
     puedeGuardar = computed(() =>
 
         this.sesion.autenticado() &&
+
         !!this.archivo() &&
         !!this.vistaPrevia() &&
+
         this.titulo().trim().length >= 3 &&
+        this.titulo().trim().length <= 150 &&
+
         this.descripcion().trim().length >= 10 &&
-        !!this.categoria() &&
+        this.descripcion().trim().length <= 5000 &&
+
+        this.categorias.includes(this.categoria()) &&
+
+        this.etiquetasProcesadas().length <= 15 &&
+
+        this.etiquetasProcesadas().every(
+            etiqueta => etiqueta.length <= 50
+        ) &&
+
         !this.cargando()
 
     );
 
+    // =====================================================
+    // SELECCIONAR ARCHIVO
+    // =====================================================
+
     seleccionarArchivo(evento: Event): void {
+
+        if (this.subiendoArchivo()) {
+            return;
+        }
 
         this.error.set('');
 
         const input = evento.target as HTMLInputElement;
+
         const archivo = input.files?.[0];
 
         if (!archivo) {
@@ -80,6 +134,7 @@ export class Publicar {
             );
 
             input.value = '';
+
             return;
 
         }
@@ -93,12 +148,25 @@ export class Publicar {
             );
 
             input.value = '';
+
+            return;
+
+        }
+
+        if (archivo.size === 0) {
+
+            this.error.set(
+                'El archivo seleccionado está vacío.'
+            );
+
+            input.value = '';
+
             return;
 
         }
 
         this.archivo.set(archivo);
-        this.cargando.set(true);
+        this.leyendoArchivo.set(true);
 
         const lector = new FileReader();
 
@@ -108,8 +176,11 @@ export class Publicar {
                 return;
             }
 
-            this.vistaPrevia.set(lector.result as string);
-            this.cargando.set(false);
+            this.vistaPrevia.set(
+                lector.result as string
+            );
+
+            this.leyendoArchivo.set(false);
 
         };
 
@@ -133,62 +204,97 @@ export class Publicar {
 
     }
 
+    // =====================================================
+    // QUITAR ARCHIVO
+    // =====================================================
+
     quitarArchivo(): void {
+
+        if (this.subiendoArchivo()) {
+            return;
+        }
 
         this.archivo.set(null);
         this.vistaPrevia.set('');
-        this.cargando.set(false);
+        this.leyendoArchivo.set(false);
 
     }
 
-    guardar(): void {
+    // =====================================================
+    // GUARDAR OBRA
+    // =====================================================
+
+    async guardar(): Promise<void> {
+
+        if (this.subiendoArchivo()) {
+            return;
+        }
 
         this.error.set('');
 
-        const usuario = this.sesion.usuarioActual();
+        const archivo = this.archivo();
 
-        if (!this.puedeGuardar() || !usuario) {
+        if (!this.puedeGuardar() || !archivo) {
 
             this.error.set(
-                'Completa todos los campos requeridos.'
+                'Completa correctamente todos los campos requeridos.'
             );
 
             return;
 
         }
 
-        const etiquetas = this.etiquetas()
-            .split(',')
-            .map(etiqueta => etiqueta.trim())
-            .filter(etiqueta => etiqueta.length > 0);
-
-        const obra: Obra = {
-
-            id: crypto.randomUUID(),
-
-            autorId: usuario.id,
-            autorNombre: usuario.nombre,
+        const datos: DatosPublicacionObra = {
 
             titulo: this.titulo().trim(),
+
             descripcion: this.descripcion().trim(),
 
-            imagen: this.vistaPrevia(),
-
             categoria: this.categoria(),
-            etiquetas: [...new Set(etiquetas)],
+
+            etiquetas: this.etiquetasProcesadas(),
 
             visibilidad: this.visibilidad(),
 
-            fechaPublicacion: new Date().toISOString(),
-
-            visualizaciones: 0,
-            descargas: 0
+            archivo
 
         };
 
-        this.servicioObras.publicarObra(obra);
+        this.subiendoArchivo.set(true);
 
-        this.router.navigate(['/mis-obras']);
+        try {
+
+            const resultado =
+                await this.servicioObras.publicarObra(datos);
+
+            if (!resultado) {
+
+                this.error.set(
+
+                    this.servicioObras.error() ||
+                    'No se pudo guardar la obra.'
+
+                );
+
+                return;
+
+            }
+
+            await this.router.navigate(['/mis-obras']);
+
+        } catch (error) {
+
+            console.error('Error al guardar obra:', error);
+
+            this.error.set(
+                'No se pudo completar la operación.'
+            );
+
+        } finally {
+
+            this.subiendoArchivo.set(false);
+
+        }
 
     }
 

@@ -141,5 +141,10 @@ export class Tokens {
         }
 
     }
+    ngOnInit(): void {
+
+    void this.servicioCreditos.cargarCreditos();
+
+}
 
 }

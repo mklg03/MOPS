@@ -1,379 +1,788 @@
-import { Injectable, signal, inject } from '@angular/core';
+import {
+    Injectable,
+    signal,
+    inject,
+    effect,
+    untracked
+} from '@angular/core';
+
+import {
+    HttpClient,
+    HttpHeaders
+} from '@angular/common/http';
+
+import { firstValueFrom } from 'rxjs';
+
 import { Solicitud } from '../models/solicitud.model';
+
 import {
     Resena,
     ValoracionAspecto
 } from '../models/resena.model';
+
 import { CreditosService } from './creditos.service';
 import { SesionService } from './sesion.service';
+
+interface RespuestaSolicitudes {
+    success: boolean;
+    solicitudes: Solicitud[];
+}
+
+interface RespuestaSolicitud {
+    success: boolean;
+    solicitud: Solicitud;
+    saldoDisponible?: number;
+    resena?: Resena;
+}
+
+interface RespuestaResenas {
+    success: boolean;
+    resenas: Resena[];
+}
 
 @Injectable({
     providedIn: 'root'
 })
 export class SolicitudesService {
 
- private servicioCreditos = inject(CreditosService);
-private sesion = inject(SesionService);
+    private http = inject(HttpClient);
+    private servicioCreditos = inject(CreditosService);
+    private sesion = inject(SesionService);
 
-private resenas = signal<Resena[]>([]);
+    private readonly API_URL =
+        'http://127.0.0.1:3000/api/solicitudes';
 
-private solicitudes = signal<Solicitud[]>([]);
+    private readonly RESENAS_URL =
+        'http://127.0.0.1:3000/api/resenas';
 
-    obtenerSolicitudes(): Solicitud[] {
-        return this.solicitudes();
+    private solicitudes = signal<Solicitud[]>([]);
+    private resenas = signal<Resena[]>([]);
+
+    private versionSesion = 0;
+    private versionCarga = 0;
+
+    cargando = signal(false);
+    procesando = signal(false);
+    error = signal('');
+
+    constructor() {
+
+        effect(() => {
+
+            const usuarioId = this.sesion.usuarioId();
+
+            this.versionSesion++;
+            this.versionCarga++;
+
+            this.solicitudes.set([]);
+            this.resenas.set([]);
+
+            this.cargando.set(false);
+            this.procesando.set(false);
+            this.error.set('');
+
+            if (usuarioId) {
+
+                untracked(() => {
+                    void this.cargarSolicitudes();
+                });
+
+            }
+
+        });
+
     }
 
- obtenerDisponibles(usuarioId: string): Solicitud[] {
+    // =====================================================
+    // AUTENTICACIÓN
+    // =====================================================
 
-    return this.solicitudes().filter(
-        solicitud =>
-            solicitud.estado === 'disponible' &&
-            solicitud.autorId !== usuarioId
-    );
+    private async obtenerHeaders(): Promise<HttpHeaders> {
 
-}
+        const token = await this.sesion.obtenerToken();
 
-tieneAccesoComoEvaluador(
-    obraId: string,
-    usuarioId: string
-): boolean {
+        if (!token) {
+            throw new Error('Debes iniciar sesión.');
+        }
 
-    if (!usuarioId) {
-        return false;
+        return new HttpHeaders({
+            Authorization: `Bearer ${token}`
+        });
+
     }
 
-    return this.solicitudes().some(solicitud =>
+    private sesionVigente(
+        usuarioId: string,
+        version: number
+    ): boolean {
 
-        solicitud.obraId === obraId &&
-
-        solicitud.evaluadorId === usuarioId &&
-
-        solicitud.estado === 'aceptada'
-
-    );
-
-}
-    obtenerMisTrabajos(usuarioId: string): Solicitud[] {
-    return this.solicitudes().filter(
-        solicitud => solicitud.evaluadorId === usuarioId
-    );
-}
-entregarResena(
-    solicitudId: string,
-    evaluadorId: string,
-    contenido: string,
-    valoraciones: ValoracionAspecto[]
-): boolean {
-
-    const solicitud = this.obtenerPorId(solicitudId);
-
-    if (
-        !solicitud ||
-        !evaluadorId ||
-        this.sesion.usuarioId() !== evaluadorId ||
-        solicitud.estado !== 'aceptada' ||
-        solicitud.evaluadorId !== evaluadorId ||
-        contenido.trim().length < 50 ||
-        this.obtenerResenaPorSolicitud(solicitudId)
-    ) {
-        return false;
-    }
-
-    // Debe existir una valoración por cada aspecto solicitado.
-
-    if (
-        valoraciones.length !== solicitud.aspectos.length
-    ) {
-        return false;
-    }
-
-    // No se permiten aspectos duplicados.
-
-    const aspectosValorados = new Set(
-        valoraciones.map(valoracion => valoracion.aspecto)
-    );
-
-    if (
-        aspectosValorados.size !== valoraciones.length
-    ) {
-        return false;
-    }
-
-    // Validar los aspectos y sus puntuaciones.
-
-    const valoracionesValidas = valoraciones.every(
-        valoracion =>
-
-            solicitud.aspectos.includes(
-                valoracion.aspecto
-            ) &&
-
-           Number.isInteger(valoracion.puntuacion * 2) &&
-
-            valoracion.puntuacion >= 1 &&
-
-            valoracion.puntuacion <= 5
-    );
-
-    if (!valoracionesValidas) {
-        return false;
-    }
-
-    const resena: Resena = {
-
-        id: crypto.randomUUID(),
-
-        solicitudId: solicitud.id,
-
-        obraId: solicitud.obraId,
-
-        autorId: solicitud.autorId,
-
-        evaluadorId,
-
-        contenido: contenido.trim(),
-
-        aspectos: [...solicitud.aspectos],
-
-        valoraciones: valoraciones.map(valoracion => ({
-
-            aspecto: valoracion.aspecto,
-
-            puntuacion: valoracion.puntuacion
-
-        })),
-
-        fechaCreacion: new Date().toISOString()
-
-    };
-
-    this.resenas.update(actuales => [
-
-        ...actuales,
-
-        resena
-
-    ]);
-
-    this.solicitudes.update(actuales =>
-
-        actuales.map(solicitud =>
-
-            solicitud.id === solicitudId
-
-                ? { ...solicitud, estado: 'entregada' }
-
-                : solicitud
-
-        )
-
-    );
-
-    return true;
-
-}
-
-obtenerResenasRecibidas(usuarioId: string): Resena[] {
-    return this.resenas().filter(
-        resena => resena.autorId === usuarioId
-    );
-}
-
-obtenerResenasPorObra(obraId: string): Resena[] {
-    return this.resenas().filter(
-        resena => resena.obraId === obraId
-    );
-}
-
-obtenerMisSolicitudes(usuarioId: string): Solicitud[] {
-    return this.solicitudes().filter(
-        solicitud => solicitud.autorId === usuarioId
-    );
-}
-
-obtenerResenaPorSolicitud(solicitudId: string): Resena | undefined {
-    return this.resenas().find(
-        resena => resena.solicitudId === solicitudId
-    );
-}
-completarSolicitud(id: string, autorId: string): boolean {
-
-    const solicitud = this.obtenerPorId(id);
-
-    if (
-        !solicitud ||
-        !autorId ||
-        this.sesion.usuarioId() !== autorId ||
-        solicitud.autorId !== autorId ||
-        solicitud.estado !== 'entregada' ||
-        !solicitud.evaluadorId ||
-        !this.obtenerResenaPorSolicitud(id)
-    ) {
-        return false;
-    }
-
-    const transferida =
-        this.servicioCreditos.transferirRecompensa(
-            solicitud.id,
-            solicitud.autorId,
-            solicitud.evaluadorId
+        return (
+            usuarioId === this.sesion.usuarioId() &&
+            version === this.versionSesion
         );
 
-    if (!transferida) {
-        return false;
     }
 
-    this.solicitudes.update(actuales =>
+    // =====================================================
+    // CARGAR SOLICITUDES Y RESEÑAS
+    // =====================================================
 
-        actuales.map(solicitud =>
+    async cargarSolicitudes(): Promise<boolean> {
 
-            solicitud.id === id
+        const usuarioId = this.sesion.usuarioId();
+        const version = this.versionSesion;
+        const carga = ++this.versionCarga;
 
-                ? { ...solicitud, estado: 'completada' }
+        if (!usuarioId) {
+            return false;
+        }
 
-                : solicitud
+        this.cargando.set(true);
+        this.error.set('');
 
-        )
+        try {
 
-    );
+            const headers = await this.obtenerHeaders();
 
-    return true;
+            if (!this.sesionVigente(usuarioId, version)) {
+                return false;
+            }
 
-}
+            const [
+                disponibles,
+                misSolicitudes,
+                misTrabajos,
+                recibidas,
+                elaboradas
+            ] = await Promise.all([
 
-cancelarSolicitud(id: string, autorId: string): boolean {
+                firstValueFrom(
+                    this.http.get<RespuestaSolicitudes>(
+                        `${this.API_URL}/disponibles`,
+                        { headers }
+                    )
+                ),
 
-    const solicitud = this.obtenerPorId(id);
+                firstValueFrom(
+                    this.http.get<RespuestaSolicitudes>(
+                        `${this.API_URL}/mis-solicitudes`,
+                        { headers }
+                    )
+                ),
 
-    if (
-        !solicitud ||
-        !autorId ||
-        this.sesion.usuarioId() !== autorId ||
-        solicitud.autorId !== autorId ||
-        solicitud.estado !== 'disponible'
-    ) {
-        return false;
+                firstValueFrom(
+                    this.http.get<RespuestaSolicitudes>(
+                        `${this.API_URL}/mis-trabajos`,
+                        { headers }
+                    )
+                ),
+
+                firstValueFrom(
+                    this.http.get<RespuestaResenas>(
+                        `${this.RESENAS_URL}/recibidas`,
+                        { headers }
+                    )
+                ),
+
+                firstValueFrom(
+                    this.http.get<RespuestaResenas>(
+                        `${this.RESENAS_URL}/elaboradas`,
+                        { headers }
+                    )
+                )
+
+            ]);
+
+            if (
+                !this.sesionVigente(usuarioId, version) ||
+                carga !== this.versionCarga
+            ) {
+                return false;
+            }
+
+            const mapaSolicitudes =
+                new Map<string, Solicitud>();
+
+            const mapaResenas =
+                new Map<string, Resena>();
+
+            [
+                ...disponibles.solicitudes,
+                ...misSolicitudes.solicitudes,
+                ...misTrabajos.solicitudes
+
+            ].forEach(solicitud => {
+
+                mapaSolicitudes.set(
+                    solicitud.id,
+                    solicitud
+                );
+
+            });
+
+            [
+                ...recibidas.resenas,
+                ...elaboradas.resenas
+
+            ].forEach(resena => {
+
+                mapaResenas.set(
+                    resena.id,
+                    resena
+                );
+
+            });
+
+            this.solicitudes.set([
+                ...mapaSolicitudes.values()
+            ]);
+
+            this.resenas.set([
+                ...mapaResenas.values()
+            ]);
+
+            return true;
+
+        } catch (error) {
+
+            if (
+                this.sesionVigente(usuarioId, version) &&
+                carga === this.versionCarga
+            ) {
+
+                this.error.set(
+                    this.obtenerMensajeError(error)
+                );
+
+            }
+
+            return false;
+
+        } finally {
+
+            if (
+                this.sesionVigente(usuarioId, version) &&
+                carga === this.versionCarga
+            ) {
+
+                this.cargando.set(false);
+
+            }
+
+        }
+
     }
 
-    const devueltos =
-        this.servicioCreditos.devolverCreditos(
-            solicitud.id,
-            autorId
-        );
+    // =====================================================
+    // CONSULTAR SOLICITUD INDIVIDUAL
+    // =====================================================
 
-    if (!devueltos) {
-        return false;
-    }
+    async cargarSolicitud(
+        id: string
+    ): Promise<Solicitud | undefined> {
 
-    this.solicitudes.update(actuales =>
+        const usuarioId = this.sesion.usuarioId();
+        const version = this.versionSesion;
 
-        actuales.map(solicitud =>
+        if (!usuarioId || !id) {
+            return undefined;
+        }
 
-            solicitud.id === id
+        try {
 
-                ? { ...solicitud, estado: 'cancelada' }
+            const headers = await this.obtenerHeaders();
 
-                : solicitud
+            if (!this.sesionVigente(usuarioId, version)) {
+                return undefined;
+            }
 
-        )
+            const respuesta = await firstValueFrom(
 
-    );
+                this.http.get<RespuestaSolicitud>(
+                    `${this.API_URL}/${encodeURIComponent(id)}`,
+                    { headers }
+                )
 
-    return true;
+            );
 
-}
+            if (!this.sesionVigente(usuarioId, version)) {
+                return undefined;
+            }
 
-  aceptarSolicitud(
-    id: string,
-    evaluadorId: string
-): boolean {
+            this.guardarSolicitud(respuesta.solicitud);
 
-    const solicitud = this.obtenerPorId(id);
+            return respuesta.solicitud;
 
-    if (
-        !solicitud ||
-        !evaluadorId ||
-        this.sesion.usuarioId() !== evaluadorId ||
-        solicitud.estado !== 'disponible' ||
-        evaluadorId === solicitud.autorId
-    ) {
-        return false;
-    }
+        } catch (error: any) {
 
-    this.solicitudes.update(actuales =>
+            if (this.sesionVigente(usuarioId, version)) {
 
-        actuales.map(solicitud =>
+                if (
+                    error?.status === 403 ||
+                    error?.status === 404
+                ) {
 
-            solicitud.id === id
+                    this.solicitudes.update(lista =>
+                        lista.filter(solicitud =>
+                            solicitud.id !== id
+                        )
+                    );
 
-                ? {
-                    ...solicitud,
-                    estado: 'aceptada',
-                    evaluadorId
                 }
 
-                : solicitud
+                this.error.set(
+                    this.obtenerMensajeError(error)
+                );
 
-        )
+            }
 
-    );
+            return undefined;
 
-    return true;
+        }
 
-}
+    }
 
+    // =====================================================
+    // CONSULTAS LOCALES
+    // =====================================================
 
+    obtenerSolicitudes(): Solicitud[] {
 
+        return this.sesion.usuarioId()
+            ? this.solicitudes()
+            : [];
 
+    }
 
-    obtenerPorId(id: string): Solicitud | undefined {
-        return this.solicitudes().find(
+    obtenerDisponibles(
+        usuarioId: string
+    ): Solicitud[] {
+
+        if (
+            !usuarioId ||
+            usuarioId !== this.sesion.usuarioId()
+        ) {
+            return [];
+        }
+
+        return this.obtenerSolicitudes().filter(
+            solicitud =>
+
+                solicitud.estado === 'disponible' &&
+                solicitud.autorId !== usuarioId
+        );
+
+    }
+
+    obtenerPorId(
+        id: string
+    ): Solicitud | undefined {
+
+        return this.obtenerSolicitudes().find(
             solicitud => solicitud.id === id
         );
+
     }
 
-   crearSolicitud(solicitud: Solicitud): boolean {
+    obtenerMisTrabajos(
+        usuarioId: string
+    ): Solicitud[] {
 
-    const usuarioId = this.sesion.usuarioId();
+        if (
+            !usuarioId ||
+            usuarioId !== this.sesion.usuarioId()
+        ) {
+            return [];
+        }
 
-    const cantidadAspectos = solicitud.aspectos.length;
+        return this.obtenerSolicitudes().filter(
+            solicitud =>
+                solicitud.evaluadorId === usuarioId
+        );
 
-    const aspectosUnicos = new Set(solicitud.aspectos);
-
-    if (
-        !usuarioId ||
-        solicitud.autorId !== usuarioId ||
-        !solicitud.id ||
-        !solicitud.obraId ||
-        this.obtenerPorId(solicitud.id) ||
-        solicitud.estado !== 'disponible' ||
-        solicitud.evaluadorId ||
-        solicitud.descripcion.trim().length < 20 ||
-        cantidadAspectos < 1 ||
-        cantidadAspectos > 3 ||
-        aspectosUnicos.size !== cantidadAspectos ||
-        solicitud.recompensa !== cantidadAspectos
-    ) {
-        return false;
     }
 
-    const reservada = this.servicioCreditos.reservarCreditos(
-        solicitud.id,
-        solicitud.autorId,
-        solicitud.recompensa
-    );
+    obtenerMisSolicitudes(
+        usuarioId: string
+    ): Solicitud[] {
 
-    if (!reservada) {
-        return false;
+        if (
+            !usuarioId ||
+            usuarioId !== this.sesion.usuarioId()
+        ) {
+            return [];
+        }
+
+        return this.obtenerSolicitudes().filter(
+            solicitud =>
+                solicitud.autorId === usuarioId
+        );
+
     }
 
-    this.solicitudes.update(actuales => [
-        ...actuales,
-        solicitud
-    ]);
+    // =====================================================
+    // CONSULTAS DE RESEÑAS
+    // =====================================================
 
-    return true;
+    obtenerResenasRecibidas(
+        usuarioId: string
+    ): Resena[] {
 
-}
+        if (
+            !usuarioId ||
+            usuarioId !== this.sesion.usuarioId()
+        ) {
+            return [];
+        }
+
+        return this.resenas().filter(
+            resena => resena.autorId === usuarioId
+        );
+
+    }
+
+    obtenerResenasPorObra(
+        obraId: string
+    ): Resena[] {
+
+        const usuarioId = this.sesion.usuarioId();
+
+        if (!usuarioId) {
+            return [];
+        }
+
+        return this.resenas().filter(
+            resena =>
+
+                resena.obraId === obraId &&
+                resena.autorId === usuarioId
+        );
+
+    }
+
+    obtenerResenaPorSolicitud(
+        solicitudId: string
+    ): Resena | undefined {
+
+        if (!this.sesion.usuarioId()) {
+            return undefined;
+        }
+
+        return this.resenas().find(
+            resena =>
+                resena.solicitudId === solicitudId
+        );
+
+    }
+
+    tieneAccesoComoEvaluador(
+        obraId: string,
+        usuarioId: string
+    ): boolean {
+
+        if (
+            !usuarioId ||
+            usuarioId !== this.sesion.usuarioId()
+        ) {
+            return false;
+        }
+
+        return this.obtenerSolicitudes().some(
+            solicitud =>
+
+                solicitud.obraId === obraId &&
+                solicitud.evaluadorId === usuarioId &&
+                solicitud.estado === 'aceptada'
+        );
+
+    }
+
+    // =====================================================
+    // CREAR SOLICITUD
+    // =====================================================
+
+    async crearSolicitud(
+        solicitud: Solicitud
+    ): Promise<boolean> {
+
+        if (
+            solicitud.autorId !== this.sesion.usuarioId()
+        ) {
+            return false;
+        }
+
+        return this.ejecutarOperacion(
+
+            this.API_URL,
+
+            {
+                obraId: solicitud.obraId,
+                descripcion: solicitud.descripcion,
+                aspectos: solicitud.aspectos
+            },
+
+            true
+
+        );
+
+    }
+
+    // =====================================================
+    // ACEPTAR SOLICITUD
+    // =====================================================
+
+    async aceptarSolicitud(
+        id: string,
+        evaluadorId: string
+    ): Promise<boolean> {
+
+        if (
+            evaluadorId !== this.sesion.usuarioId()
+        ) {
+            return false;
+        }
+
+        return this.ejecutarOperacion(
+            `${this.API_URL}/${encodeURIComponent(id)}/aceptar`,
+            {}
+        );
+
+    }
+
+    // =====================================================
+    // ENTREGAR RESEÑA
+    // =====================================================
+
+    async entregarResena(
+        solicitudId: string,
+        evaluadorId: string,
+        contenido: string,
+        valoraciones: ValoracionAspecto[]
+    ): Promise<boolean> {
+
+        if (
+            evaluadorId !== this.sesion.usuarioId()
+        ) {
+            return false;
+        }
+
+        return this.ejecutarOperacion(
+
+            `${this.API_URL}/${encodeURIComponent(solicitudId)}/entregar`,
+
+            {
+                contenido,
+                valoraciones
+            }
+
+        );
+
+    }
+
+    // =====================================================
+    // COMPLETAR SOLICITUD
+    // =====================================================
+
+    async completarSolicitud(
+        id: string,
+        autorId: string
+    ): Promise<boolean> {
+
+        if (
+            autorId !== this.sesion.usuarioId()
+        ) {
+            return false;
+        }
+
+        return this.ejecutarOperacion(
+
+            `${this.API_URL}/${encodeURIComponent(id)}/completar`,
+
+            {},
+
+            true
+
+        );
+
+    }
+
+    // =====================================================
+    // CANCELAR SOLICITUD
+    // =====================================================
+
+    async cancelarSolicitud(
+        id: string,
+        autorId: string
+    ): Promise<boolean> {
+
+        if (
+            autorId !== this.sesion.usuarioId()
+        ) {
+            return false;
+        }
+
+        return this.ejecutarOperacion(
+
+            `${this.API_URL}/${encodeURIComponent(id)}/cancelar`,
+
+            {},
+
+            true
+
+        );
+
+    }
+
+    // =====================================================
+    // EJECUTAR OPERACIONES HTTP
+    // =====================================================
+
+    private async ejecutarOperacion(
+        url: string,
+        datos: object,
+        actualizarCreditos = false
+    ): Promise<boolean> {
+
+        const usuarioId = this.sesion.usuarioId();
+        const version = this.versionSesion;
+
+        if (!usuarioId || this.procesando()) {
+            return false;
+        }
+
+        this.procesando.set(true);
+        this.error.set('');
+
+        try {
+
+            const headers = await this.obtenerHeaders();
+
+            if (!this.sesionVigente(usuarioId, version)) {
+                return false;
+            }
+
+            const respuesta = await firstValueFrom(
+
+                this.http.post<RespuestaSolicitud>(
+                    url,
+                    datos,
+                    { headers }
+                )
+
+            );
+
+            if (!this.sesionVigente(usuarioId, version)) {
+                return false;
+            }
+
+            // Invalidar cargas anteriores a la operación.
+
+            this.versionCarga++;
+            this.cargando.set(false);
+
+            this.guardarSolicitud(
+                respuesta.solicitud
+            );
+
+            if (respuesta.resena) {
+
+                this.guardarResena(
+                    respuesta.resena
+                );
+
+            }
+
+            if (actualizarCreditos) {
+
+                await this.servicioCreditos.cargarCreditos();
+
+            }
+
+            return this.sesionVigente(
+                usuarioId,
+                version
+            );
+
+        } catch (error) {
+
+            if (this.sesionVigente(usuarioId, version)) {
+
+                this.error.set(
+                    this.obtenerMensajeError(error)
+                );
+
+            }
+
+            return false;
+
+        } finally {
+
+            if (this.sesionVigente(usuarioId, version)) {
+
+                this.procesando.set(false);
+
+            }
+
+        }
+
+    }
+
+    // =====================================================
+    // ACTUALIZAR MEMORIA LOCAL
+    // =====================================================
+
+    private guardarSolicitud(
+        solicitud: Solicitud
+    ): void {
+
+        this.solicitudes.update(lista => [
+
+            solicitud,
+
+            ...lista.filter(
+                elemento =>
+                    elemento.id !== solicitud.id
+            )
+
+        ]);
+
+    }
+
+    private guardarResena(
+        resena: Resena
+    ): void {
+
+        this.resenas.update(lista => [
+
+            resena,
+
+            ...lista.filter(
+                elemento =>
+                    elemento.id !== resena.id
+            )
+
+        ]);
+
+    }
+
+    // =====================================================
+    // ERRORES
+    // =====================================================
+
+    private obtenerMensajeError(
+        error: any
+    ): string {
+
+        if (error?.status === 0) {
+
+            return 'No se pudo establecer conexión con el servidor de MOPS.';
+
+        }
+
+        return error?.error?.error
+            || error?.message
+            || 'No se pudo realizar la operación.';
+
+    }
 
 }

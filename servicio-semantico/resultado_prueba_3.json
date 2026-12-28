@@ -1,0 +1,216 @@
+{
+    "estado": "completado",
+    "modelo": "paraphrase-multilingual-MiniLM-L12-v2",
+    "totalResenas": 15,
+    "dimensionesEmbeddings": 384,
+    "cantidadGrupos": 2,
+    "silueta": 0.10219558328390121,
+    "similitudPromedio": 0.3945772349834442,
+    "perplejidad": 5,
+    "iteraciones": 1000,
+    "evaluacionesK": [
+        {
+            "k": 2,
+            "silueta": 0.10219558328390121
+        },
+        {
+            "k": 3,
+            "silueta": 0.08256664127111435
+        },
+        {
+            "k": 4,
+            "silueta": 0.08016557991504669
+        },
+        {
+            "k": 5,
+            "silueta": 0.0803145095705986
+        },
+        {
+            "k": 6,
+            "silueta": 0.07502812892198563
+        },
+        {
+            "k": 7,
+            "silueta": 0.05909818783402443
+        },
+        {
+            "k": 8,
+            "silueta": 0.05878182128071785
+        },
+        {
+            "k": 9,
+            "silueta": 0.05351019650697708
+        },
+        {
+            "k": 10,
+            "silueta": 0.04764895141124725
+        }
+    ],
+    "puntos": [
+        {
+            "resenaId": "resena001",
+            "grupo": 1,
+            "x": -86.0804672241211,
+            "y": 26.361787796020508
+        },
+        {
+            "resenaId": "resena002",
+            "grupo": 1,
+            "x": 105.00944519042969,
+            "y": 6.335533142089844
+        },
+        {
+            "resenaId": "resena003",
+            "grupo": 1,
+            "x": -14.92247486114502,
+            "y": -42.55244064331055
+        },
+        {
+            "resenaId": "resena004",
+            "grupo": 0,
+            "x": -72.68228149414062,
+            "y": 77.33903503417969
+        },
+        {
+            "resenaId": "resena005",
+            "grupo": 1,
+            "x": -49.56308364868164,
+            "y": -44.42642593383789
+        },
+        {
+            "resenaId": "resena006",
+            "grupo": 1,
+            "x": -105.9709701538086,
+            "y": -26.068531036376953
+        },
+        {
+            "resenaId": "resena007",
+            "grupo": 0,
+            "x": -29.474822998046875,
+            "y": 118.6844711303711
+        },
+        {
+            "resenaId": "resena008",
+            "grupo": 1,
+            "x": 43.97423553466797,
+            "y": -23.317302703857422
+        },
+        {
+            "resenaId": "resena009",
+            "grupo": 1,
+            "x": 97.11764526367188,
+            "y": -79.37335205078125
+        },
+        {
+            "resenaId": "resena010",
+            "grupo": 1,
+            "x": 35.48555374145508,
+            "y": -62.84670639038086
+        },
+        {
+            "resenaId": "resena011",
+            "grupo": 1,
+            "x": -145.1041717529297,
+            "y": 68.1600341796875
+        },
+        {
+            "resenaId": "resena012",
+            "grupo": 0,
+            "x": -82.7406997680664,
+            "y": 119.12076568603516
+        },
+        {
+            "resenaId": "resena013",
+            "grupo": 1,
+            "x": 64.29359436035156,
+            "y": -90.82293701171875
+        },
+        {
+            "resenaId": "resena014",
+            "grupo": 1,
+            "x": 24.060468673706055,
+            "y": -127.5583724975586
+        },
+        {
+            "resenaId": "resena015",
+            "grupo": 0,
+            "x": -108.8834228515625,
+            "y": 87.47383117675781
+        }
+    ],
+    "grupos": [
+        {
+            "id": 0,
+            "nombre": "Grupo 1",
+            "cantidad": 4,
+            "resenasIds": [
+                "resena004",
+                "resena007",
+                "resena012",
+                "resena015"
+            ]
+        },
+        {
+            "id": 1,
+            "nombre": "Grupo 2",
+            "cantidad": 11,
+            "resenasIds": [
+                "resena001",
+                "resena002",
+                "resena003",
+                "resena005",
+                "resena006",
+                "resena008",
+                "resena009",
+                "resena010",
+                "resena011",
+                "resena013",
+                "resena014"
+            ]
+        }
+    ],
+    "tiempoProcesamientoSegundos": 4.3849,
+    "evaluacionExperimental": {
+        "temasReferencia": [
+            "Composición y perspectiva",
+            "Color e iluminación",
+            "Impacto emocional y narrativa"
+        ],
+        "cantidadTemasReferencia": 3,
+        "etiquetasReferencia": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2
+        ],
+        "etiquetasPredichas": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+        ],
+        "adjustedRandIndex": -0.05089058524173028
+    }
+}

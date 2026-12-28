@@ -178,16 +178,29 @@
                         Pendiente de confirmación
 
                     </span>
+<button
+    type="button"
+    [disabled]="procesando() || cargando()"
+    (click)="confirmarRecepcion(resena.solicitudId)">
 
-                    <button
-                        type="button"
-                        (click)="confirmarRecepcion(resena.solicitudId)">
+    @if (
+        procesando() &&
+        solicitudPorConfirmar() === resena.solicitudId
+    ) {
 
-                        <i class="pi pi-check"></i>
+        <i class="pi pi-spin pi-spinner"></i>
 
-                        Confirmar recepción
+        Confirmando recepción...
 
-                    </button>
+    } @else {
+
+        <i class="pi pi-check"></i>
+
+        Confirmar recepción
+
+    }
+
+</button>
 
                 } @else if (
                     resena.solicitud?.estado === 'completada'
@@ -209,7 +222,33 @@
 
     } @empty {
 
-        <div class="vacio">
+    <div class="vacio">
+
+        @if (cargando()) {
+
+            <i class="pi pi-spin pi-spinner"></i>
+
+            <h3>Cargando reseñas</h3>
+
+            <p>
+                Consultando las evaluaciones recibidas.
+            </p>
+
+        } @else if (error()) {
+
+            <i class="pi pi-exclamation-circle"></i>
+
+            <h3>No se pudieron consultar las reseñas</h3>
+
+            <button
+                type="button"
+                (click)="cargarResenas()">
+
+                Reintentar
+
+            </button>
+
+        } @else {
 
             <i class="pi pi-comments"></i>
 
@@ -226,8 +265,10 @@
 
             </a>
 
-        </div>
+        }
 
-    }
+    </div>
+
+}
 
 </section>

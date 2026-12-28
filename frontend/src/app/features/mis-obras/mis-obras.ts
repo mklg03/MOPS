@@ -22,6 +22,10 @@ export class MisObras {
 
     error = signal('');
 
+    cargando = this.servicioObras.cargando;
+
+    actualizandoId = signal<string | null>(null);
+
     obras = computed(() =>
         this.servicioObras.obtenerMisObras(
             this.sesion.usuarioId()
@@ -58,28 +62,58 @@ export class MisObras {
 
     });
 
-    cambiarVisibilidad(
+    async cambiarVisibilidad(
         obraId: string,
         visibilidad: VisibilidadObra
-    ): void {
+    ): Promise<void> {
+
+        if (this.actualizandoId() !== null) {
+            return;
+        }
 
         this.error.set('');
+        this.actualizandoId.set(obraId);
 
-        const actualizada =
-            this.servicioObras.cambiarVisibilidad(
-                obraId,
-                this.sesion.usuarioId(),
-                visibilidad
+        try {
+
+            const actualizada =
+                await this.servicioObras.cambiarVisibilidad(
+                    obraId,
+                    this.sesion.usuarioId(),
+                    visibilidad
+                );
+
+            if (!actualizada) {
+
+                this.error.set(
+                    this.servicioObras.error() ||
+                    'No se pudo cambiar la visibilidad de la obra.'
+                );
+
+            }
+
+        } catch (error) {
+
+            console.error(
+                'Error al cambiar visibilidad:',
+                error
             );
-
-        if (!actualizada) {
 
             this.error.set(
-                'No se pudo cambiar la visibilidad de la obra.'
+                'No se pudo completar la operación.'
             );
+
+        } finally {
+
+            this.actualizandoId.set(null);
 
         }
 
     }
+    ngOnInit(): void {
+
+    void this.servicioObras.cargarObras();
+
+}
 
 }

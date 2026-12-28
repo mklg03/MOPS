@@ -1,0 +1,5543 @@
+{
+  "totalResenas": 15,
+  "totalValoraciones": 27,
+  "estadisticasPorAspecto": [
+    {
+      "aspecto": "Color",
+      "cantidad": 5,
+      "promedio": 4.0,
+      "mediana": 4.5,
+      "minimo": 2.0,
+      "maximo": 5.0,
+      "desviacionEstandar": 1.0488088481701516,
+      "distribucion": [
+        {
+          "puntuacion": 1.0,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 1.5,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 2.0,
+          "cantidad": 1
+        },
+        {
+          "puntuacion": 2.5,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 3.0,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 3.5,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 4.0,
+          "cantidad": 1
+        },
+        {
+          "puntuacion": 4.5,
+          "cantidad": 2
+        },
+        {
+          "puntuacion": 5.0,
+          "cantidad": 1
+        }
+      ]
+    },
+    {
+      "aspecto": "Composición",
+      "cantidad": 4,
+      "promedio": 3.25,
+      "mediana": 3.25,
+      "minimo": 2.0,
+      "maximo": 4.5,
+      "desviacionEstandar": 1.0307764064044151,
+      "distribucion": [
+        {
+          "puntuacion": 1.0,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 1.5,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 2.0,
+          "cantidad": 1
+        },
+        {
+          "puntuacion": 2.5,
+          "cantidad": 1
+        },
+        {
+          "puntuacion": 3.0,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 3.5,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 4.0,
+          "cantidad": 1
+        },
+        {
+          "puntuacion": 4.5,
+          "cantidad": 1
+        },
+        {
+          "puntuacion": 5.0,
+          "cantidad": 0
+        }
+      ]
+    },
+    {
+      "aspecto": "Creatividad",
+      "cantidad": 1,
+      "promedio": 3.0,
+      "mediana": 3.0,
+      "minimo": 3.0,
+      "maximo": 3.0,
+      "desviacionEstandar": null,
+      "distribucion": [
+        {
+          "puntuacion": 1.0,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 1.5,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 2.0,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 2.5,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 3.0,
+          "cantidad": 1
+        },
+        {
+          "puntuacion": 3.5,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 4.0,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 4.5,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 5.0,
+          "cantidad": 0
+        }
+      ]
+    },
+    {
+      "aspecto": "Encuadre",
+      "cantidad": 2,
+      "promedio": 2.75,
+      "mediana": 2.75,
+      "minimo": 2.5,
+      "maximo": 3.0,
+      "desviacionEstandar": 0.25,
+      "distribucion": [
+        {
+          "puntuacion": 1.0,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 1.5,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 2.0,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 2.5,
+          "cantidad": 1
+        },
+        {
+          "puntuacion": 3.0,
+          "cantidad": 1
+        },
+        {
+          "puntuacion": 3.5,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 4.0,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 4.5,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 5.0,
+          "cantidad": 0
+        }
+      ]
+    },
+    {
+      "aspecto": "Iluminación",
+      "cantidad": 5,
+      "promedio": 3.2,
+      "mediana": 2.5,
+      "minimo": 2.0,
+      "maximo": 5.0,
+      "desviacionEstandar": 1.2884098726725126,
+      "distribucion": [
+        {
+          "puntuacion": 1.0,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 1.5,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 2.0,
+          "cantidad": 2
+        },
+        {
+          "puntuacion": 2.5,
+          "cantidad": 1
+        },
+        {
+          "puntuacion": 3.0,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 3.5,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 4.0,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 4.5,
+          "cantidad": 1
+        },
+        {
+          "puntuacion": 5.0,
+          "cantidad": 1
+        }
+      ]
+    },
+    {
+      "aspecto": "Impacto emocional",
+      "cantidad": 2,
+      "promedio": 4.75,
+      "mediana": 4.75,
+      "minimo": 4.5,
+      "maximo": 5.0,
+      "desviacionEstandar": 0.25,
+      "distribucion": [
+        {
+          "puntuacion": 1.0,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 1.5,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 2.0,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 2.5,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 3.0,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 3.5,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 4.0,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 4.5,
+          "cantidad": 1
+        },
+        {
+          "puntuacion": 5.0,
+          "cantidad": 1
+        }
+      ]
+    },
+    {
+      "aspecto": "Narrativa",
+      "cantidad": 3,
+      "promedio": 4.166666666666667,
+      "mediana": 4.0,
+      "minimo": 3.5,
+      "maximo": 5.0,
+      "desviacionEstandar": 0.6236095644623235,
+      "distribucion": [
+        {
+          "puntuacion": 1.0,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 1.5,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 2.0,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 2.5,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 3.0,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 3.5,
+          "cantidad": 1
+        },
+        {
+          "puntuacion": 4.0,
+          "cantidad": 1
+        },
+        {
+          "puntuacion": 4.5,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 5.0,
+          "cantidad": 1
+        }
+      ]
+    },
+    {
+      "aspecto": "Perspectiva",
+      "cantidad": 2,
+      "promedio": 3.75,
+      "mediana": 3.75,
+      "minimo": 3.5,
+      "maximo": 4.0,
+      "desviacionEstandar": 0.25,
+      "distribucion": [
+        {
+          "puntuacion": 1.0,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 1.5,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 2.0,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 2.5,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 3.0,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 3.5,
+          "cantidad": 1
+        },
+        {
+          "puntuacion": 4.0,
+          "cantidad": 1
+        },
+        {
+          "puntuacion": 4.5,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 5.0,
+          "cantidad": 0
+        }
+      ]
+    },
+    {
+      "aspecto": "Técnica",
+      "cantidad": 3,
+      "promedio": 3.0,
+      "mediana": 3.0,
+      "minimo": 2.5,
+      "maximo": 3.5,
+      "desviacionEstandar": 0.408248290463863,
+      "distribucion": [
+        {
+          "puntuacion": 1.0,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 1.5,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 2.0,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 2.5,
+          "cantidad": 1
+        },
+        {
+          "puntuacion": 3.0,
+          "cantidad": 1
+        },
+        {
+          "puntuacion": 3.5,
+          "cantidad": 1
+        },
+        {
+          "puntuacion": 4.0,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 4.5,
+          "cantidad": 0
+        },
+        {
+          "puntuacion": 5.0,
+          "cantidad": 0
+        }
+      ]
+    }
+  ],
+  "pares": [
+    {
+      "resenaA": "R01",
+      "resenaB": "R02",
+      "similitudCoseno": 0.42602410912513733,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R01",
+      "resenaB": "R03",
+      "similitudCoseno": 0.5621457099914551,
+      "aspectosCompartidos": [
+        "Iluminación"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Iluminación",
+          "diferenciaAbsoluta": 0
+        }
+      ]
+    },
+    {
+      "resenaA": "R01",
+      "resenaB": "R04",
+      "similitudCoseno": 0.6647640466690063,
+      "aspectosCompartidos": [
+        "Iluminación"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Iluminación",
+          "diferenciaAbsoluta": 3
+        }
+      ]
+    },
+    {
+      "resenaA": "R01",
+      "resenaB": "R05",
+      "similitudCoseno": 0.2766721248626709,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R01",
+      "resenaB": "R06",
+      "similitudCoseno": 0.28224000334739685,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R01",
+      "resenaB": "R07",
+      "similitudCoseno": 0.3468758463859558,
+      "aspectosCompartidos": [
+        "Composición"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Composición",
+          "diferenciaAbsoluta": 2.5
+        }
+      ]
+    },
+    {
+      "resenaA": "R01",
+      "resenaB": "R08",
+      "similitudCoseno": 0.2997637391090393,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R01",
+      "resenaB": "R09",
+      "similitudCoseno": 0.26501256227493286,
+      "aspectosCompartidos": [
+        "Iluminación"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Iluminación",
+          "diferenciaAbsoluta": 0.5
+        }
+      ]
+    },
+    {
+      "resenaA": "R01",
+      "resenaB": "R10",
+      "similitudCoseno": 0.3478509187698364,
+      "aspectosCompartidos": [
+        "Composición"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Composición",
+          "diferenciaAbsoluta": 0.5
+        }
+      ]
+    },
+    {
+      "resenaA": "R01",
+      "resenaB": "R11",
+      "similitudCoseno": 0.43421584367752075,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R01",
+      "resenaB": "R12",
+      "similitudCoseno": 0.30003178119659424,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R01",
+      "resenaB": "R13",
+      "similitudCoseno": 0.21606098115444183,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R01",
+      "resenaB": "R14",
+      "similitudCoseno": 0.5732792019844055,
+      "aspectosCompartidos": [
+        "Iluminación"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Iluminación",
+          "diferenciaAbsoluta": 2.5
+        }
+      ]
+    },
+    {
+      "resenaA": "R01",
+      "resenaB": "R15",
+      "similitudCoseno": 0.424782395362854,
+      "aspectosCompartidos": [
+        "Composición"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Composición",
+          "diferenciaAbsoluta": 2.0
+        }
+      ]
+    },
+    {
+      "resenaA": "R02",
+      "resenaB": "R03",
+      "similitudCoseno": 0.1863297075033188,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R02",
+      "resenaB": "R04",
+      "similitudCoseno": 0.5610742568969727,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R02",
+      "resenaB": "R05",
+      "similitudCoseno": 0.25143668055534363,
+      "aspectosCompartidos": [
+        "Color"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Color",
+          "diferenciaAbsoluta": 0.5
+        }
+      ]
+    },
+    {
+      "resenaA": "R02",
+      "resenaB": "R06",
+      "similitudCoseno": 0.4504748284816742,
+      "aspectosCompartidos": [
+        "Color"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Color",
+          "diferenciaAbsoluta": 0.5
+        }
+      ]
+    },
+    {
+      "resenaA": "R02",
+      "resenaB": "R07",
+      "similitudCoseno": 0.2903968095779419,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R02",
+      "resenaB": "R08",
+      "similitudCoseno": 0.23210150003433228,
+      "aspectosCompartidos": [
+        "Técnica"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Técnica",
+          "diferenciaAbsoluta": 0.5
+        }
+      ]
+    },
+    {
+      "resenaA": "R02",
+      "resenaB": "R09",
+      "similitudCoseno": 0.16694104671478271,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R02",
+      "resenaB": "R10",
+      "similitudCoseno": 0.24526584148406982,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R02",
+      "resenaB": "R11",
+      "similitudCoseno": 0.46019279956817627,
+      "aspectosCompartidos": [
+        "Color"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Color",
+          "diferenciaAbsoluta": 3
+        }
+      ]
+    },
+    {
+      "resenaA": "R02",
+      "resenaB": "R12",
+      "similitudCoseno": 0.23801903426647186,
+      "aspectosCompartidos": [
+        "Técnica"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Técnica",
+          "diferenciaAbsoluta": 1.0
+        }
+      ]
+    },
+    {
+      "resenaA": "R02",
+      "resenaB": "R13",
+      "similitudCoseno": 0.23796813189983368,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R02",
+      "resenaB": "R14",
+      "similitudCoseno": 0.4344600737094879,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R02",
+      "resenaB": "R15",
+      "similitudCoseno": 0.38972747325897217,
+      "aspectosCompartidos": [
+        "Color"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Color",
+          "diferenciaAbsoluta": 1
+        }
+      ]
+    },
+    {
+      "resenaA": "R03",
+      "resenaB": "R04",
+      "similitudCoseno": 0.5732547044754028,
+      "aspectosCompartidos": [
+        "Iluminación"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Iluminación",
+          "diferenciaAbsoluta": 3
+        }
+      ]
+    },
+    {
+      "resenaA": "R03",
+      "resenaB": "R05",
+      "similitudCoseno": 0.23895922303199768,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R03",
+      "resenaB": "R06",
+      "similitudCoseno": 0.15491604804992676,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R03",
+      "resenaB": "R07",
+      "similitudCoseno": 0.42642033100128174,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R03",
+      "resenaB": "R08",
+      "similitudCoseno": 0.2458396703004837,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R03",
+      "resenaB": "R09",
+      "similitudCoseno": 0.4631965756416321,
+      "aspectosCompartidos": [
+        "Iluminación"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Iluminación",
+          "diferenciaAbsoluta": 0.5
+        }
+      ]
+    },
+    {
+      "resenaA": "R03",
+      "resenaB": "R10",
+      "similitudCoseno": 0.22721391916275024,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R03",
+      "resenaB": "R11",
+      "similitudCoseno": 0.4416031837463379,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R03",
+      "resenaB": "R12",
+      "similitudCoseno": 0.3368476629257202,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R03",
+      "resenaB": "R13",
+      "similitudCoseno": -0.06330491602420807,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R03",
+      "resenaB": "R14",
+      "similitudCoseno": 0.6127458810806274,
+      "aspectosCompartidos": [
+        "Iluminación"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Iluminación",
+          "diferenciaAbsoluta": 2.5
+        }
+      ]
+    },
+    {
+      "resenaA": "R03",
+      "resenaB": "R15",
+      "similitudCoseno": 0.4964907467365265,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R04",
+      "resenaB": "R05",
+      "similitudCoseno": 0.30096861720085144,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R04",
+      "resenaB": "R06",
+      "similitudCoseno": 0.39076852798461914,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R04",
+      "resenaB": "R07",
+      "similitudCoseno": 0.376482218503952,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R04",
+      "resenaB": "R08",
+      "similitudCoseno": 0.3506886959075928,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R04",
+      "resenaB": "R09",
+      "similitudCoseno": 0.3041248321533203,
+      "aspectosCompartidos": [
+        "Iluminación"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Iluminación",
+          "diferenciaAbsoluta": 2.5
+        }
+      ]
+    },
+    {
+      "resenaA": "R04",
+      "resenaB": "R10",
+      "similitudCoseno": 0.3569527864456177,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R04",
+      "resenaB": "R11",
+      "similitudCoseno": 0.32468101382255554,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R04",
+      "resenaB": "R12",
+      "similitudCoseno": 0.23763996362686157,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R04",
+      "resenaB": "R13",
+      "similitudCoseno": 0.12072928994894028,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R04",
+      "resenaB": "R14",
+      "similitudCoseno": 0.662275493144989,
+      "aspectosCompartidos": [
+        "Iluminación"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Iluminación",
+          "diferenciaAbsoluta": 0.5
+        }
+      ]
+    },
+    {
+      "resenaA": "R04",
+      "resenaB": "R15",
+      "similitudCoseno": 0.3826057016849518,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R05",
+      "resenaB": "R06",
+      "similitudCoseno": 0.5608742237091064,
+      "aspectosCompartidos": [
+        "Color"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Color",
+          "diferenciaAbsoluta": 0.0
+        }
+      ]
+    },
+    {
+      "resenaA": "R05",
+      "resenaB": "R07",
+      "similitudCoseno": 0.22459402680397034,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R05",
+      "resenaB": "R08",
+      "similitudCoseno": 0.42474985122680664,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R05",
+      "resenaB": "R09",
+      "similitudCoseno": 0.5056433081626892,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R05",
+      "resenaB": "R10",
+      "similitudCoseno": 0.24316731095314026,
+      "aspectosCompartidos": [
+        "Narrativa"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Narrativa",
+          "diferenciaAbsoluta": 1
+        }
+      ]
+    },
+    {
+      "resenaA": "R05",
+      "resenaB": "R11",
+      "similitudCoseno": 0.3571285009384155,
+      "aspectosCompartidos": [
+        "Color"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Color",
+          "diferenciaAbsoluta": 2.5
+        }
+      ]
+    },
+    {
+      "resenaA": "R05",
+      "resenaB": "R12",
+      "similitudCoseno": 0.5858043432235718,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R05",
+      "resenaB": "R13",
+      "similitudCoseno": 0.030421467497944832,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R05",
+      "resenaB": "R14",
+      "similitudCoseno": 0.3000086545944214,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R05",
+      "resenaB": "R15",
+      "similitudCoseno": 0.319041907787323,
+      "aspectosCompartidos": [
+        "Color",
+        "Narrativa"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Color",
+          "diferenciaAbsoluta": 0.5
+        },
+        {
+          "aspecto": "Narrativa",
+          "diferenciaAbsoluta": 0.5
+        }
+      ]
+    },
+    {
+      "resenaA": "R06",
+      "resenaB": "R07",
+      "similitudCoseno": 0.17944525182247162,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R06",
+      "resenaB": "R08",
+      "similitudCoseno": 0.6070729494094849,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R06",
+      "resenaB": "R09",
+      "similitudCoseno": 0.1492571234703064,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R06",
+      "resenaB": "R10",
+      "similitudCoseno": 0.3601512610912323,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R06",
+      "resenaB": "R11",
+      "similitudCoseno": 0.42258328199386597,
+      "aspectosCompartidos": [
+        "Color"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Color",
+          "diferenciaAbsoluta": 2.5
+        }
+      ]
+    },
+    {
+      "resenaA": "R06",
+      "resenaB": "R12",
+      "similitudCoseno": 0.1592310518026352,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R06",
+      "resenaB": "R13",
+      "similitudCoseno": 0.10665152966976166,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R06",
+      "resenaB": "R14",
+      "similitudCoseno": 0.364226371049881,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R06",
+      "resenaB": "R15",
+      "similitudCoseno": 0.21885570883750916,
+      "aspectosCompartidos": [
+        "Color"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Color",
+          "diferenciaAbsoluta": 0.5
+        }
+      ]
+    },
+    {
+      "resenaA": "R07",
+      "resenaB": "R08",
+      "similitudCoseno": 0.33127352595329285,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R07",
+      "resenaB": "R09",
+      "similitudCoseno": 0.4430743455886841,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R07",
+      "resenaB": "R10",
+      "similitudCoseno": 0.3707510828971863,
+      "aspectosCompartidos": [
+        "Composición"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Composición",
+          "diferenciaAbsoluta": 2
+        }
+      ]
+    },
+    {
+      "resenaA": "R07",
+      "resenaB": "R11",
+      "similitudCoseno": 0.3105680048465729,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R07",
+      "resenaB": "R12",
+      "similitudCoseno": 0.2683084011077881,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R07",
+      "resenaB": "R13",
+      "similitudCoseno": 0.051830291748046875,
+      "aspectosCompartidos": [
+        "Encuadre"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Encuadre",
+          "diferenciaAbsoluta": 0.5
+        }
+      ]
+    },
+    {
+      "resenaA": "R07",
+      "resenaB": "R14",
+      "similitudCoseno": 0.4712108373641968,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R07",
+      "resenaB": "R15",
+      "similitudCoseno": 0.696208655834198,
+      "aspectosCompartidos": [
+        "Composición"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Composición",
+          "diferenciaAbsoluta": 0.5
+        }
+      ]
+    },
+    {
+      "resenaA": "R08",
+      "resenaB": "R09",
+      "similitudCoseno": 0.28119713068008423,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R08",
+      "resenaB": "R10",
+      "similitudCoseno": 0.48864680528640747,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R08",
+      "resenaB": "R11",
+      "similitudCoseno": 0.3332456350326538,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R08",
+      "resenaB": "R12",
+      "similitudCoseno": 0.20821788907051086,
+      "aspectosCompartidos": [
+        "Técnica"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Técnica",
+          "diferenciaAbsoluta": 0.5
+        }
+      ]
+    },
+    {
+      "resenaA": "R08",
+      "resenaB": "R13",
+      "similitudCoseno": 0.18794995546340942,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R08",
+      "resenaB": "R14",
+      "similitudCoseno": 0.3634492754936218,
+      "aspectosCompartidos": [
+        "Perspectiva"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Perspectiva",
+          "diferenciaAbsoluta": 0.5
+        }
+      ]
+    },
+    {
+      "resenaA": "R08",
+      "resenaB": "R15",
+      "similitudCoseno": 0.3169417977333069,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R09",
+      "resenaB": "R10",
+      "similitudCoseno": 0.37862759828567505,
+      "aspectosCompartidos": [
+        "Impacto emocional"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Impacto emocional",
+          "diferenciaAbsoluta": 0.5
+        }
+      ]
+    },
+    {
+      "resenaA": "R09",
+      "resenaB": "R11",
+      "similitudCoseno": 0.3546949625015259,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R09",
+      "resenaB": "R12",
+      "similitudCoseno": 0.5244957804679871,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R09",
+      "resenaB": "R13",
+      "similitudCoseno": 0.08915837109088898,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R09",
+      "resenaB": "R14",
+      "similitudCoseno": 0.3674088716506958,
+      "aspectosCompartidos": [
+        "Iluminación"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Iluminación",
+          "diferenciaAbsoluta": 2.0
+        }
+      ]
+    },
+    {
+      "resenaA": "R09",
+      "resenaB": "R15",
+      "similitudCoseno": 0.42407041788101196,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R10",
+      "resenaB": "R11",
+      "similitudCoseno": 0.2415919303894043,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R10",
+      "resenaB": "R12",
+      "similitudCoseno": 0.14250053465366364,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R10",
+      "resenaB": "R13",
+      "similitudCoseno": 0.16926132142543793,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R10",
+      "resenaB": "R14",
+      "similitudCoseno": 0.3788923919200897,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R10",
+      "resenaB": "R15",
+      "similitudCoseno": 0.3572084903717041,
+      "aspectosCompartidos": [
+        "Composición",
+        "Narrativa"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Composición",
+          "diferenciaAbsoluta": 1.5
+        },
+        {
+          "aspecto": "Narrativa",
+          "diferenciaAbsoluta": 1.5
+        }
+      ]
+    },
+    {
+      "resenaA": "R11",
+      "resenaB": "R12",
+      "similitudCoseno": 0.41886967420578003,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R11",
+      "resenaB": "R13",
+      "similitudCoseno": 0.23734889924526215,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R11",
+      "resenaB": "R14",
+      "similitudCoseno": 0.39115411043167114,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R11",
+      "resenaB": "R15",
+      "similitudCoseno": 0.42273569107055664,
+      "aspectosCompartidos": [
+        "Color"
+      ],
+      "diferenciasPuntuacion": [
+        {
+          "aspecto": "Color",
+          "diferenciaAbsoluta": 2
+        }
+      ]
+    },
+    {
+      "resenaA": "R12",
+      "resenaB": "R13",
+      "similitudCoseno": 0.053377024829387665,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R12",
+      "resenaB": "R14",
+      "similitudCoseno": 0.2917548418045044,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R12",
+      "resenaB": "R15",
+      "similitudCoseno": 0.30122363567352295,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R13",
+      "resenaB": "R14",
+      "similitudCoseno": 0.022695451974868774,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R13",
+      "resenaB": "R15",
+      "similitudCoseno": 0.13331255316734314,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    },
+    {
+      "resenaA": "R14",
+      "resenaB": "R15",
+      "similitudCoseno": 0.497561514377594,
+      "aspectosCompartidos": [],
+      "diferenciasPuntuacion": []
+    }
+  ],
+  "grupos": [
+    {
+      "id": 1,
+      "cantidad": 1,
+      "grupoUnitario": true,
+      "resenasIds": [
+        "R10"
+      ],
+      "estadisticasPorAspecto": [
+        {
+          "aspecto": "Composición",
+          "cantidad": 1,
+          "promedio": 4.0,
+          "mediana": 4.0,
+          "minimo": 4.0,
+          "maximo": 4.0,
+          "desviacionEstandar": null,
+          "distribucion": [
+            {
+              "puntuacion": 1.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 1.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.0,
+              "cantidad": 1
+            },
+            {
+              "puntuacion": 4.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 5.0,
+              "cantidad": 0
+            }
+          ]
+        },
+        {
+          "aspecto": "Impacto emocional",
+          "cantidad": 1,
+          "promedio": 5.0,
+          "mediana": 5.0,
+          "minimo": 5.0,
+          "maximo": 5.0,
+          "desviacionEstandar": null,
+          "distribucion": [
+            {
+              "puntuacion": 1.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 1.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 5.0,
+              "cantidad": 1
+            }
+          ]
+        },
+        {
+          "aspecto": "Narrativa",
+          "cantidad": 1,
+          "promedio": 5.0,
+          "mediana": 5.0,
+          "minimo": 5.0,
+          "maximo": 5.0,
+          "desviacionEstandar": null,
+          "distribucion": [
+            {
+              "puntuacion": 1.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 1.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 5.0,
+              "cantidad": 1
+            }
+          ]
+        }
+      ],
+      "resenaRepresentativa": {
+        "id": "R10",
+        "contenido": "La escena transmite soledad sin necesidad de explicar nada. El personaje pequeño frente a los edificios funciona muy bien.",
+        "valoraciones": [
+          {
+            "aspecto": "Narrativa",
+            "puntuacion": 5
+          },
+          {
+            "aspecto": "Impacto emocional",
+            "puntuacion": 5
+          },
+          {
+            "aspecto": "Composición",
+            "puntuacion": 4
+          }
+        ],
+        "grupo": 1,
+        "x": 23.7575626373291,
+        "y": 77.85289001464844
+      },
+      "similitudInternaPromedio": null,
+      "etiquetasAspectos": [
+        {
+          "aspecto": "Composición",
+          "cantidad": 1,
+          "porcentajeResenas": 100.0,
+          "promedio": 4.0
+        },
+        {
+          "aspecto": "Impacto emocional",
+          "cantidad": 1,
+          "porcentajeResenas": 100.0,
+          "promedio": 5.0
+        },
+        {
+          "aspecto": "Narrativa",
+          "cantidad": 1,
+          "porcentajeResenas": 100.0,
+          "promedio": 5.0
+        }
+      ],
+      "descriptores": [
+        {
+          "expresion": "soledad",
+          "similitud": 0.5173
+        },
+        {
+          "expresion": "edificios",
+          "similitud": 0.4095
+        },
+        {
+          "expresion": "escena",
+          "similitud": 0.3673
+        },
+        {
+          "expresion": "personaje",
+          "similitud": 0.3283
+        },
+        {
+          "expresion": "pequeño",
+          "similitud": 0.3003
+        }
+      ],
+      "interpretacionHumana": null,
+      "advertencia": "Grupo unitario: no representa consenso colectivo."
+    },
+    {
+      "id": 2,
+      "cantidad": 4,
+      "grupoUnitario": false,
+      "resenasIds": [
+        "R01",
+        "R03",
+        "R04",
+        "R14"
+      ],
+      "estadisticasPorAspecto": [
+        {
+          "aspecto": "Composición",
+          "cantidad": 1,
+          "promedio": 4.5,
+          "mediana": 4.5,
+          "minimo": 4.5,
+          "maximo": 4.5,
+          "desviacionEstandar": null,
+          "distribucion": [
+            {
+              "puntuacion": 1.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 1.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.5,
+              "cantidad": 1
+            },
+            {
+              "puntuacion": 5.0,
+              "cantidad": 0
+            }
+          ]
+        },
+        {
+          "aspecto": "Iluminación",
+          "cantidad": 4,
+          "promedio": 3.375,
+          "mediana": 3.25,
+          "minimo": 2.0,
+          "maximo": 5.0,
+          "desviacionEstandar": 1.3863170633011772,
+          "distribucion": [
+            {
+              "puntuacion": 1.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 1.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.0,
+              "cantidad": 2
+            },
+            {
+              "puntuacion": 2.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.5,
+              "cantidad": 1
+            },
+            {
+              "puntuacion": 5.0,
+              "cantidad": 1
+            }
+          ]
+        },
+        {
+          "aspecto": "Perspectiva",
+          "cantidad": 1,
+          "promedio": 4.0,
+          "mediana": 4.0,
+          "minimo": 4.0,
+          "maximo": 4.0,
+          "desviacionEstandar": null,
+          "distribucion": [
+            {
+              "puntuacion": 1.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 1.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.0,
+              "cantidad": 1
+            },
+            {
+              "puntuacion": 4.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 5.0,
+              "cantidad": 0
+            }
+          ]
+        }
+      ],
+      "resenaRepresentativa": {
+        "id": "R04",
+        "contenido": "Las sombras están muy bien resueltas y permiten distinguir las figuras del fondo.",
+        "valoraciones": [
+          {
+            "aspecto": "Iluminación",
+            "puntuacion": 5
+          }
+        ],
+        "grupo": 2,
+        "x": 5.151980876922607,
+        "y": -21.771451950073242
+      },
+      "similitudInternaPromedio": 0.6080775062243143,
+      "etiquetasAspectos": [
+        {
+          "aspecto": "Iluminación",
+          "cantidad": 4,
+          "porcentajeResenas": 100.0,
+          "promedio": 3.375
+        },
+        {
+          "aspecto": "Composición",
+          "cantidad": 1,
+          "porcentajeResenas": 25.0,
+          "promedio": 4.5
+        },
+        {
+          "aspecto": "Perspectiva",
+          "cantidad": 1,
+          "porcentajeResenas": 25.0,
+          "promedio": 4.0
+        }
+      ],
+      "descriptores": [
+        {
+          "expresion": "sombras",
+          "similitud": 0.663
+        },
+        {
+          "expresion": "luz",
+          "similitud": 0.4408
+        },
+        {
+          "expresion": "ocultan",
+          "similitud": 0.4111
+        },
+        {
+          "expresion": "profundidad",
+          "similitud": 0.4001
+        },
+        {
+          "expresion": "escena",
+          "similitud": 0.3593
+        }
+      ],
+      "interpretacionHumana": null,
+      "advertencia": "Agrupacion exploratoria; interpretar leyendo las reseñas."
+    },
+    {
+      "id": 3,
+      "cantidad": 3,
+      "grupoUnitario": false,
+      "resenasIds": [
+        "R05",
+        "R09",
+        "R12"
+      ],
+      "estadisticasPorAspecto": [
+        {
+          "aspecto": "Color",
+          "cantidad": 1,
+          "promedio": 4.5,
+          "mediana": 4.5,
+          "minimo": 4.5,
+          "maximo": 4.5,
+          "desviacionEstandar": null,
+          "distribucion": [
+            {
+              "puntuacion": 1.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 1.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.5,
+              "cantidad": 1
+            },
+            {
+              "puntuacion": 5.0,
+              "cantidad": 0
+            }
+          ]
+        },
+        {
+          "aspecto": "Iluminación",
+          "cantidad": 1,
+          "promedio": 2.5,
+          "mediana": 2.5,
+          "minimo": 2.5,
+          "maximo": 2.5,
+          "desviacionEstandar": null,
+          "distribucion": [
+            {
+              "puntuacion": 1.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 1.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.5,
+              "cantidad": 1
+            },
+            {
+              "puntuacion": 3.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 5.0,
+              "cantidad": 0
+            }
+          ]
+        },
+        {
+          "aspecto": "Impacto emocional",
+          "cantidad": 1,
+          "promedio": 4.5,
+          "mediana": 4.5,
+          "minimo": 4.5,
+          "maximo": 4.5,
+          "desviacionEstandar": null,
+          "distribucion": [
+            {
+              "puntuacion": 1.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 1.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.5,
+              "cantidad": 1
+            },
+            {
+              "puntuacion": 5.0,
+              "cantidad": 0
+            }
+          ]
+        },
+        {
+          "aspecto": "Narrativa",
+          "cantidad": 1,
+          "promedio": 4.0,
+          "mediana": 4.0,
+          "minimo": 4.0,
+          "maximo": 4.0,
+          "desviacionEstandar": null,
+          "distribucion": [
+            {
+              "puntuacion": 1.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 1.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.0,
+              "cantidad": 1
+            },
+            {
+              "puntuacion": 4.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 5.0,
+              "cantidad": 0
+            }
+          ]
+        },
+        {
+          "aspecto": "Técnica",
+          "cantidad": 1,
+          "promedio": 2.5,
+          "mediana": 2.5,
+          "minimo": 2.5,
+          "maximo": 2.5,
+          "desviacionEstandar": null,
+          "distribucion": [
+            {
+              "puntuacion": 1.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 1.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.5,
+              "cantidad": 1
+            },
+            {
+              "puntuacion": 3.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 5.0,
+              "cantidad": 0
+            }
+          ]
+        }
+      ],
+      "resenaRepresentativa": {
+        "id": "R12",
+        "contenido": "El acabado de los reflejos es irregular. Algunas superficies parecen mojadas y otras no, a pesar de estar expuestas a la misma lluvia.",
+        "valoraciones": [
+          {
+            "aspecto": "Técnica",
+            "puntuacion": 2.5
+          }
+        ],
+        "grupo": 3,
+        "x": -42.32351303100586,
+        "y": 43.243228912353516
+      },
+      "similitudInternaPromedio": 0.5386478106180826,
+      "etiquetasAspectos": [
+        {
+          "aspecto": "Color",
+          "cantidad": 1,
+          "porcentajeResenas": 33.333333333333336,
+          "promedio": 4.5
+        },
+        {
+          "aspecto": "Iluminación",
+          "cantidad": 1,
+          "porcentajeResenas": 33.333333333333336,
+          "promedio": 2.5
+        },
+        {
+          "aspecto": "Impacto emocional",
+          "cantidad": 1,
+          "porcentajeResenas": 33.333333333333336,
+          "promedio": 4.5
+        },
+        {
+          "aspecto": "Narrativa",
+          "cantidad": 1,
+          "porcentajeResenas": 33.333333333333336,
+          "promedio": 4.0
+        },
+        {
+          "aspecto": "Técnica",
+          "cantidad": 1,
+          "porcentajeResenas": 33.333333333333336,
+          "promedio": 2.5
+        }
+      ],
+      "descriptores": [
+        {
+          "expresion": "lluvia",
+          "similitud": 0.6866
+        },
+        {
+          "expresion": "oscuro",
+          "similitud": 0.4593
+        },
+        {
+          "expresion": "pavimento",
+          "similitud": 0.4537
+        },
+        {
+          "expresion": "mojadas",
+          "similitud": 0.4403
+        },
+        {
+          "expresion": "parecen",
+          "similitud": 0.3991
+        }
+      ],
+      "interpretacionHumana": null,
+      "advertencia": "Agrupacion exploratoria; interpretar leyendo las reseñas."
+    },
+    {
+      "id": 4,
+      "cantidad": 1,
+      "grupoUnitario": true,
+      "resenasIds": [
+        "R13"
+      ],
+      "estadisticasPorAspecto": [
+        {
+          "aspecto": "Creatividad",
+          "cantidad": 1,
+          "promedio": 3.0,
+          "mediana": 3.0,
+          "minimo": 3.0,
+          "maximo": 3.0,
+          "desviacionEstandar": null,
+          "distribucion": [
+            {
+              "puntuacion": 1.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 1.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.0,
+              "cantidad": 1
+            },
+            {
+              "puntuacion": 3.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 5.0,
+              "cantidad": 0
+            }
+          ]
+        },
+        {
+          "aspecto": "Encuadre",
+          "cantidad": 1,
+          "promedio": 3.0,
+          "mediana": 3.0,
+          "minimo": 3.0,
+          "maximo": 3.0,
+          "desviacionEstandar": null,
+          "distribucion": [
+            {
+              "puntuacion": 1.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 1.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.0,
+              "cantidad": 1
+            },
+            {
+              "puntuacion": 3.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 5.0,
+              "cantidad": 0
+            }
+          ]
+        }
+      ],
+      "resenaRepresentativa": {
+        "id": "R13",
+        "contenido": "El encuadre es correcto, aunque no encuentro nada especialmente novedoso en la propuesta.",
+        "valoraciones": [
+          {
+            "aspecto": "Encuadre",
+            "puntuacion": 3
+          },
+          {
+            "aspecto": "Creatividad",
+            "puntuacion": 3
+          }
+        ],
+        "grupo": 4,
+        "x": 45.66128158569336,
+        "y": 13.339261054992676
+      },
+      "similitudInternaPromedio": null,
+      "etiquetasAspectos": [
+        {
+          "aspecto": "Creatividad",
+          "cantidad": 1,
+          "porcentajeResenas": 100.0,
+          "promedio": 3.0
+        },
+        {
+          "aspecto": "Encuadre",
+          "cantidad": 1,
+          "porcentajeResenas": 100.0,
+          "promedio": 3.0
+        }
+      ],
+      "descriptores": [
+        {
+          "expresion": "propuesta",
+          "similitud": 0.4521
+        },
+        {
+          "expresion": "correcto",
+          "similitud": 0.3928
+        },
+        {
+          "expresion": "novedoso",
+          "similitud": 0.1934
+        },
+        {
+          "expresion": "encuentro",
+          "similitud": 0.1464
+        },
+        {
+          "expresion": "encuadre",
+          "similitud": 0.131
+        }
+      ],
+      "interpretacionHumana": null,
+      "advertencia": "Grupo unitario: no representa consenso colectivo."
+    },
+    {
+      "id": 5,
+      "cantidad": 2,
+      "grupoUnitario": false,
+      "resenasIds": [
+        "R06",
+        "R08"
+      ],
+      "estadisticasPorAspecto": [
+        {
+          "aspecto": "Color",
+          "cantidad": 1,
+          "promedio": 4.5,
+          "mediana": 4.5,
+          "minimo": 4.5,
+          "maximo": 4.5,
+          "desviacionEstandar": null,
+          "distribucion": [
+            {
+              "puntuacion": 1.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 1.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.5,
+              "cantidad": 1
+            },
+            {
+              "puntuacion": 5.0,
+              "cantidad": 0
+            }
+          ]
+        },
+        {
+          "aspecto": "Perspectiva",
+          "cantidad": 1,
+          "promedio": 3.5,
+          "mediana": 3.5,
+          "minimo": 3.5,
+          "maximo": 3.5,
+          "desviacionEstandar": null,
+          "distribucion": [
+            {
+              "puntuacion": 1.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 1.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.5,
+              "cantidad": 1
+            },
+            {
+              "puntuacion": 4.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 5.0,
+              "cantidad": 0
+            }
+          ]
+        },
+        {
+          "aspecto": "Técnica",
+          "cantidad": 1,
+          "promedio": 3.0,
+          "mediana": 3.0,
+          "minimo": 3.0,
+          "maximo": 3.0,
+          "desviacionEstandar": null,
+          "distribucion": [
+            {
+              "puntuacion": 1.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 1.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.0,
+              "cantidad": 1
+            },
+            {
+              "puntuacion": 3.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 5.0,
+              "cantidad": 0
+            }
+          ]
+        }
+      ],
+      "resenaRepresentativa": {
+        "id": "R06",
+        "contenido": "Me gusta el contraste entre los azules de la calle y las luces cálidas de los edificios.",
+        "valoraciones": [
+          {
+            "aspecto": "Color",
+            "puntuacion": 4.5
+          }
+        ],
+        "grupo": 5,
+        "x": -8.077474594116211,
+        "y": 62.097721099853516
+      },
+      "similitudInternaPromedio": 0.6070729494094849,
+      "etiquetasAspectos": [
+        {
+          "aspecto": "Color",
+          "cantidad": 1,
+          "porcentajeResenas": 50.0,
+          "promedio": 4.5
+        },
+        {
+          "aspecto": "Perspectiva",
+          "cantidad": 1,
+          "porcentajeResenas": 50.0,
+          "promedio": 3.5
+        },
+        {
+          "aspecto": "Técnica",
+          "cantidad": 1,
+          "porcentajeResenas": 50.0,
+          "promedio": 3.0
+        }
+      ],
+      "descriptores": [
+        {
+          "expresion": "edificios",
+          "similitud": 0.4795
+        },
+        {
+          "expresion": "luces",
+          "similitud": 0.4284
+        },
+        {
+          "expresion": "contraste",
+          "similitud": 0.415
+        },
+        {
+          "expresion": "calle",
+          "similitud": 0.3985
+        },
+        {
+          "expresion": "azules",
+          "similitud": 0.3582
+        }
+      ],
+      "interpretacionHumana": null,
+      "advertencia": "Agrupacion exploratoria; interpretar leyendo las reseñas."
+    },
+    {
+      "id": 6,
+      "cantidad": 2,
+      "grupoUnitario": false,
+      "resenasIds": [
+        "R07",
+        "R15"
+      ],
+      "estadisticasPorAspecto": [
+        {
+          "aspecto": "Color",
+          "cantidad": 1,
+          "promedio": 4.0,
+          "mediana": 4.0,
+          "minimo": 4.0,
+          "maximo": 4.0,
+          "desviacionEstandar": null,
+          "distribucion": [
+            {
+              "puntuacion": 1.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 1.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.0,
+              "cantidad": 1
+            },
+            {
+              "puntuacion": 4.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 5.0,
+              "cantidad": 0
+            }
+          ]
+        },
+        {
+          "aspecto": "Composición",
+          "cantidad": 2,
+          "promedio": 2.25,
+          "mediana": 2.25,
+          "minimo": 2.0,
+          "maximo": 2.5,
+          "desviacionEstandar": 0.25,
+          "distribucion": [
+            {
+              "puntuacion": 1.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 1.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.0,
+              "cantidad": 1
+            },
+            {
+              "puntuacion": 2.5,
+              "cantidad": 1
+            },
+            {
+              "puntuacion": 3.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 5.0,
+              "cantidad": 0
+            }
+          ]
+        },
+        {
+          "aspecto": "Encuadre",
+          "cantidad": 1,
+          "promedio": 2.5,
+          "mediana": 2.5,
+          "minimo": 2.5,
+          "maximo": 2.5,
+          "desviacionEstandar": null,
+          "distribucion": [
+            {
+              "puntuacion": 1.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 1.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.5,
+              "cantidad": 1
+            },
+            {
+              "puntuacion": 3.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 5.0,
+              "cantidad": 0
+            }
+          ]
+        },
+        {
+          "aspecto": "Narrativa",
+          "cantidad": 1,
+          "promedio": 3.5,
+          "mediana": 3.5,
+          "minimo": 3.5,
+          "maximo": 3.5,
+          "desviacionEstandar": null,
+          "distribucion": [
+            {
+              "puntuacion": 1.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 1.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.5,
+              "cantidad": 1
+            },
+            {
+              "puntuacion": 4.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 5.0,
+              "cantidad": 0
+            }
+          ]
+        }
+      ],
+      "resenaRepresentativa": {
+        "id": "R15",
+        "contenido": "La paleta funciona, pero hay demasiados focos de atención. Mantendría los tonos fríos y simplificaría los carteles para que el personaje tenga más protagonismo.",
+        "valoraciones": [
+          {
+            "aspecto": "Color",
+            "puntuacion": 4
+          },
+          {
+            "aspecto": "Composición",
+            "puntuacion": 2.5
+          },
+          {
+            "aspecto": "Narrativa",
+            "puntuacion": 3.5
+          }
+        ],
+        "grupo": 6,
+        "x": -55.959075927734375,
+        "y": -9.731669425964355
+      },
+      "similitudInternaPromedio": 0.696208655834198,
+      "etiquetasAspectos": [
+        {
+          "aspecto": "Composición",
+          "cantidad": 2,
+          "porcentajeResenas": 100.0,
+          "promedio": 2.25
+        },
+        {
+          "aspecto": "Color",
+          "cantidad": 1,
+          "porcentajeResenas": 50.0,
+          "promedio": 4.0
+        },
+        {
+          "aspecto": "Encuadre",
+          "cantidad": 1,
+          "porcentajeResenas": 50.0,
+          "promedio": 2.5
+        },
+        {
+          "aspecto": "Narrativa",
+          "cantidad": 1,
+          "porcentajeResenas": 50.0,
+          "promedio": 3.5
+        }
+      ],
+      "descriptores": [
+        {
+          "expresion": "reduciría",
+          "similitud": 0.447
+        },
+        {
+          "expresion": "personaje",
+          "similitud": 0.4378
+        },
+        {
+          "expresion": "protagonismo",
+          "similitud": 0.4066
+        },
+        {
+          "expresion": "anuncios",
+          "similitud": 0.3911
+        },
+        {
+          "expresion": "simplificaría",
+          "similitud": 0.3665
+        }
+      ],
+      "interpretacionHumana": null,
+      "advertencia": "Agrupacion exploratoria; interpretar leyendo las reseñas."
+    },
+    {
+      "id": 7,
+      "cantidad": 2,
+      "grupoUnitario": false,
+      "resenasIds": [
+        "R02",
+        "R11"
+      ],
+      "estadisticasPorAspecto": [
+        {
+          "aspecto": "Color",
+          "cantidad": 2,
+          "promedio": 3.5,
+          "mediana": 3.5,
+          "minimo": 2.0,
+          "maximo": 5.0,
+          "desviacionEstandar": 1.5,
+          "distribucion": [
+            {
+              "puntuacion": 1.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 1.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.0,
+              "cantidad": 1
+            },
+            {
+              "puntuacion": 2.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 5.0,
+              "cantidad": 1
+            }
+          ]
+        },
+        {
+          "aspecto": "Técnica",
+          "cantidad": 1,
+          "promedio": 3.5,
+          "mediana": 3.5,
+          "minimo": 3.5,
+          "maximo": 3.5,
+          "desviacionEstandar": null,
+          "distribucion": [
+            {
+              "puntuacion": 1.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 1.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 2.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 3.5,
+              "cantidad": 1
+            },
+            {
+              "puntuacion": 4.0,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 4.5,
+              "cantidad": 0
+            },
+            {
+              "puntuacion": 5.0,
+              "cantidad": 0
+            }
+          ]
+        }
+      ],
+      "resenaRepresentativa": {
+        "id": "R02",
+        "contenido": "La combinación de colores es excelente, aunque el acabado de algunas figuras podría mejorar.",
+        "valoraciones": [
+          {
+            "aspecto": "Color",
+            "puntuacion": 5
+          },
+          {
+            "aspecto": "Técnica",
+            "puntuacion": 3.5
+          }
+        ],
+        "grupo": 7,
+        "x": 23.81023406982422,
+        "y": -5.554193496704102
+      },
+      "similitudInternaPromedio": 0.46019279956817627,
+      "etiquetasAspectos": [
+        {
+          "aspecto": "Color",
+          "cantidad": 2,
+          "porcentajeResenas": 100.0,
+          "promedio": 3.5
+        },
+        {
+          "aspecto": "Técnica",
+          "cantidad": 1,
+          "porcentajeResenas": 50.0,
+          "promedio": 3.5
+        }
+      ],
+      "descriptores": [
+        {
+          "expresion": "colores",
+          "similitud": 0.6328
+        },
+        {
+          "expresion": "contraste",
+          "similitud": 0.479
+        },
+        {
+          "expresion": "figuras",
+          "similitud": 0.3776
+        },
+        {
+          "expresion": "excelente",
+          "similitud": 0.3355
+        },
+        {
+          "expresion": "mejorar",
+          "similitud": 0.3295
+        }
+      ],
+      "interpretacionHumana": null,
+      "advertencia": "Agrupacion exploratoria; interpretar leyendo las reseñas."
+    }
+  ],
+  "evaluacionesK": [
+    {
+      "k": 2,
+      "silueta": 0.07524265348911285
+    },
+    {
+      "k": 3,
+      "silueta": 0.0785917192697525
+    },
+    {
+      "k": 4,
+      "silueta": 0.10105160623788834
+    },
+    {
+      "k": 5,
+      "silueta": 0.11834511160850525
+    },
+    {
+      "k": 6,
+      "silueta": 0.1055201068520546
+    },
+    {
+      "k": 7,
+      "silueta": 0.12293382734060287
+    },
+    {
+      "k": 8,
+      "silueta": 0.1051352396607399
+    },
+    {
+      "k": 9,
+      "silueta": 0.09676050394773483
+    },
+    {
+      "k": 10,
+      "silueta": 0.07573395222425461
+    }
+  ],
+  "puntos": [
+    {
+      "id": "R01",
+      "contenido": "La distribución de los elementos funciona bastante bien, pero las sombras ocultan detalles importantes.",
+      "valoraciones": [
+        {
+          "aspecto": "Composición",
+          "puntuacion": 4.5
+        },
+        {
+          "aspecto": "Iluminación",
+          "puntuacion": 2
+        }
+      ],
+      "grupo": 2,
+      "x": -6.486812114715576,
+      "y": -8.844083786010742
+    },
+    {
+      "id": "R02",
+      "contenido": "La combinación de colores es excelente, aunque el acabado de algunas figuras podría mejorar.",
+      "valoraciones": [
+        {
+          "aspecto": "Color",
+          "puntuacion": 5
+        },
+        {
+          "aspecto": "Técnica",
+          "puntuacion": 3.5
+        }
+      ],
+      "grupo": 7,
+      "x": 23.81023406982422,
+      "y": -5.554193496704102
+    },
+    {
+      "id": "R03",
+      "contenido": "Las sombras son demasiado densas y cuesta distinguir las figuras del fondo.",
+      "valoraciones": [
+        {
+          "aspecto": "Iluminación",
+          "puntuacion": 2
+        }
+      ],
+      "grupo": 2,
+      "x": -24.239816665649414,
+      "y": -26.06307029724121
+    },
+    {
+      "id": "R04",
+      "contenido": "Las sombras están muy bien resueltas y permiten distinguir las figuras del fondo.",
+      "valoraciones": [
+        {
+          "aspecto": "Iluminación",
+          "puntuacion": 5
+        }
+      ],
+      "grupo": 2,
+      "x": 5.151980876922607,
+      "y": -21.771451950073242
+    },
+    {
+      "id": "R05",
+      "contenido": "Los reflejos del pavimento y los tonos azules transmiten muy bien la sensación de lluvia.",
+      "valoraciones": [
+        {
+          "aspecto": "Color",
+          "puntuacion": 4.5
+        },
+        {
+          "aspecto": "Narrativa",
+          "puntuacion": 4
+        }
+      ],
+      "grupo": 3,
+      "x": -33.21537399291992,
+      "y": 57.6890754699707
+    },
+    {
+      "id": "R06",
+      "contenido": "Me gusta el contraste entre los azules de la calle y las luces cálidas de los edificios.",
+      "valoraciones": [
+        {
+          "aspecto": "Color",
+          "puntuacion": 4.5
+        }
+      ],
+      "grupo": 5,
+      "x": -8.077474594116211,
+      "y": 62.097721099853516
+    },
+    {
+      "id": "R07",
+      "contenido": "El personaje queda perdido entre tantos anuncios. Reduciría los elementos del fondo para dirigir mejor la mirada.",
+      "valoraciones": [
+        {
+          "aspecto": "Composición",
+          "puntuacion": 2
+        },
+        {
+          "aspecto": "Encuadre",
+          "puntuacion": 2.5
+        }
+      ],
+      "grupo": 6,
+      "x": -69.24475860595703,
+      "y": -3.975815534591675
+    },
+    {
+      "id": "R08",
+      "contenido": "La perspectiva de la calle es convincente, aunque las ventanas del edificio izquierdo parecen desalineadas.",
+      "valoraciones": [
+        {
+          "aspecto": "Perspectiva",
+          "puntuacion": 3.5
+        },
+        {
+          "aspecto": "Técnica",
+          "puntuacion": 3
+        }
+      ],
+      "grupo": 5,
+      "x": 6.135982990264893,
+      "y": 69.95022583007812
+    },
+    {
+      "id": "R09",
+      "contenido": "Esta brutal la lluvia, pero el fondo esta demasiado oscuro y casi no se ve el personaje.",
+      "valoraciones": [
+        {
+          "aspecto": "Iluminación",
+          "puntuacion": 2.5
+        },
+        {
+          "aspecto": "Impacto emocional",
+          "puntuacion": 4.5
+        }
+      ],
+      "grupo": 3,
+      "x": -60.364688873291016,
+      "y": 47.7972412109375
+    },
+    {
+      "id": "R10",
+      "contenido": "La escena transmite soledad sin necesidad de explicar nada. El personaje pequeño frente a los edificios funciona muy bien.",
+      "valoraciones": [
+        {
+          "aspecto": "Narrativa",
+          "puntuacion": 5
+        },
+        {
+          "aspecto": "Impacto emocional",
+          "puntuacion": 5
+        },
+        {
+          "aspecto": "Composición",
+          "puntuacion": 4
+        }
+      ],
+      "grupo": 1,
+      "x": 23.7575626373291,
+      "y": 77.85289001464844
+    },
+    {
+      "id": "R11",
+      "contenido": "Los colores se ven apagados y el contraste cromático no me convence.",
+      "valoraciones": [
+        {
+          "aspecto": "Color",
+          "puntuacion": 2
+        }
+      ],
+      "grupo": 7,
+      "x": 17.61785316467285,
+      "y": 15.504121780395508
+    },
+    {
+      "id": "R12",
+      "contenido": "El acabado de los reflejos es irregular. Algunas superficies parecen mojadas y otras no, a pesar de estar expuestas a la misma lluvia.",
+      "valoraciones": [
+        {
+          "aspecto": "Técnica",
+          "puntuacion": 2.5
+        }
+      ],
+      "grupo": 3,
+      "x": -42.32351303100586,
+      "y": 43.243228912353516
+    },
+    {
+      "id": "R13",
+      "contenido": "El encuadre es correcto, aunque no encuentro nada especialmente novedoso en la propuesta.",
+      "valoraciones": [
+        {
+          "aspecto": "Encuadre",
+          "puntuacion": 3
+        },
+        {
+          "aspecto": "Creatividad",
+          "puntuacion": 3
+        }
+      ],
+      "grupo": 4,
+      "x": 45.66128158569336,
+      "y": 13.339261054992676
+    },
+    {
+      "id": "R14",
+      "contenido": "La luz de los escaparates crea profundidad y separa muy bien los planos de la escena.",
+      "valoraciones": [
+        {
+          "aspecto": "Iluminación",
+          "puntuacion": 4.5
+        },
+        {
+          "aspecto": "Perspectiva",
+          "puntuacion": 4
+        }
+      ],
+      "grupo": 2,
+      "x": -7.2192230224609375,
+      "y": -35.223140716552734
+    },
+    {
+      "id": "R15",
+      "contenido": "La paleta funciona, pero hay demasiados focos de atención. Mantendría los tonos fríos y simplificaría los carteles para que el personaje tenga más protagonismo.",
+      "valoraciones": [
+        {
+          "aspecto": "Color",
+          "puntuacion": 4
+        },
+        {
+          "aspecto": "Composición",
+          "puntuacion": 2.5
+        },
+        {
+          "aspecto": "Narrativa",
+          "puntuacion": 3.5
+        }
+      ],
+      "grupo": 6,
+      "x": -55.959075927734375,
+      "y": -9.731669425964355
+    }
+  ],
+  "silueta": 0.12293382734060287,
+  "perplejidad": 5,
+  "similitudPromedio": 0.33300891518592834,
+  "matrizSimilitudes": [
+    [
+      1.0,
+      0.42602410912513733,
+      0.5621457099914551,
+      0.6647640466690063,
+      0.2766721248626709,
+      0.28224000334739685,
+      0.3468758463859558,
+      0.2997637391090393,
+      0.26501256227493286,
+      0.3478509187698364,
+      0.43421584367752075,
+      0.30003178119659424,
+      0.21606098115444183,
+      0.5732792019844055,
+      0.424782395362854
+    ],
+    [
+      0.42602410912513733,
+      0.9999998807907104,
+      0.1863297075033188,
+      0.5610742568969727,
+      0.25143668055534363,
+      0.4504748284816742,
+      0.2903968095779419,
+      0.23210150003433228,
+      0.16694104671478271,
+      0.24526584148406982,
+      0.46019279956817627,
+      0.23801903426647186,
+      0.23796813189983368,
+      0.4344600737094879,
+      0.38972747325897217
+    ],
+    [
+      0.5621457099914551,
+      0.1863297075033188,
+      0.9999999403953552,
+      0.5732547044754028,
+      0.23895922303199768,
+      0.15491604804992676,
+      0.42642033100128174,
+      0.2458396703004837,
+      0.4631965756416321,
+      0.22721391916275024,
+      0.4416031837463379,
+      0.3368476629257202,
+      -0.06330491602420807,
+      0.6127458810806274,
+      0.4964907467365265
+    ],
+    [
+      0.6647640466690063,
+      0.5610742568969727,
+      0.5732547044754028,
+      1.0,
+      0.30096861720085144,
+      0.39076852798461914,
+      0.376482218503952,
+      0.3506886959075928,
+      0.3041248321533203,
+      0.3569527864456177,
+      0.32468101382255554,
+      0.23763996362686157,
+      0.12072928994894028,
+      0.662275493144989,
+      0.3826057016849518
+    ],
+    [
+      0.2766721248626709,
+      0.25143668055534363,
+      0.23895922303199768,
+      0.30096861720085144,
+      1.0,
+      0.5608742237091064,
+      0.22459402680397034,
+      0.42474985122680664,
+      0.5056433081626892,
+      0.24316731095314026,
+      0.3571285009384155,
+      0.5858043432235718,
+      0.030421467497944832,
+      0.3000086545944214,
+      0.319041907787323
+    ],
+    [
+      0.28224000334739685,
+      0.4504748284816742,
+      0.15491604804992676,
+      0.39076852798461914,
+      0.5608742237091064,
+      1.0,
+      0.17944525182247162,
+      0.6070729494094849,
+      0.1492571234703064,
+      0.3601512610912323,
+      0.42258328199386597,
+      0.1592310518026352,
+      0.10665152966976166,
+      0.364226371049881,
+      0.21885570883750916
+    ],
+    [
+      0.3468758463859558,
+      0.2903968095779419,
+      0.42642033100128174,
+      0.376482218503952,
+      0.22459402680397034,
+      0.17944525182247162,
+      0.9999999403953552,
+      0.33127352595329285,
+      0.4430743455886841,
+      0.3707510828971863,
+      0.3105680048465729,
+      0.2683084011077881,
+      0.051830291748046875,
+      0.4712108373641968,
+      0.696208655834198
+    ],
+    [
+      0.2997637391090393,
+      0.23210150003433228,
+      0.2458396703004837,
+      0.3506886959075928,
+      0.42474985122680664,
+      0.6070729494094849,
+      0.33127352595329285,
+      0.9999999403953552,
+      0.28119713068008423,
+      0.48864680528640747,
+      0.3332456350326538,
+      0.20821788907051086,
+      0.18794995546340942,
+      0.3634492754936218,
+      0.3169417977333069
+    ],
+    [
+      0.26501256227493286,
+      0.16694104671478271,
+      0.4631965756416321,
+      0.3041248321533203,
+      0.5056433081626892,
+      0.1492571234703064,
+      0.4430743455886841,
+      0.28119713068008423,
+      1.0,
+      0.37862759828567505,
+      0.3546949625015259,
+      0.5244957804679871,
+      0.08915837109088898,
+      0.3674088716506958,
+      0.42407041788101196
+    ],
+    [
+      0.3478509187698364,
+      0.24526584148406982,
+      0.22721391916275024,
+      0.3569527864456177,
+      0.24316731095314026,
+      0.3601512610912323,
+      0.3707510828971863,
+      0.48864680528640747,
+      0.37862759828567505,
+      1.0,
+      0.2415919303894043,
+      0.14250053465366364,
+      0.16926132142543793,
+      0.3788923919200897,
+      0.3572084903717041
+    ],
+    [
+      0.43421584367752075,
+      0.46019279956817627,
+      0.4416031837463379,
+      0.32468101382255554,
+      0.3571285009384155,
+      0.42258328199386597,
+      0.3105680048465729,
+      0.3332456350326538,
+      0.3546949625015259,
+      0.2415919303894043,
+      1.0,
+      0.41886967420578003,
+      0.23734889924526215,
+      0.39115411043167114,
+      0.42273569107055664
+    ],
+    [
+      0.30003178119659424,
+      0.23801903426647186,
+      0.3368476629257202,
+      0.23763996362686157,
+      0.5858043432235718,
+      0.1592310518026352,
+      0.2683084011077881,
+      0.20821788907051086,
+      0.5244957804679871,
+      0.14250053465366364,
+      0.41886967420578003,
+      1.0,
+      0.053377024829387665,
+      0.2917548418045044,
+      0.30122363567352295
+    ],
+    [
+      0.21606098115444183,
+      0.23796813189983368,
+      -0.06330491602420807,
+      0.12072928994894028,
+      0.030421467497944832,
+      0.10665152966976166,
+      0.051830291748046875,
+      0.18794995546340942,
+      0.08915837109088898,
+      0.16926132142543793,
+      0.23734889924526215,
+      0.053377024829387665,
+      1.0,
+      0.022695451974868774,
+      0.13331255316734314
+    ],
+    [
+      0.5732792019844055,
+      0.4344600737094879,
+      0.6127458810806274,
+      0.662275493144989,
+      0.3000086545944214,
+      0.364226371049881,
+      0.4712108373641968,
+      0.3634492754936218,
+      0.3674088716506958,
+      0.3788923919200897,
+      0.39115411043167114,
+      0.2917548418045044,
+      0.022695451974868774,
+      0.9999996423721313,
+      0.497561514377594
+    ],
+    [
+      0.424782395362854,
+      0.38972747325897217,
+      0.4964907467365265,
+      0.3826057016849518,
+      0.319041907787323,
+      0.21885570883750916,
+      0.696208655834198,
+      0.3169417977333069,
+      0.42407041788101196,
+      0.3572084903717041,
+      0.42273569107055664,
+      0.30122363567352295,
+      0.13331255316734314,
+      0.497561514377594,
+      0.9999999403953552
+    ]
+  ],
+  "estadoSemantico": "agrupacion_exploratoria",
+  "tiempoProcesamientoSegundos": 0.8057,
+  "relacionesPorResena": [
+    {
+      "resenaId": "R01",
+      "relaciones": [
+        {
+          "resenaId": "R04",
+          "similitudCoseno": 0.6647640466690063,
+          "mismoGrupo": true,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Iluminación",
+              "puntuacionOrigen": 2,
+              "puntuacionDestino": 5,
+              "diferenciaAbsoluta": 3
+            }
+          ]
+        },
+        {
+          "resenaId": "R14",
+          "similitudCoseno": 0.5732792019844055,
+          "mismoGrupo": true,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Iluminación",
+              "puntuacionOrigen": 2,
+              "puntuacionDestino": 4.5,
+              "diferenciaAbsoluta": 2.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R03",
+          "similitudCoseno": 0.5621457099914551,
+          "mismoGrupo": true,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Iluminación",
+              "puntuacionOrigen": 2,
+              "puntuacionDestino": 2,
+              "diferenciaAbsoluta": 0
+            }
+          ]
+        },
+        {
+          "resenaId": "R11",
+          "similitudCoseno": 0.43421584367752075,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R02",
+          "similitudCoseno": 0.42602410912513733,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R15",
+          "similitudCoseno": 0.424782395362854,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Composición",
+              "puntuacionOrigen": 4.5,
+              "puntuacionDestino": 2.5,
+              "diferenciaAbsoluta": 2.0
+            }
+          ]
+        },
+        {
+          "resenaId": "R10",
+          "similitudCoseno": 0.3478509187698364,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Composición",
+              "puntuacionOrigen": 4.5,
+              "puntuacionDestino": 4,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R07",
+          "similitudCoseno": 0.3468758463859558,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Composición",
+              "puntuacionOrigen": 4.5,
+              "puntuacionDestino": 2,
+              "diferenciaAbsoluta": 2.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R12",
+          "similitudCoseno": 0.30003178119659424,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R08",
+          "similitudCoseno": 0.2997637391090393,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R06",
+          "similitudCoseno": 0.28224000334739685,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R05",
+          "similitudCoseno": 0.2766721248626709,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R09",
+          "similitudCoseno": 0.26501256227493286,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Iluminación",
+              "puntuacionOrigen": 2,
+              "puntuacionDestino": 2.5,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R13",
+          "similitudCoseno": 0.21606098115444183,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        }
+      ]
+    },
+    {
+      "resenaId": "R02",
+      "relaciones": [
+        {
+          "resenaId": "R04",
+          "similitudCoseno": 0.5610742568969727,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R11",
+          "similitudCoseno": 0.46019279956817627,
+          "mismoGrupo": true,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Color",
+              "puntuacionOrigen": 5,
+              "puntuacionDestino": 2,
+              "diferenciaAbsoluta": 3
+            }
+          ]
+        },
+        {
+          "resenaId": "R06",
+          "similitudCoseno": 0.4504748284816742,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Color",
+              "puntuacionOrigen": 5,
+              "puntuacionDestino": 4.5,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R14",
+          "similitudCoseno": 0.4344600737094879,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R01",
+          "similitudCoseno": 0.42602410912513733,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R15",
+          "similitudCoseno": 0.38972747325897217,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Color",
+              "puntuacionOrigen": 5,
+              "puntuacionDestino": 4,
+              "diferenciaAbsoluta": 1
+            }
+          ]
+        },
+        {
+          "resenaId": "R07",
+          "similitudCoseno": 0.2903968095779419,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R05",
+          "similitudCoseno": 0.25143668055534363,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Color",
+              "puntuacionOrigen": 5,
+              "puntuacionDestino": 4.5,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R10",
+          "similitudCoseno": 0.24526584148406982,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R12",
+          "similitudCoseno": 0.23801903426647186,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Técnica",
+              "puntuacionOrigen": 3.5,
+              "puntuacionDestino": 2.5,
+              "diferenciaAbsoluta": 1.0
+            }
+          ]
+        },
+        {
+          "resenaId": "R13",
+          "similitudCoseno": 0.23796813189983368,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R08",
+          "similitudCoseno": 0.23210150003433228,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Técnica",
+              "puntuacionOrigen": 3.5,
+              "puntuacionDestino": 3,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R03",
+          "similitudCoseno": 0.1863297075033188,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R09",
+          "similitudCoseno": 0.16694104671478271,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        }
+      ]
+    },
+    {
+      "resenaId": "R03",
+      "relaciones": [
+        {
+          "resenaId": "R14",
+          "similitudCoseno": 0.6127458810806274,
+          "mismoGrupo": true,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Iluminación",
+              "puntuacionOrigen": 2,
+              "puntuacionDestino": 4.5,
+              "diferenciaAbsoluta": 2.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R04",
+          "similitudCoseno": 0.5732547044754028,
+          "mismoGrupo": true,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Iluminación",
+              "puntuacionOrigen": 2,
+              "puntuacionDestino": 5,
+              "diferenciaAbsoluta": 3
+            }
+          ]
+        },
+        {
+          "resenaId": "R01",
+          "similitudCoseno": 0.5621457099914551,
+          "mismoGrupo": true,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Iluminación",
+              "puntuacionOrigen": 2,
+              "puntuacionDestino": 2,
+              "diferenciaAbsoluta": 0
+            }
+          ]
+        },
+        {
+          "resenaId": "R15",
+          "similitudCoseno": 0.4964907467365265,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R09",
+          "similitudCoseno": 0.4631965756416321,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Iluminación",
+              "puntuacionOrigen": 2,
+              "puntuacionDestino": 2.5,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R11",
+          "similitudCoseno": 0.4416031837463379,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R07",
+          "similitudCoseno": 0.42642033100128174,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R12",
+          "similitudCoseno": 0.3368476629257202,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R08",
+          "similitudCoseno": 0.2458396703004837,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R05",
+          "similitudCoseno": 0.23895922303199768,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R10",
+          "similitudCoseno": 0.22721391916275024,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R02",
+          "similitudCoseno": 0.1863297075033188,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R06",
+          "similitudCoseno": 0.15491604804992676,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R13",
+          "similitudCoseno": -0.06330491602420807,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        }
+      ]
+    },
+    {
+      "resenaId": "R04",
+      "relaciones": [
+        {
+          "resenaId": "R01",
+          "similitudCoseno": 0.6647640466690063,
+          "mismoGrupo": true,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Iluminación",
+              "puntuacionOrigen": 5,
+              "puntuacionDestino": 2,
+              "diferenciaAbsoluta": 3
+            }
+          ]
+        },
+        {
+          "resenaId": "R14",
+          "similitudCoseno": 0.662275493144989,
+          "mismoGrupo": true,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Iluminación",
+              "puntuacionOrigen": 5,
+              "puntuacionDestino": 4.5,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R03",
+          "similitudCoseno": 0.5732547044754028,
+          "mismoGrupo": true,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Iluminación",
+              "puntuacionOrigen": 5,
+              "puntuacionDestino": 2,
+              "diferenciaAbsoluta": 3
+            }
+          ]
+        },
+        {
+          "resenaId": "R02",
+          "similitudCoseno": 0.5610742568969727,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R06",
+          "similitudCoseno": 0.39076852798461914,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R15",
+          "similitudCoseno": 0.3826057016849518,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R07",
+          "similitudCoseno": 0.376482218503952,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R10",
+          "similitudCoseno": 0.3569527864456177,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R08",
+          "similitudCoseno": 0.3506886959075928,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R11",
+          "similitudCoseno": 0.32468101382255554,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R09",
+          "similitudCoseno": 0.3041248321533203,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Iluminación",
+              "puntuacionOrigen": 5,
+              "puntuacionDestino": 2.5,
+              "diferenciaAbsoluta": 2.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R05",
+          "similitudCoseno": 0.30096861720085144,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R12",
+          "similitudCoseno": 0.23763996362686157,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R13",
+          "similitudCoseno": 0.12072928994894028,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        }
+      ]
+    },
+    {
+      "resenaId": "R05",
+      "relaciones": [
+        {
+          "resenaId": "R12",
+          "similitudCoseno": 0.5858043432235718,
+          "mismoGrupo": true,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R06",
+          "similitudCoseno": 0.5608742237091064,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Color",
+              "puntuacionOrigen": 4.5,
+              "puntuacionDestino": 4.5,
+              "diferenciaAbsoluta": 0.0
+            }
+          ]
+        },
+        {
+          "resenaId": "R09",
+          "similitudCoseno": 0.5056433081626892,
+          "mismoGrupo": true,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R08",
+          "similitudCoseno": 0.42474985122680664,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R11",
+          "similitudCoseno": 0.3571285009384155,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Color",
+              "puntuacionOrigen": 4.5,
+              "puntuacionDestino": 2,
+              "diferenciaAbsoluta": 2.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R15",
+          "similitudCoseno": 0.319041907787323,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Color",
+              "puntuacionOrigen": 4.5,
+              "puntuacionDestino": 4,
+              "diferenciaAbsoluta": 0.5
+            },
+            {
+              "aspecto": "Narrativa",
+              "puntuacionOrigen": 4,
+              "puntuacionDestino": 3.5,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R04",
+          "similitudCoseno": 0.30096861720085144,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R14",
+          "similitudCoseno": 0.3000086545944214,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R01",
+          "similitudCoseno": 0.2766721248626709,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R02",
+          "similitudCoseno": 0.25143668055534363,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Color",
+              "puntuacionOrigen": 4.5,
+              "puntuacionDestino": 5,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R10",
+          "similitudCoseno": 0.24316731095314026,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Narrativa",
+              "puntuacionOrigen": 4,
+              "puntuacionDestino": 5,
+              "diferenciaAbsoluta": 1
+            }
+          ]
+        },
+        {
+          "resenaId": "R03",
+          "similitudCoseno": 0.23895922303199768,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R07",
+          "similitudCoseno": 0.22459402680397034,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R13",
+          "similitudCoseno": 0.030421467497944832,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        }
+      ]
+    },
+    {
+      "resenaId": "R06",
+      "relaciones": [
+        {
+          "resenaId": "R08",
+          "similitudCoseno": 0.6070729494094849,
+          "mismoGrupo": true,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R05",
+          "similitudCoseno": 0.5608742237091064,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Color",
+              "puntuacionOrigen": 4.5,
+              "puntuacionDestino": 4.5,
+              "diferenciaAbsoluta": 0.0
+            }
+          ]
+        },
+        {
+          "resenaId": "R02",
+          "similitudCoseno": 0.4504748284816742,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Color",
+              "puntuacionOrigen": 4.5,
+              "puntuacionDestino": 5,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R11",
+          "similitudCoseno": 0.42258328199386597,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Color",
+              "puntuacionOrigen": 4.5,
+              "puntuacionDestino": 2,
+              "diferenciaAbsoluta": 2.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R04",
+          "similitudCoseno": 0.39076852798461914,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R14",
+          "similitudCoseno": 0.364226371049881,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R10",
+          "similitudCoseno": 0.3601512610912323,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R01",
+          "similitudCoseno": 0.28224000334739685,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R15",
+          "similitudCoseno": 0.21885570883750916,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Color",
+              "puntuacionOrigen": 4.5,
+              "puntuacionDestino": 4,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R07",
+          "similitudCoseno": 0.17944525182247162,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R12",
+          "similitudCoseno": 0.1592310518026352,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R03",
+          "similitudCoseno": 0.15491604804992676,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R09",
+          "similitudCoseno": 0.1492571234703064,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R13",
+          "similitudCoseno": 0.10665152966976166,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        }
+      ]
+    },
+    {
+      "resenaId": "R07",
+      "relaciones": [
+        {
+          "resenaId": "R15",
+          "similitudCoseno": 0.696208655834198,
+          "mismoGrupo": true,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Composición",
+              "puntuacionOrigen": 2,
+              "puntuacionDestino": 2.5,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R14",
+          "similitudCoseno": 0.4712108373641968,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R09",
+          "similitudCoseno": 0.4430743455886841,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R03",
+          "similitudCoseno": 0.42642033100128174,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R04",
+          "similitudCoseno": 0.376482218503952,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R10",
+          "similitudCoseno": 0.3707510828971863,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Composición",
+              "puntuacionOrigen": 2,
+              "puntuacionDestino": 4,
+              "diferenciaAbsoluta": 2
+            }
+          ]
+        },
+        {
+          "resenaId": "R01",
+          "similitudCoseno": 0.3468758463859558,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Composición",
+              "puntuacionOrigen": 2,
+              "puntuacionDestino": 4.5,
+              "diferenciaAbsoluta": 2.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R08",
+          "similitudCoseno": 0.33127352595329285,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R11",
+          "similitudCoseno": 0.3105680048465729,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R02",
+          "similitudCoseno": 0.2903968095779419,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R12",
+          "similitudCoseno": 0.2683084011077881,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R05",
+          "similitudCoseno": 0.22459402680397034,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R06",
+          "similitudCoseno": 0.17944525182247162,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R13",
+          "similitudCoseno": 0.051830291748046875,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Encuadre",
+              "puntuacionOrigen": 2.5,
+              "puntuacionDestino": 3,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resenaId": "R08",
+      "relaciones": [
+        {
+          "resenaId": "R06",
+          "similitudCoseno": 0.6070729494094849,
+          "mismoGrupo": true,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R10",
+          "similitudCoseno": 0.48864680528640747,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R05",
+          "similitudCoseno": 0.42474985122680664,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R14",
+          "similitudCoseno": 0.3634492754936218,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Perspectiva",
+              "puntuacionOrigen": 3.5,
+              "puntuacionDestino": 4,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R04",
+          "similitudCoseno": 0.3506886959075928,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R11",
+          "similitudCoseno": 0.3332456350326538,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R07",
+          "similitudCoseno": 0.33127352595329285,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R15",
+          "similitudCoseno": 0.3169417977333069,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R01",
+          "similitudCoseno": 0.2997637391090393,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R09",
+          "similitudCoseno": 0.28119713068008423,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R03",
+          "similitudCoseno": 0.2458396703004837,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R02",
+          "similitudCoseno": 0.23210150003433228,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Técnica",
+              "puntuacionOrigen": 3,
+              "puntuacionDestino": 3.5,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R12",
+          "similitudCoseno": 0.20821788907051086,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Técnica",
+              "puntuacionOrigen": 3,
+              "puntuacionDestino": 2.5,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R13",
+          "similitudCoseno": 0.18794995546340942,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        }
+      ]
+    },
+    {
+      "resenaId": "R09",
+      "relaciones": [
+        {
+          "resenaId": "R12",
+          "similitudCoseno": 0.5244957804679871,
+          "mismoGrupo": true,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R05",
+          "similitudCoseno": 0.5056433081626892,
+          "mismoGrupo": true,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R03",
+          "similitudCoseno": 0.4631965756416321,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Iluminación",
+              "puntuacionOrigen": 2.5,
+              "puntuacionDestino": 2,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R07",
+          "similitudCoseno": 0.4430743455886841,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R15",
+          "similitudCoseno": 0.42407041788101196,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R10",
+          "similitudCoseno": 0.37862759828567505,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Impacto emocional",
+              "puntuacionOrigen": 4.5,
+              "puntuacionDestino": 5,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R14",
+          "similitudCoseno": 0.3674088716506958,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Iluminación",
+              "puntuacionOrigen": 2.5,
+              "puntuacionDestino": 4.5,
+              "diferenciaAbsoluta": 2.0
+            }
+          ]
+        },
+        {
+          "resenaId": "R11",
+          "similitudCoseno": 0.3546949625015259,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R04",
+          "similitudCoseno": 0.3041248321533203,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Iluminación",
+              "puntuacionOrigen": 2.5,
+              "puntuacionDestino": 5,
+              "diferenciaAbsoluta": 2.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R08",
+          "similitudCoseno": 0.28119713068008423,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R01",
+          "similitudCoseno": 0.26501256227493286,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Iluminación",
+              "puntuacionOrigen": 2.5,
+              "puntuacionDestino": 2,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R02",
+          "similitudCoseno": 0.16694104671478271,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R06",
+          "similitudCoseno": 0.1492571234703064,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R13",
+          "similitudCoseno": 0.08915837109088898,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        }
+      ]
+    },
+    {
+      "resenaId": "R10",
+      "relaciones": [
+        {
+          "resenaId": "R08",
+          "similitudCoseno": 0.48864680528640747,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R14",
+          "similitudCoseno": 0.3788923919200897,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R09",
+          "similitudCoseno": 0.37862759828567505,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Impacto emocional",
+              "puntuacionOrigen": 5,
+              "puntuacionDestino": 4.5,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R07",
+          "similitudCoseno": 0.3707510828971863,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Composición",
+              "puntuacionOrigen": 4,
+              "puntuacionDestino": 2,
+              "diferenciaAbsoluta": 2
+            }
+          ]
+        },
+        {
+          "resenaId": "R06",
+          "similitudCoseno": 0.3601512610912323,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R15",
+          "similitudCoseno": 0.3572084903717041,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Composición",
+              "puntuacionOrigen": 4,
+              "puntuacionDestino": 2.5,
+              "diferenciaAbsoluta": 1.5
+            },
+            {
+              "aspecto": "Narrativa",
+              "puntuacionOrigen": 5,
+              "puntuacionDestino": 3.5,
+              "diferenciaAbsoluta": 1.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R04",
+          "similitudCoseno": 0.3569527864456177,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R01",
+          "similitudCoseno": 0.3478509187698364,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Composición",
+              "puntuacionOrigen": 4,
+              "puntuacionDestino": 4.5,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R02",
+          "similitudCoseno": 0.24526584148406982,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R05",
+          "similitudCoseno": 0.24316731095314026,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Narrativa",
+              "puntuacionOrigen": 5,
+              "puntuacionDestino": 4,
+              "diferenciaAbsoluta": 1
+            }
+          ]
+        },
+        {
+          "resenaId": "R11",
+          "similitudCoseno": 0.2415919303894043,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R03",
+          "similitudCoseno": 0.22721391916275024,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R13",
+          "similitudCoseno": 0.16926132142543793,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R12",
+          "similitudCoseno": 0.14250053465366364,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        }
+      ]
+    },
+    {
+      "resenaId": "R11",
+      "relaciones": [
+        {
+          "resenaId": "R02",
+          "similitudCoseno": 0.46019279956817627,
+          "mismoGrupo": true,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Color",
+              "puntuacionOrigen": 2,
+              "puntuacionDestino": 5,
+              "diferenciaAbsoluta": 3
+            }
+          ]
+        },
+        {
+          "resenaId": "R03",
+          "similitudCoseno": 0.4416031837463379,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R01",
+          "similitudCoseno": 0.43421584367752075,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R15",
+          "similitudCoseno": 0.42273569107055664,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Color",
+              "puntuacionOrigen": 2,
+              "puntuacionDestino": 4,
+              "diferenciaAbsoluta": 2
+            }
+          ]
+        },
+        {
+          "resenaId": "R06",
+          "similitudCoseno": 0.42258328199386597,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Color",
+              "puntuacionOrigen": 2,
+              "puntuacionDestino": 4.5,
+              "diferenciaAbsoluta": 2.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R12",
+          "similitudCoseno": 0.41886967420578003,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R14",
+          "similitudCoseno": 0.39115411043167114,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R05",
+          "similitudCoseno": 0.3571285009384155,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Color",
+              "puntuacionOrigen": 2,
+              "puntuacionDestino": 4.5,
+              "diferenciaAbsoluta": 2.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R09",
+          "similitudCoseno": 0.3546949625015259,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R08",
+          "similitudCoseno": 0.3332456350326538,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R04",
+          "similitudCoseno": 0.32468101382255554,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R07",
+          "similitudCoseno": 0.3105680048465729,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R10",
+          "similitudCoseno": 0.2415919303894043,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R13",
+          "similitudCoseno": 0.23734889924526215,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        }
+      ]
+    },
+    {
+      "resenaId": "R12",
+      "relaciones": [
+        {
+          "resenaId": "R05",
+          "similitudCoseno": 0.5858043432235718,
+          "mismoGrupo": true,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R09",
+          "similitudCoseno": 0.5244957804679871,
+          "mismoGrupo": true,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R11",
+          "similitudCoseno": 0.41886967420578003,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R03",
+          "similitudCoseno": 0.3368476629257202,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R15",
+          "similitudCoseno": 0.30122363567352295,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R01",
+          "similitudCoseno": 0.30003178119659424,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R14",
+          "similitudCoseno": 0.2917548418045044,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R07",
+          "similitudCoseno": 0.2683084011077881,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R02",
+          "similitudCoseno": 0.23801903426647186,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Técnica",
+              "puntuacionOrigen": 2.5,
+              "puntuacionDestino": 3.5,
+              "diferenciaAbsoluta": 1.0
+            }
+          ]
+        },
+        {
+          "resenaId": "R04",
+          "similitudCoseno": 0.23763996362686157,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R08",
+          "similitudCoseno": 0.20821788907051086,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Técnica",
+              "puntuacionOrigen": 2.5,
+              "puntuacionDestino": 3,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R06",
+          "similitudCoseno": 0.1592310518026352,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R10",
+          "similitudCoseno": 0.14250053465366364,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R13",
+          "similitudCoseno": 0.053377024829387665,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        }
+      ]
+    },
+    {
+      "resenaId": "R13",
+      "relaciones": [
+        {
+          "resenaId": "R02",
+          "similitudCoseno": 0.23796813189983368,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R11",
+          "similitudCoseno": 0.23734889924526215,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R01",
+          "similitudCoseno": 0.21606098115444183,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R08",
+          "similitudCoseno": 0.18794995546340942,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R10",
+          "similitudCoseno": 0.16926132142543793,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R15",
+          "similitudCoseno": 0.13331255316734314,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R04",
+          "similitudCoseno": 0.12072928994894028,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R06",
+          "similitudCoseno": 0.10665152966976166,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R09",
+          "similitudCoseno": 0.08915837109088898,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R12",
+          "similitudCoseno": 0.053377024829387665,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R07",
+          "similitudCoseno": 0.051830291748046875,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Encuadre",
+              "puntuacionOrigen": 3,
+              "puntuacionDestino": 2.5,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R05",
+          "similitudCoseno": 0.030421467497944832,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R14",
+          "similitudCoseno": 0.022695451974868774,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R03",
+          "similitudCoseno": -0.06330491602420807,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        }
+      ]
+    },
+    {
+      "resenaId": "R14",
+      "relaciones": [
+        {
+          "resenaId": "R04",
+          "similitudCoseno": 0.662275493144989,
+          "mismoGrupo": true,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Iluminación",
+              "puntuacionOrigen": 4.5,
+              "puntuacionDestino": 5,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R03",
+          "similitudCoseno": 0.6127458810806274,
+          "mismoGrupo": true,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Iluminación",
+              "puntuacionOrigen": 4.5,
+              "puntuacionDestino": 2,
+              "diferenciaAbsoluta": 2.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R01",
+          "similitudCoseno": 0.5732792019844055,
+          "mismoGrupo": true,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Iluminación",
+              "puntuacionOrigen": 4.5,
+              "puntuacionDestino": 2,
+              "diferenciaAbsoluta": 2.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R15",
+          "similitudCoseno": 0.497561514377594,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R07",
+          "similitudCoseno": 0.4712108373641968,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R02",
+          "similitudCoseno": 0.4344600737094879,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R11",
+          "similitudCoseno": 0.39115411043167114,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R10",
+          "similitudCoseno": 0.3788923919200897,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R09",
+          "similitudCoseno": 0.3674088716506958,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Iluminación",
+              "puntuacionOrigen": 4.5,
+              "puntuacionDestino": 2.5,
+              "diferenciaAbsoluta": 2.0
+            }
+          ]
+        },
+        {
+          "resenaId": "R06",
+          "similitudCoseno": 0.364226371049881,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R08",
+          "similitudCoseno": 0.3634492754936218,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Perspectiva",
+              "puntuacionOrigen": 4,
+              "puntuacionDestino": 3.5,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R05",
+          "similitudCoseno": 0.3000086545944214,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R12",
+          "similitudCoseno": 0.2917548418045044,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R13",
+          "similitudCoseno": 0.022695451974868774,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        }
+      ]
+    },
+    {
+      "resenaId": "R15",
+      "relaciones": [
+        {
+          "resenaId": "R07",
+          "similitudCoseno": 0.696208655834198,
+          "mismoGrupo": true,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Composición",
+              "puntuacionOrigen": 2.5,
+              "puntuacionDestino": 2,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R14",
+          "similitudCoseno": 0.497561514377594,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R03",
+          "similitudCoseno": 0.4964907467365265,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R01",
+          "similitudCoseno": 0.424782395362854,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Composición",
+              "puntuacionOrigen": 2.5,
+              "puntuacionDestino": 4.5,
+              "diferenciaAbsoluta": 2.0
+            }
+          ]
+        },
+        {
+          "resenaId": "R09",
+          "similitudCoseno": 0.42407041788101196,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R11",
+          "similitudCoseno": 0.42273569107055664,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Color",
+              "puntuacionOrigen": 4,
+              "puntuacionDestino": 2,
+              "diferenciaAbsoluta": 2
+            }
+          ]
+        },
+        {
+          "resenaId": "R02",
+          "similitudCoseno": 0.38972747325897217,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Color",
+              "puntuacionOrigen": 4,
+              "puntuacionDestino": 5,
+              "diferenciaAbsoluta": 1
+            }
+          ]
+        },
+        {
+          "resenaId": "R04",
+          "similitudCoseno": 0.3826057016849518,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R10",
+          "similitudCoseno": 0.3572084903717041,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Composición",
+              "puntuacionOrigen": 2.5,
+              "puntuacionDestino": 4,
+              "diferenciaAbsoluta": 1.5
+            },
+            {
+              "aspecto": "Narrativa",
+              "puntuacionOrigen": 3.5,
+              "puntuacionDestino": 5,
+              "diferenciaAbsoluta": 1.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R05",
+          "similitudCoseno": 0.319041907787323,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Color",
+              "puntuacionOrigen": 4,
+              "puntuacionDestino": 4.5,
+              "diferenciaAbsoluta": 0.5
+            },
+            {
+              "aspecto": "Narrativa",
+              "puntuacionOrigen": 3.5,
+              "puntuacionDestino": 4,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R08",
+          "similitudCoseno": 0.3169417977333069,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R12",
+          "similitudCoseno": 0.30122363567352295,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        },
+        {
+          "resenaId": "R06",
+          "similitudCoseno": 0.21885570883750916,
+          "mismoGrupo": false,
+          "aspectosCompartidos": [
+            {
+              "aspecto": "Color",
+              "puntuacionOrigen": 4,
+              "puntuacionDestino": 4.5,
+              "diferenciaAbsoluta": 0.5
+            }
+          ]
+        },
+        {
+          "resenaId": "R13",
+          "similitudCoseno": 0.13331255316734314,
+          "mismoGrupo": false,
+          "aspectosCompartidos": []
+        }
+      ]
+    }
+  ],
+  "relacionesEntreGrupos": [
+    {
+      "grupoA": 1,
+      "grupoB": 2,
+      "similitudPromedio": 0.3277275040745735,
+      "parMasSimilar": {
+        "resenaA": "R10",
+        "resenaB": "R14",
+        "similitudCoseno": 0.3788923919200897
+      }
+    },
+    {
+      "grupoA": 1,
+      "grupoB": 3,
+      "similitudPromedio": 0.25476514796415967,
+      "parMasSimilar": {
+        "resenaA": "R10",
+        "resenaB": "R09",
+        "similitudCoseno": 0.37862759828567505
+      }
+    },
+    {
+      "grupoA": 1,
+      "grupoB": 4,
+      "similitudPromedio": 0.16926132142543793,
+      "parMasSimilar": {
+        "resenaA": "R10",
+        "resenaB": "R13",
+        "similitudCoseno": 0.16926132142543793
+      }
+    },
+    {
+      "grupoA": 1,
+      "grupoB": 5,
+      "similitudPromedio": 0.4243990331888199,
+      "parMasSimilar": {
+        "resenaA": "R10",
+        "resenaB": "R08",
+        "similitudCoseno": 0.48864680528640747
+      }
+    },
+    {
+      "grupoA": 1,
+      "grupoB": 6,
+      "similitudPromedio": 0.3639797866344452,
+      "parMasSimilar": {
+        "resenaA": "R10",
+        "resenaB": "R07",
+        "similitudCoseno": 0.3707510828971863
+      }
+    },
+    {
+      "grupoA": 1,
+      "grupoB": 7,
+      "similitudPromedio": 0.24342888593673706,
+      "parMasSimilar": {
+        "resenaA": "R10",
+        "resenaB": "R02",
+        "similitudCoseno": 0.24526584148406982
+      }
+    },
+    {
+      "grupoA": 2,
+      "grupoB": 3,
+      "similitudPromedio": 0.3068854759136836,
+      "parMasSimilar": {
+        "resenaA": "R03",
+        "resenaB": "R09",
+        "similitudCoseno": 0.4631965756416321
+      }
+    },
+    {
+      "grupoA": 2,
+      "grupoB": 4,
+      "similitudPromedio": 0.0740452017635107,
+      "parMasSimilar": {
+        "resenaA": "R01",
+        "resenaB": "R13",
+        "similitudCoseno": 0.21606098115444183
+      }
+    },
+    {
+      "grupoA": 2,
+      "grupoB": 5,
+      "similitudPromedio": 0.30648654140532017,
+      "parMasSimilar": {
+        "resenaA": "R04",
+        "resenaB": "R06",
+        "similitudCoseno": 0.39076852798461914
+      }
+    },
+    {
+      "grupoA": 2,
+      "grupoB": 6,
+      "similitudPromedio": 0.4278036989271641,
+      "parMasSimilar": {
+        "resenaA": "R14",
+        "resenaB": "R15",
+        "similitudCoseno": 0.497561514377594
+      }
+    },
+    {
+      "grupoA": 2,
+      "grupoB": 7,
+      "similitudPromedio": 0.39994278736412525,
+      "parMasSimilar": {
+        "resenaA": "R04",
+        "resenaB": "R02",
+        "similitudCoseno": 0.5610742568969727
+      }
+    },
+    {
+      "grupoA": 3,
+      "grupoB": 4,
+      "similitudPromedio": 0.05765228780607382,
+      "parMasSimilar": {
+        "resenaA": "R09",
+        "resenaB": "R13",
+        "similitudCoseno": 0.08915837109088898
+      }
+    },
+    {
+      "grupoA": 3,
+      "grupoB": 5,
+      "similitudPromedio": 0.2972545449932416,
+      "parMasSimilar": {
+        "resenaA": "R05",
+        "resenaB": "R06",
+        "similitudCoseno": 0.5608742237091064
+      }
+    },
+    {
+      "grupoA": 3,
+      "grupoB": 6,
+      "similitudPromedio": 0.33005212247371674,
+      "parMasSimilar": {
+        "resenaA": "R09",
+        "resenaB": "R07",
+        "similitudCoseno": 0.4430743455886841
+      }
+    },
+    {
+      "grupoA": 3,
+      "grupoB": 7,
+      "similitudPromedio": 0.2978483165303866,
+      "parMasSimilar": {
+        "resenaA": "R12",
+        "resenaB": "R11",
+        "similitudCoseno": 0.41886967420578003
+      }
+    },
+    {
+      "grupoA": 4,
+      "grupoB": 5,
+      "similitudPromedio": 0.14730074256658554,
+      "parMasSimilar": {
+        "resenaA": "R13",
+        "resenaB": "R08",
+        "similitudCoseno": 0.18794995546340942
+      }
+    },
+    {
+      "grupoA": 4,
+      "grupoB": 6,
+      "similitudPromedio": 0.09257142245769501,
+      "parMasSimilar": {
+        "resenaA": "R13",
+        "resenaB": "R15",
+        "similitudCoseno": 0.13331255316734314
+      }
+    },
+    {
+      "grupoA": 4,
+      "grupoB": 7,
+      "similitudPromedio": 0.2376585155725479,
+      "parMasSimilar": {
+        "resenaA": "R13",
+        "resenaB": "R02",
+        "similitudCoseno": 0.23796813189983368
+      }
+    },
+    {
+      "grupoA": 5,
+      "grupoB": 6,
+      "similitudPromedio": 0.2616290710866451,
+      "parMasSimilar": {
+        "resenaA": "R08",
+        "resenaB": "R07",
+        "similitudCoseno": 0.33127352595329285
+      }
+    },
+    {
+      "grupoA": 5,
+      "grupoB": 7,
+      "similitudPromedio": 0.35960131138563156,
+      "parMasSimilar": {
+        "resenaA": "R06",
+        "resenaB": "R02",
+        "similitudCoseno": 0.4504748284816742
+      }
+    },
+    {
+      "grupoA": 6,
+      "grupoB": 7,
+      "similitudPromedio": 0.3533569946885109,
+      "parMasSimilar": {
+        "resenaA": "R15",
+        "resenaB": "R11",
+        "similitudCoseno": 0.42273569107055664
+      }
+    }
+  ],
+  "tiempoAnalisisCompletoSegundos": 1.9413,
+  "modelo": "paraphrase-multilingual-MiniLM-L12-v2",
+  "corpus": "simulado, identico a prueba 7",
+  "tiempoCargaModeloSegundos": 3.3629,
+  "validacionesEstructurales": "correctas",
+  "validacionInterpretativa": "pendiente de revision humana"
+}

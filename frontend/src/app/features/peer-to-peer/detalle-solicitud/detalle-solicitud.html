@@ -6,13 +6,29 @@
 
 </a>
 
-@if (solicitud(); as datos) {
+@if (cargando()) {
+
+    <p>
+
+        <i class="pi pi-spin pi-spinner"></i>
+
+        Consultando solicitud...
+
+    </p>
+
+} @else if (solicitud(); as datos) {
 
     <section class="detalle">
 
         <div class="obra">
 
-            @if (obra(); as datosObra) {
+            @if (cargandoObra()) {
+
+                <i class="pi pi-spin pi-spinner"></i>
+
+                <span>Consultando obra...</span>
+
+            } @else if (obra(); as datosObra) {
 
                 @if (datosObra.imagen && !imagenError()) {
 
@@ -20,7 +36,7 @@
                         class="imagen-obra"
                         [src]="datosObra.imagen"
                         [alt]="datosObra.titulo"
-                        (error)="imagenError.set(true)"
+                        (error)="renovarImagen()"
                     />
 
                 } @else {
@@ -37,11 +53,13 @@
 
                     <i class="pi pi-lock"></i>
 
-                    <strong>Obra protegida</strong>
+                    <strong>Obra no disponible</strong>
 
                     <span>
-                        Debes contar con autorización
-                        para visualizar esta obra.
+
+                        Si la obra es privada, debes aceptar
+                        la solicitud para obtener acceso.
+
                     </span>
 
                 </div>
@@ -90,14 +108,30 @@
 
             </div>
 
-            <div class="aviso">
+            @if (datos.estado === 'disponible') {
 
-                <i class="pi pi-info-circle"></i>
+                <div class="aviso">
 
-                Al aceptar esta solicitud te comprometes a
-                elaborar una reseña constructiva sobre la obra.
+                    <i class="pi pi-info-circle"></i>
 
-            </div>
+                    Al aceptar esta solicitud te comprometes a
+                    elaborar una reseña constructiva sobre la obra.
+
+                </div>
+
+            }
+
+            @if (error()) {
+
+                <div class="aviso" role="alert">
+
+                    <i class="pi pi-exclamation-circle"></i>
+
+                    {{ error() }}
+
+                </div>
+
+            }
 
             <button
                 class="aceptar"
@@ -105,11 +139,21 @@
                 [disabled]="!puedeAceptar()"
                 (click)="aceptar()">
 
-                <i class="pi pi-check"></i>
+                @if (procesando()) {
 
-                {{ datos.estado === 'disponible'
-                    ? 'Aceptar solicitud'
-                    : 'Solicitud no disponible' }}
+                    <i class="pi pi-spin pi-spinner"></i>
+
+                    Aceptando solicitud...
+
+                } @else {
+
+                    <i class="pi pi-check"></i>
+
+                    {{ datos.estado === 'disponible'
+                        ? 'Aceptar solicitud'
+                        : 'Solicitud no disponible' }}
+
+                }
 
             </button>
 
@@ -119,6 +163,10 @@
 
 } @else {
 
-    <p>No se encontró la solicitud.</p>
+    <p>
+
+        {{ error() || 'No se encontró la solicitud.' }}
+
+    </p>
 
 }

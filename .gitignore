@@ -1,39 +1,23 @@
-# Dependencias
+# Node.js
 node_modules/
+dist/
+.angular/
 
-# Variables de entorno
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Credenciales
 .env
 .env.*
 !.env.example
-
-# Credenciales privadas
 firebase-key.json
-*firebase-adminsdk*.json
-serviceAccountKey.json
 *.pem
 *.key
 
-# Compilaciones
-dist/
-build/
-.angular/
-coverage/
-
-# Logs
+# Archivos temporales
 *.log
-npm-debug.log*
-
-# Python (futuro módulo de IA)
-__pycache__/
-*.py[cod]
-venv/
-.venv/
-.pytest_cache/
-
-# Editores
-.vscode/
-.idea/
-
-# Archivos del sistema
-.DS_Store
-Thumbs.db

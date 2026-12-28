@@ -11,8 +11,21 @@
 
     </button>
 
-    @if (obra(); as datos) {
+    @if (cargandoObra()) {
 
+    <div class="no-disponible">
+
+        <i class="pi pi-spin pi-spinner"></i>
+
+        <h1>Cargando obra</h1>
+
+        <p>
+            Consultando la información de la obra.
+        </p>
+
+    </div>
+
+} @else if (obra(); as datos) {
         <div class="estructura">
 
             <section class="visor">
@@ -22,7 +35,7 @@
                     <img
                         [src]="datos.imagen"
                         [alt]="datos.titulo"
-                        (error)="imagenError.set(true)"
+                       (error)="renovarImagen()"
                     />
 
                 } @else {
@@ -84,7 +97,10 @@
                         <strong>{{ datos.autorNombre }}</strong>
 
                         <small>
-                            {{ datos.fechaPublicacion | date:'dd/MM/yyyy' }}
+                          {{
+    (datos.fechaPublicacion ?? datos.fechaCreacion)
+    | date:'dd/MM/yyyy'
+}}
                         </small>
 
                     </div>
@@ -163,7 +179,7 @@
         <button
             type="button"
             class="boton-descargar"
-            [disabled]="descargando() || imagenError() || !datos.imagen"
+           [disabled]="descargando()"
             (click)="descargar()">
 
             <i [class]="descargando()
@@ -398,11 +414,12 @@
 
             <h1>Obra no disponible</h1>
 
-            <p>
-                La obra no existe o no tienes autorización
-                para acceder a ella.
-            </p>
-
+           <p>
+    {{
+        errorObra() ||
+        'La obra no existe o no tienes autorización para acceder a ella.'
+    }}
+</p>
             <a routerLink="/explorar">
 
                 Explorar otras obras

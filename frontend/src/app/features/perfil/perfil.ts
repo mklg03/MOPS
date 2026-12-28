@@ -21,12 +21,20 @@ export class Perfil {
         () => this.usuario()?.nombre.charAt(0).toUpperCase() ?? ''
     );
 
-    cerrarSesion(): void {
+async cerrarSesion(): Promise<void> {
 
-        this.sesion.cerrarSesion();
+    try {
 
-        this.router.navigate(['/sesion']);
+        await this.sesion.cerrarSesion();
+
+        await this.router.navigate(['/sesion']);
+
+    } catch (error) {
+
+        console.error('No se pudo cerrar la sesión:', error);
 
     }
+
+}
 
 }

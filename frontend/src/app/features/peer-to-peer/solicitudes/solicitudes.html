@@ -2,6 +2,18 @@
 
     <h2>Solicitudes disponibles</h2>
 
+    @if (error()) {
+
+    <div class="error" role="alert">
+
+        <i class="pi pi-exclamation-circle"></i>
+
+        {{ error() }}
+
+    </div>
+
+}
+
     @for (solicitud of solicitudes(); track solicitud.id) {
 
         <article class="tarjeta">
@@ -21,18 +33,24 @@
                                 <img
                                     [src]="obra.imagen"
                                     [alt]="obra.titulo"
-                                    (error)="ocultarImagen($event)"
+                                   (error)="renovarImagen($event, solicitud.obraId)"
                                 />
 
                             }
 
-                        } @else {
+                        }  @else if (cargandoObras()) {
 
-                            <i class="pi pi-lock"></i>
+    <i class="pi pi-spin pi-spinner"></i>
 
-                            <small>Acceso restringido</small>
+    <small>Cargando obra</small>
 
-                        }
+} @else {
+
+    <i class="pi pi-lock"></i>
+
+    <small>Vista no disponible</small>
+
+}
 
                     </div>
 
@@ -44,25 +62,34 @@
                             Por {{ solicitud.autorNombre }}
                         </p>
 
-                        @if (solicitud.obra?.visibilidad === 'publica') {
+                      @if (solicitud.obra?.visibilidad === 'publica') {
 
-                            <span class="visibilidad publica">
+    <span class="visibilidad publica">
 
-                                <i class="pi pi-globe"></i>
-                                Obra pública
+        <i class="pi pi-globe"></i>
+        Obra pública
 
-                            </span>
+    </span>
 
-                        } @else {
+} @else if (cargandoObras()) {
 
-                            <span class="visibilidad privada">
+    <span class="visibilidad privada">
 
-                                <i class="pi pi-lock"></i>
-                                Acceso restringido
+        <i class="pi pi-spin pi-spinner"></i>
+        Consultando obra
 
-                            </span>
+    </span>
 
-                        }
+} @else {
+
+    <span class="visibilidad privada">
+
+        <i class="pi pi-lock"></i>
+        Vista no disponible
+
+    </span>
+
+}
 
                     </div>
 
@@ -121,7 +148,34 @@
 
     } @empty {
 
-        <div class="vacio">
+    <div class="vacio">
+
+        @if (cargando()) {
+
+            <i class="pi pi-spin pi-spinner"></i>
+
+            <h3>Cargando solicitudes</h3>
+
+            <p>
+                Consultando las solicitudes de retroalimentación.
+            </p>
+
+        } @else if (error()) {
+
+            <i class="pi pi-exclamation-circle"></i>
+
+            <h3>No se pudieron consultar las solicitudes</h3>
+
+            <button
+                type="button"
+                class="boton-ver"
+                (click)="cargarSolicitudes()">
+
+                Reintentar
+
+            </button>
+
+        } @else {
 
             <i class="pi pi-inbox"></i>
 
@@ -132,8 +186,10 @@
                 de retroalimentación disponibles.
             </p>
 
-        </div>
+        }
 
-    }
+    </div>
+
+}
 
 </section>

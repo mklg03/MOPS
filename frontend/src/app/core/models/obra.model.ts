@@ -15,9 +15,20 @@ export interface Obra {
 
     visibilidad: VisibilidadObra;
 
-    fechaPublicacion: string;
+    fechaCreacion: string;
+    fechaPublicacion: string | null;
 
     visualizaciones: number;
     descargas: number;
+
+}
+export interface DatosPublicacionObra {
+
+    titulo: string;
+    descripcion: string;
+    categoria: string;
+    etiquetas: string[];
+    visibilidad: VisibilidadObra;
+    archivo: File;
 
 }

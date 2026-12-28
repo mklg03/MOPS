@@ -19,7 +19,14 @@ export class MisSolicitudes {
     error = signal('');
     mensaje = signal('');
 
+    cargando = this.servicio.cargando;
+    procesando = this.servicio.procesando;
+
     solicitudPorCancelar = signal<string | null>(null);
+
+    // =====================================================
+    // SOLICITUDES
+    // =====================================================
 
     solicitudes = computed(() =>
 
@@ -28,6 +35,10 @@ export class MisSolicitudes {
         )
 
     );
+
+    // =====================================================
+    // INDICADORES
+    // =====================================================
 
     disponibles = computed(() =>
         this.solicitudes().filter(
@@ -59,12 +70,48 @@ export class MisSolicitudes {
         ).length
     );
 
+    // =====================================================
+    // INICIALIZACIÓN
+    // =====================================================
+
+    ngOnInit(): void {
+
+        void this.cargarSolicitudes();
+
+    }
+
+    async cargarSolicitudes(): Promise<void> {
+
+        this.error.set('');
+
+        const cargadas =
+            await this.servicio.cargarSolicitudes();
+
+        if (!cargadas && this.servicio.error()) {
+
+            this.error.set(this.servicio.error());
+
+        }
+
+    }
+
+    // =====================================================
+    // SOLICITAR CANCELACIÓN
+    // =====================================================
+
     solicitarCancelacion(solicitud: Solicitud): void {
+
+        if (this.procesando() || this.cargando()) {
+            return;
+        }
 
         this.error.set('');
         this.mensaje.set('');
 
-        if (solicitud.estado !== 'disponible') {
+        if (
+            solicitud.estado !== 'disponible' ||
+            solicitud.autorId !== this.sesion.usuarioId()
+        ) {
             return;
         }
 
@@ -74,31 +121,60 @@ export class MisSolicitudes {
 
     mantenerSolicitud(): void {
 
+        if (this.procesando()) {
+            return;
+        }
+
         this.solicitudPorCancelar.set(null);
 
     }
 
-    confirmarCancelacion(solicitud: Solicitud): void {
+    // =====================================================
+    // CONFIRMAR CANCELACIÓN
+    // =====================================================
+
+    async confirmarCancelacion(
+        solicitud: Solicitud
+    ): Promise<void> {
+
+        if (this.procesando() || this.cargando()) {
+            return;
+        }
 
         this.error.set('');
         this.mensaje.set('');
 
-        if (this.solicitudPorCancelar() !== solicitud.id) {
+        const usuarioId = this.sesion.usuarioId();
+
+        if (
+            this.solicitudPorCancelar() !== solicitud.id ||
+            solicitud.estado !== 'disponible' ||
+            solicitud.autorId !== usuarioId
+        ) {
             return;
         }
 
-        const cancelada = this.servicio.cancelarSolicitud(
-            solicitud.id,
-            this.sesion.usuarioId()
-        );
+        const cancelada =
+            await this.servicio.cancelarSolicitud(
+                solicitud.id,
+                usuarioId
+            );
+
+        if (usuarioId !== this.sesion.usuarioId()) {
+            return;
+        }
+
+        this.solicitudPorCancelar.set(null);
 
         if (!cancelada) {
 
-            this.error.set(
-                'No se pudo cancelar la solicitud.'
-            );
+            const mensaje =
+                this.servicio.error() ||
+                'No se pudo cancelar la solicitud.';
 
-            this.solicitudPorCancelar.set(null);
+            await this.cargarSolicitudes();
+
+            this.error.set(mensaje);
 
             return;
 
@@ -107,8 +183,6 @@ export class MisSolicitudes {
         this.mensaje.set(
             `Solicitud cancelada. Se devolvieron ${solicitud.recompensa} créditos a tu saldo.`
         );
-
-        this.solicitudPorCancelar.set(null);
 
     }
 

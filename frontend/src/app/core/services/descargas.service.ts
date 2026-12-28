@@ -1,18 +1,207 @@
-import { Injectable, inject, signal } from '@angular/core';
+import {
+    Injectable,
+    inject,
+    signal,
+    effect,
+    untracked
+} from '@angular/core';
+
+import {
+    HttpClient,
+    HttpHeaders
+} from '@angular/common/http';
+
+import { firstValueFrom } from 'rxjs';
 
 import { Descarga } from '../models/descarga.model';
 import { ObrasService } from './obras.service';
+import { SesionService } from './sesion.service';
+
+interface RespuestaDescargas {
+
+    success: boolean;
+    descargas: Descarga[];
+
+}
+
+interface RespuestaDescarga {
+
+    success: boolean;
+    descarga: Descarga;
+    totalDescargas: number;
+    urlDescarga: string;
+    nombreArchivo: string;
+
+}
 
 @Injectable({
     providedIn: 'root'
 })
 export class DescargasService {
 
+    private http = inject(HttpClient);
+    private sesion = inject(SesionService);
     private servicioObras = inject(ObrasService);
+
+    private readonly API_URL =
+        'http://127.0.0.1:3000/api/descargas';
 
     private descargas = signal<Descarga[]>([]);
 
+    private versionSesion = 0;
+    private versionCarga = 0;
+
+    cargando = signal(false);
+    error = signal('');
+
+    constructor() {
+
+        effect(() => {
+
+            const usuarioId = this.sesion.usuarioId();
+
+            this.versionSesion++;
+            this.versionCarga++;
+
+            this.descargas.set([]);
+            this.error.set('');
+            this.cargando.set(false);
+
+            if (usuarioId) {
+
+                untracked(() => {
+
+                    void this.cargarDescargas();
+
+                });
+
+            }
+
+        });
+
+    }
+
+    // =====================================================
+    // AUTENTICACIÓN
+    // =====================================================
+
+    private async obtenerHeaders(): Promise<HttpHeaders> {
+
+        const token = await this.sesion.obtenerToken();
+
+        if (!token) {
+
+            throw new Error('Debes iniciar sesión.');
+
+        }
+
+        return new HttpHeaders({
+
+            Authorization: `Bearer ${token}`
+
+        });
+
+    }
+
+    private sesionVigente(
+        usuarioId: string,
+        version: number
+    ): boolean {
+
+        return (
+            usuarioId === this.sesion.usuarioId() &&
+            version === this.versionSesion
+        );
+
+    }
+
+    // =====================================================
+    // CARGAR HISTORIAL
+    // =====================================================
+
+    async cargarDescargas(): Promise<boolean> {
+
+        const usuarioId = this.sesion.usuarioId();
+        const version = this.versionSesion;
+        const carga = ++this.versionCarga;
+
+        if (!usuarioId) {
+            return false;
+        }
+
+        this.cargando.set(true);
+        this.error.set('');
+
+        try {
+
+            const headers = await this.obtenerHeaders();
+
+            if (!this.sesionVigente(usuarioId, version)) {
+                return false;
+            }
+
+            const respuesta = await firstValueFrom(
+
+                this.http.get<RespuestaDescargas>(
+                    `${this.API_URL}/mis-descargas`,
+                    { headers }
+                )
+
+            );
+
+            if (
+                !this.sesionVigente(usuarioId, version) ||
+                carga !== this.versionCarga
+            ) {
+                return false;
+            }
+
+            this.descargas.set(respuesta.descargas);
+
+            return true;
+
+        } catch (error) {
+
+            if (
+                this.sesionVigente(usuarioId, version) &&
+                carga === this.versionCarga
+            ) {
+
+                this.error.set(
+                    this.obtenerMensajeError(error)
+                );
+
+            }
+
+            return false;
+
+        } finally {
+
+            if (
+                this.sesionVigente(usuarioId, version) &&
+                carga === this.versionCarga
+            ) {
+
+                this.cargando.set(false);
+
+            }
+
+        }
+
+    }
+
+    // =====================================================
+    // CONSULTAR HISTORIAL LOCAL
+    // =====================================================
+
     obtenerMisDescargas(usuarioId: string): Descarga[] {
+
+        if (
+            !usuarioId ||
+            usuarioId !== this.sesion.usuarioId()
+        ) {
+            return [];
+        }
 
         return this.descargas()
             .filter(descarga =>
@@ -25,62 +214,81 @@ export class DescargasService {
 
     }
 
+    // =====================================================
+    // DESCARGAR OBRA
+    // =====================================================
+
     async descargarObra(
         obraId: string,
         usuarioId: string
     ): Promise<boolean> {
 
-        const obra = this.servicioObras.obtenerObraAccesible(
-            obraId,
-            usuarioId
-        );
+        const version = this.versionSesion;
 
-        if (!usuarioId || !obra || !obra.imagen) {
+        this.error.set('');
+
+        if (
+            !obraId ||
+            !usuarioId ||
+            usuarioId !== this.sesion.usuarioId()
+        ) {
             return false;
         }
 
         try {
 
-            const respuesta = await fetch(obra.imagen);
+            const headers = await this.obtenerHeaders();
 
-            if (!respuesta.ok) {
+            if (!this.sesionVigente(usuarioId, version)) {
                 return false;
             }
 
-            const archivo = await respuesta.blob();
+            const respuesta = await firstValueFrom(
 
-            const extensiones: Record<string, string> = {
-                'image/jpeg': 'jpg',
-                'image/png': 'png',
-                'image/webp': 'webp'
-            };
+                this.http.post<RespuestaDescarga>(
 
-            const extension = extensiones[archivo.type];
+                    `${this.API_URL}/${encodeURIComponent(obraId)}`,
 
-            if (!extension || archivo.size === 0) {
+                    {},
+
+                    { headers }
+
+                )
+
+            );
+
+            if (!this.sesionVigente(usuarioId, version)) {
                 return false;
             }
 
-            const obraActual =
-                this.servicioObras.obtenerObraAccesible(
-                    obraId,
-                    usuarioId
-                );
+            // Actualizar historial local.
 
-            if (!obraActual) {
-                return false;
-            }
+            this.descargas.update(actuales => [
 
-            const nombre = obraActual.titulo
-                .replace(/[<>:"/\\|?*]/g, '_')
-                .trim();
+                respuesta.descarga,
 
-            const url = URL.createObjectURL(archivo);
+                ...actuales.filter(
+                    descarga =>
+                        descarga.id !== respuesta.descarga.id
+                )
+
+            ]);
+
+            // Actualizar contador de la obra.
+
+            this.servicioObras.actualizarTotalDescargas(
+                obraId,
+                usuarioId,
+                respuesta.totalDescargas
+            );
+
+            // Iniciar descarga mediante URL firmada.
 
             const enlace = document.createElement('a');
 
-            enlace.href = url;
-            enlace.download = `${nombre || 'obra'}.${extension}`;
+            enlace.href = respuesta.urlDescarga;
+            enlace.download = respuesta.nombreArchivo;
+            enlace.rel = 'noopener noreferrer';
 
             document.body.appendChild(enlace);
 
@@ -88,44 +296,48 @@ export class DescargasService {
 
             enlace.remove();
 
-            setTimeout(() => {
-                URL.revokeObjectURL(url);
-            }, 1000);
+            // Sincronizar historial con Firestore.
 
-            const registrada =
-                this.servicioObras.registrarDescarga(
-                    obraId,
-                    usuarioId
-                );
-
-            if (!registrada) {
-                return false;
-            }
-
-            const descarga: Descarga = {
-
-                id: crypto.randomUUID(),
-
-                usuarioId,
-                obraId,
-
-                fechaDescarga: new Date().toISOString()
-
-            };
-
-            this.descargas.update(actuales =>
-                [...actuales, descarga]
-            );
+            void this.cargarDescargas();
 
             return true;
 
         } catch (error) {
 
-            console.error('Error al descargar la obra:', error);
+            if (this.sesionVigente(usuarioId, version)) {
+
+                this.error.set(
+                    this.obtenerMensajeError(error)
+                );
+
+            }
+
+            console.error(
+                'Error al descargar la obra:',
+                error
+            );
 
             return false;
 
         }
+
+    }
+
+    // =====================================================
+    // ERRORES
+    // =====================================================
+
+    private obtenerMensajeError(error: any): string {
+
+        if (error?.status === 0) {
+
+            return 'No se pudo establecer conexión con el servidor de MOPS.';
+
+        }
+
+        return error?.error?.error
+            || error?.message
+            || 'No se pudo completar la descarga.';
 
     }
 

@@ -4,12 +4,20 @@
         class="imagen"
         [routerLink]="['/obra', obra().id]">
 
-        @if (obra().imagen && !imagenError()) {
+        @if (renovandoImagen()) {
+
+            <div class="sin-imagen">
+
+                <i class="pi pi-spin pi-spinner"></i>
+
+            </div>
+
+        } @else if (obra().imagen && !imagenError()) {
 
             <img
                 [src]="obra().imagen"
                 [alt]="obra().titulo"
-                (error)="imagenError.set(true)"
+                (error)="renovarImagen()"
                 loading="lazy"
             />
 

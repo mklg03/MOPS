@@ -3,7 +3,6 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
 import { SesionService } from '../../core/services/sesion.service';
-import { CreditosService } from '../../core/services/creditos.service';
 
 @Component({
     selector: 'app-sesion',
@@ -14,25 +13,45 @@ import { CreditosService } from '../../core/services/creditos.service';
 export class Sesion {
 
     private servicio = inject(SesionService);
-    private servicioCreditos = inject(CreditosService);
     private router = inject(Router);
 
     modo = signal<'acceso' | 'registro'>('acceso');
 
     nombre = signal('');
     correo = signal('');
+    contrasena = signal('');
+    mostrarContrasena = signal(false);
+
     error = signal('');
+
+    procesando = this.servicio.procesando;
+    inicializando = this.servicio.inicializando;
 
     esRegistro = computed(
         () => this.modo() === 'registro'
     );
 
     puedeContinuar = computed(() =>
+
+        !this.procesando() &&
+        !this.inicializando() &&
         this.correo().trim().length > 0 &&
-        (!this.esRegistro() || this.nombre().trim().length > 0)
+        this.contrasena().length >= 6 &&
+        (
+            !this.esRegistro() ||
+            (
+                this.nombre().trim().length >= 3 &&
+                this.nombre().trim().length <= 100
+            )
+        )
+
     );
 
     cambiarModo(): void {
+
+        if (this.procesando()) {
+            return;
+        }
 
         this.modo.update(actual =>
             actual === 'acceso'
@@ -41,10 +60,18 @@ export class Sesion {
         );
 
         this.error.set('');
+        this.contrasena.set('');
+        this.mostrarContrasena.set(false);
 
     }
 
-    continuar(): void {
+    alternarContrasena(): void {
+
+        this.mostrarContrasena.update(actual => !actual);
+
+    }
+
+    async continuar(): Promise<void> {
 
         this.error.set('');
 
@@ -52,44 +79,30 @@ export class Sesion {
             return;
         }
 
-        const registro = this.esRegistro();
+        const resultado = this.esRegistro()
 
-        const resultado = registro
-            ? this.servicio.registrar(
+            ? await this.servicio.registrar(
                 this.nombre(),
-                this.correo()
+                this.correo(),
+                this.contrasena()
             )
-            : this.servicio.acceder(
-                this.correo()
+
+            : await this.servicio.acceder(
+                this.correo(),
+                this.contrasena()
             );
 
         if (resultado) {
 
-            if (registro) {
+            this.contrasena.set('');
 
-                const registrado =
-                    this.servicioCreditos.registrarBienvenida(
-                        this.servicio.usuarioId()
-                    );
-
-                if (!registrado) {
-
-                    console.error(
-                        'No se pudo registrar el movimiento de bienvenida.'
-                    );
-
-                }
-
-            }
-
-            this.router.navigate(['/inicio']);
+            await this.router.navigate(['/inicio']);
 
         } else {
 
             this.error.set(
-                registro
-                    ? 'No se pudo registrar el usuario.'
-                    : 'No se encontró el usuario.'
+                this.servicio.errorSesion() ||
+                'No se pudo completar la operación.'
             );
 
         }

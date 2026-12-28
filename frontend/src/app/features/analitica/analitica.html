@@ -632,48 +632,1410 @@
     }
 
 </section>
-        <section class="panel">
+     
+<section class="panel panel-semantico">
 
-            <div class="panel-encabezado">
+    <div class="panel-encabezado">
 
+        <i class="pi pi-sitemap"></i>
+
+        <div>
+            <h3>Análisis semántico</h3>
+            <p>
+                Explora las relaciones, similitudes y diferencias
+                entre las percepciones sobre tu obra.
+            </p>
+        </div>
+
+    </div>
+
+    @if (analizando()) {
+
+        <div class="vacio" role="status">
+
+            <i class="pi pi-spin pi-spinner"></i>
+
+            <h4>Analizando percepciones...</h4>
+
+            <p>
+                Estamos procesando las reseñas, identificando
+                correspondencias y construyendo el mapa semántico.
+            </p>
+
+            <span class="contador-resenas">
+                {{ totalResenas() }} reseñas
+            </span>
+
+        </div>
+
+    } @else if (errorAnalisis()) {
+
+        <div class="vacio error-semantico" role="alert">
+
+            <i class="pi pi-exclamation-circle"></i>
+
+            <h4>No se pudo generar el análisis</h4>
+
+            <p>{{ errorAnalisis() }}</p>
+
+            <button
+                type="button"
+                class="boton-semantico principal"
+                (click)="ejecutarAnalisis()">
+
+                <i class="pi pi-refresh"></i>
+                Reintentar
+
+            </button>
+
+        </div>
+
+    } @else if (resultadoAnalisis(); as resultado) {
+
+        <!-- Resumen del procesamiento -->
+
+        <div class="resumen-semantico">
+
+            <article>
+                <i class="pi pi-comments"></i>
+                <strong>{{ resultado.totalResenas }}</strong>
+                <span>Reseñas analizadas</span>
+            </article>
+
+            <article>
                 <i class="pi pi-sitemap"></i>
+                <strong>{{ resultado.cantidadDimensiones }}</strong>
+                <span>Dimensiones de percepción</span>
+            </article>
+
+            <article>
+                <i class="pi pi-share-alt"></i>
+                <strong>{{ resultado.relaciones.length }}</strong>
+                <span>Correspondencias</span>
+            </article>
+
+            <article>
+                <i class="pi pi-star"></i>
+                <strong>{{ resultado.totalValoraciones }}</strong>
+                <span>Valoraciones analizadas</span>
+            </article>
+
+        </div>
+
+        <p class="nota">
+            <i class="pi pi-info-circle"></i>
+            {{ resultado.mensaje }}
+        </p>
+
+        @if (resultado.puntos.length > 0) {
+
+            <!-- Controles del mapa -->
+
+            <div class="encabezado-mapa">
 
                 <div>
-
-                    <h3>Análisis semántico</h3>
-
+                    <h4>Red de percepciones</h4>
                     <p>
-                        Identifica similitudes y agrupaciones
-                        en las percepciones sobre tu obra.
+                        Selecciona una reseña para explorar
+                        sus correspondencias semánticas.
                     </p>
+                </div>
+
+                <button
+                    type="button"
+                    class="boton-semantico"
+                    (click)="ejecutarAnalisis()">
+
+                    <i class="pi pi-refresh"></i>
+                    Actualizar análisis
+
+                </button>
+
+            </div>
+
+            <div class="controles-semanticos">
+
+                <div class="control-semantico">
+
+                    <label for="capa-semantica">
+                        Visualizar por
+                    </label>
+
+                    <select
+                        id="capa-semantica"
+                        [value]="aspectoSemantico()"
+                        (change)="seleccionarAspectoSemantico(
+                            $any($event.target).value
+                        )">
+
+                        <option value="">
+                            Agrupaciones semánticas
+                        </option>
+
+                        @for (
+                            aspecto of aspectosSemanticos();
+                            track aspecto
+                        ) {
+
+                            <option [value]="aspecto">
+                                {{ aspecto }}
+                            </option>
+
+                        }
+
+                    </select>
+
+                </div>
+
+                <div class="control-semantico">
+
+                    <label for="cantidad-correspondencias">
+                        Correspondencias visibles
+                    </label>
+
+                    <select
+                        id="cantidad-correspondencias"
+                        [value]="cantidadCorrespondencias()"
+                        (change)="cambiarCantidadCorrespondencias(
+                            +$any($event.target).value
+                        )">
+
+                        <option value="1">1</option>
+                        <option value="3">3</option>
+                        <option value="5">5</option>
+                        <option value="10">10</option>
+                        <option value="200">Todas</option>
+
+                    </select>
+
+                </div>
+
+                <div class="control-semantico">
+
+                    <label for="resena-semantica">
+                        Seleccionar reseña
+                    </label>
+
+                    <select
+                        id="resena-semantica"
+                        [value]="resenaSeleccionadaId()"
+                        (change)="
+                            $any($event.target).value
+                                ? seleccionarResena(
+                                    $any($event.target).value
+                                )
+                                : limpiarSeleccionSemantica()
+                        ">
+
+                        <option value="">
+                            Ninguna seleccionada
+                        </option>
+
+                        @for (
+                            nodo of nodosMapa();
+                            track nodo.resenaId
+                        ) {
+
+                            <option [value]="nodo.resenaId">
+                                {{ nodo.etiqueta }}
+                            </option>
+
+                        }
+
+                    </select>
 
                 </div>
 
             </div>
 
-            <div class="vacio">
+            <div class="opciones-mapa">
 
-                <i class="pi pi-chart-scatter"></i>
+                <label>
 
-                <h4>Análisis semántico pendiente</h4>
+                    <input
+                        type="checkbox"
+                        [checked]="mostrarAgrupaciones()"
+                        (change)="alternarAgrupaciones()" />
 
-                <p>
-                    El procesamiento semántico estará disponible
-                    cuando se integre el servicio de análisis.
-                </p>
+                    Mostrar regiones semánticas
 
-                <span class="contador-resenas">
+                </label>
 
-                    {{ totalResenas() }}
-                    {{ totalResenas() === 1
-                        ? 'reseña disponible'
-                        : 'reseñas disponibles' }}
+                <label>
 
-                </span>
+                    <input
+                        type="checkbox"
+                        [checked]="soloAspectoCompartido()"
+                        [disabled]="!aspectoSemantico()"
+                        (change)="alternarAspectoCompartido()" />
+
+                    Solo valoraciones del aspecto compartido
+
+                </label>
+
+                <button
+                    type="button"
+                    class="boton-semantico"
+                    (click)="limpiarSeleccionSemantica()">
+
+                    <i class="pi pi-times"></i>
+                    Limpiar selección
+
+                </button>
 
             </div>
 
-        </section>
+            <!-- Mapa semántico interactivo -->
+
+            <div class="contenedor-mapa">
+
+                <svg
+                    class="mapa-semantico"
+                    [attr.viewBox]="
+                        '0 0 ' + anchoMapa + ' ' + altoMapa
+                    "
+                    role="group"
+                    aria-label="Red interactiva de reseñas">
+
+                    <defs>
+
+                        <pattern
+                            id="rejilla-semantica"
+                            width="25"
+                            height="25"
+                            patternUnits="userSpaceOnUse">
+
+                            <circle
+                                cx="2"
+                                cy="2"
+                                r="1"
+                                fill="#D8D1C4">
+                            </circle>
+
+                        </pattern>
+
+                    </defs>
+
+                    <rect
+                        width="100%"
+                        height="100%"
+                        fill="url(#rejilla-semantica)">
+                    </rect>
+
+                    <!-- Regiones de agrupación -->
+
+                    @if (
+                        mostrarAgrupaciones() &&
+                        tieneProyeccionSemantica()
+                    ) {
+
+                        @for (
+                            region of regionesMapa();
+                            track region.id
+                        ) {
+
+                            <ellipse
+                                class="region-semantica"
+                                [attr.cx]="region.centroX"
+                                [attr.cy]="region.centroY"
+                                [attr.rx]="region.radioX"
+                                [attr.ry]="region.radioY"
+                                [attr.fill]="region.color"
+                                [attr.stroke]="region.color">
+
+                                <title>
+                                    {{ region.nombre }}
+                                </title>
+
+                            </ellipse>
+
+                            <text
+    [attr.x]="region.etiquetaX"
+    [attr.y]="region.etiquetaY"
+    [attr.fill]="region.color"
+    font-size="13"
+    font-weight="700"
+    text-anchor="middle">
+
+    {{ region.nombre }}
+
+</text>
+
+                        }
+
+                    }
+
+                    <!-- Correspondencias -->
+
+@for (
+    conexion of conexionesMapa();
+    track conexion.id
+) {
+
+    <line
+        class="conexion-semantica"
+        [attr.x1]="conexion.x1"
+        [attr.y1]="conexion.y1"
+        [attr.x2]="conexion.x2"
+        [attr.y2]="conexion.y2"
+        [attr.stroke-width]="conexion.grosor">
+
+        <title>
+            Similitud de enfoque:
+            {{ conexion.porcentajeEnfoque }}%
+        </title>
+
+    </line>
+
+}
+
+<!-- Etiquetas de las correspondencias -->
+
+@for (
+    conexion of conexionesMapa();
+    track conexion.id
+) {
+
+    <g
+        class="etiqueta-conexion"
+        [attr.transform]="
+            'translate(' +
+            conexion.etiquetaX + ',' +
+            conexion.etiquetaY + ')'
+        ">
+
+        <!-- Fondo de la etiqueta -->
+
+        <rect
+            class="etiqueta-conexion-fondo"
+            [attr.width]="conexion.anchoEtiqueta"
+            [attr.height]="conexion.altoEtiqueta"
+            rx="9">
+        </rect>
+
+        <!-- Identificadores de las reseñas -->
+
+        <text
+            class="etiqueta-conexion-identificador"
+            x="12"
+            y="15">
+
+            {{ conexion.etiquetaOrigen }}
+            —
+            {{ conexion.etiquetaDestino }}
+
+        </text>
+
+        <!-- Similitud de enfoque -->
+
+     <text
+    class="etiqueta-conexion-titulo"
+    x="12"
+    y="32">
+
+    <title>
+        Indica qué tan similares son las ideas y
+        percepciones expresadas en ambas reseñas,
+        independientemente de los aspectos evaluados
+        y sus puntuaciones. No implica que los
+        evaluadores estén de acuerdo.
+    </title>
+
+    Similitud de enfoque conceptual ⓘ
+
+</text>
+
+        <text
+            class="etiqueta-conexion-porcentaje"
+            [attr.x]="conexion.anchoEtiqueta - 12"
+            y="32"
+            text-anchor="end">
+
+            {{ conexion.porcentajeEnfoque }}%
+
+        </text>
+
+        <!-- Barra de similitud -->
+
+        <rect
+            class="etiqueta-conexion-barra-fondo"
+            x="12"
+            y="40"
+            [attr.width]="conexion.anchoEtiqueta - 24"
+            height="5"
+            rx="2.5">
+        </rect>
+
+        @if (conexion.porcentajeEnfoque > 0) {
+
+            <rect
+                class="etiqueta-conexion-barra"
+                x="12"
+                y="40"
+                [attr.width]="
+                    (conexion.anchoEtiqueta - 24) *
+                    conexion.porcentajeEnfoque / 100
+                "
+                height="5"
+                rx="2.5">
+            </rect>
+
+        }
+
+        <!-- Aspectos compartidos -->
+
+        <text
+            class="etiqueta-conexion-subtitulo"
+            x="12"
+            y="60">
+
+            @if (conexion.cantidadAspectos === 0) {
+
+                Sin aspectos compartidos
+
+            } @else {
+
+                {{ conexion.cantidadAspectos }}
+
+                {{ conexion.cantidadAspectos === 1
+                    ? 'aspecto compartido'
+                    : 'aspectos compartidos' }}
+
+            }
+
+        </text>
+
+        <!-- Comparación de puntuaciones -->
+
+        @for (
+            comparacion of conexion.comparaciones;
+            track comparacion.aspecto;
+            let indice = $index
+        ) {
+
+            <text
+                class="etiqueta-conexion-aspecto"
+                x="12"
+                [attr.y]="80 + indice * 22">
+
+                {{ comparacion.aspecto }}
+
+            </text>
+
+            <text
+                class="etiqueta-conexion-puntuacion"
+                [attr.x]="conexion.anchoEtiqueta - 12"
+                [attr.y]="80 + indice * 22"
+                text-anchor="end">
+
+                {{ comparacion.puntuacionSeleccionada }}
+                ★
+                -
+                {{ comparacion.puntuacionRelacionada }}
+                ★
+
+            </text>
+
+        }
+
+    </g>
+
+}
+
+
+
+                    <!-- Nodos individuales -->
+
+                    @for (
+                        nodo of nodosMapa();
+                        track nodo.resenaId
+                    ) {
+
+                        <g
+                            class="nodo-semantico"
+                            role="button"
+                            tabindex="0"
+                            [attr.aria-label]="
+                                'Seleccionar reseña ' + nodo.etiqueta
+                            "
+                            [attr.aria-pressed]="
+                                resenaSeleccionadaId() === nodo.resenaId
+                            "
+                            [attr.opacity]="obtenerOpacidadNodo(nodo)"
+                            (click)="seleccionarResena(nodo.resenaId)"
+                            (keydown.enter)="
+                                seleccionarResena(nodo.resenaId)
+                            "
+                            (keydown.space)="
+                                $event.preventDefault();
+                                seleccionarResena(nodo.resenaId)
+                            ">
+
+                            @if (
+                                resenaSeleccionadaId() === nodo.resenaId
+                            ) {
+
+                                <circle
+                                    class="anillo-seleccion"
+                                    [attr.cx]="nodo.mapaX"
+                                    [attr.cy]="nodo.mapaY"
+                                    [attr.stroke]="obtenerColorNodo(nodo)"
+                                    r="25">
+                                </circle>
+
+                            }
+
+                            <circle
+                                class="nodo-circulo"
+                                [attr.cx]="nodo.mapaX"
+                                [attr.cy]="nodo.mapaY"
+                                [attr.fill]="obtenerColorNodo(nodo)"
+                                r="19">
+
+                                <title>
+                                    {{ nodo.etiqueta }}:
+                                    {{ nodo.contenido }}
+                                </title>
+
+                            </circle>
+
+                            <text
+                                class="nodo-etiqueta"
+                                [attr.x]="nodo.mapaX"
+                                [attr.y]="nodo.mapaY"
+                                text-anchor="middle"
+                                dominant-baseline="middle">
+
+                                {{ obtenerEtiquetaNodo(nodo) }}
+
+                            </text>
+
+                            @if (aspectoSemantico()) {
+
+                                <text
+                                    class="nodo-identificador"
+                                    [attr.x]="nodo.mapaX"
+                                    [attr.y]="nodo.mapaY + 34"
+                                    text-anchor="middle">
+
+                                    {{ nodo.etiqueta }}
+
+                                </text>
+
+                            }
+
+                            <text
+    [attr.x]="nodo.mapaX"
+    [attr.y]="nodo.mapaY + (aspectoSemantico() ? 49 : 34)"
+    text-anchor="middle"
+    font-size="11"
+    font-weight="600"
+    fill="#302C28">
+
+    <title>{{ obtenerNombreNodo(nodo) }}</title>
+
+    {{ obtenerEtiquetaTematicaNodo(nodo) }}
+
+</text>
+
+                        </g>
+
+                    }
+
+                </svg>
+
+            </div>
+
+            <!-- Leyenda -->
+
+            @if (aspectoSemantico()) {
+
+                <div class="leyenda-semantica">
+
+                    <span>
+                        <i style="background: #BC5148"></i>
+                        1 – 2.5
+                    </span>
+
+                    <span>
+                        <i style="background: #D5AC49"></i>
+                        3 – 3.5
+                    </span>
+
+                    <span>
+                        <i style="background: #668C62"></i>
+                        4 – 5
+                    </span>
+
+                    <span>
+                        <i style="background: #A39C91"></i>
+                        No valorado
+                    </span>
+
+                </div>
+
+            } @else {
+
+                <div class="leyenda-semantica">
+
+                    @for (
+                        grupo of gruposSemanticos();
+                        track grupo.id
+                    ) {
+
+                        <button
+                            type="button"
+                            [class.activo]="
+                                grupoSeleccionadoId() === grupo.id
+                            "
+                            (click)="seleccionarGrupo(grupo.id)">
+
+                            <i
+                                [style.background]="
+                                    obtenerColorGrupo(grupo.id)
+                                ">
+                            </i>
+
+                            {{ grupo.nombre }}
+
+                        </button>
+
+                    }
+
+                    @if (resultado.cantidadGrupos === 0) {
+
+                        <span>
+                            <i style="background: #A39C91"></i>
+                            Sin agrupaciones
+                        </span>
+
+                    }
+
+                </div>
+
+            }
+
+            @if (tieneProyeccionSemantica()) {
+
+                <p class="nota">
+                    <i class="pi pi-info-circle"></i>
+                    Las posiciones corresponden a una proyección
+                    bidimensional mediante t-SNE. Las conexiones
+                    representan similitudes coseno calculadas en
+                    el espacio original de embeddings.
+                    Las regiones son referencias visuales.
+                </p>
+
+            } @else {
+
+                <p class="nota">
+                    <i class="pi pi-info-circle"></i>
+                    Las posiciones son ilustrativas.
+                    No representan una proyección semántica.
+                </p>
+
+            }
+
+            <!-- Información de la reseña seleccionada -->
+
+            @if (resenaSeleccionada(); as resena) {
+
+                <section class="detalle-semantico">
+
+                    <div class="detalle-semantico-encabezado">
+
+                        <div>
+                            <span class="etiqueta-semantica">
+                                Reseña seleccionada
+                            </span>
+
+                         <h4>{{ obtenerNombreNodo(resena) }}</h4>
+
+@if (resena.grupo !== null) {
+    <small>
+        Agrupación: {{ obtenerNombreGrupo(resena.grupo) }}
+    </small>
+}
+                        </div>
+
+                        <button
+                            type="button"
+                            class="boton-semantico"
+                            aria-label="Cerrar selección"
+                            (click)="limpiarSeleccionSemantica()">
+
+                            <i class="pi pi-times"></i>
+
+                        </button>
+
+                    </div>
+
+                    <blockquote class="texto-resena">
+                        {{ resena.contenido }}
+                    </blockquote>
+
+                    <h4>Descriptores temáticos individuales</h4>
+
+<div class="descriptores">
+
+    @for (
+        descriptor of obtenerDescriptoresNodo(resena);
+        track descriptor.texto
+    ) {
+
+        <span>{{ descriptor.texto }}</span>
+
+    } @empty {
+
+        <p>No hay descriptores disponibles.</p>
+
+    }
+
+</div>
+
+                    <div class="valoraciones-semanticas">
+
+                        @for (
+                            valoracion of resena.valoraciones;
+                            track valoracion.aspecto
+                        ) {
+
+                            <span>
+                                {{ valoracion.aspecto }}
+
+                                <i class="pi pi-star-fill"></i>
+
+                                <strong>
+                                    {{ valoracion.puntuacion }}/5
+                                </strong>
+                            </span>
+
+                        }
+
+                    </div>
+
+                    <h4>Correspondencias semánticas</h4>
+
+                    <div class="lista-correspondencias">
+
+                        @for (
+                            relacion of correspondenciasSeleccionadas();
+                            track relacion.resena.resenaId
+                        ) {
+
+                            <article class="correspondencia">
+
+                                <div class="correspondencia-encabezado">
+
+                                    <button
+                                        type="button"
+                                        class="boton-semantico"
+                                        (click)="seleccionarResena(
+                                            relacion.resena.resenaId
+                                        )">
+
+                                        {{ relacion.etiqueta }}
+                                        <i class="pi pi-arrow-up-right"></i>
+
+                                    </button>
+
+                                    <strong class="valor-similitud">
+
+                                        {{ relacion.similitudCoseno
+                                            | number:'1.3-3' }}
+
+                                    </strong>
+
+                                </div>
+
+                                <small>
+                                    Similitud coseno
+                                </small>
+
+                                <div class="similitud-fondo">
+
+                                    <div
+                                        class="similitud-valor"
+                                        [style.width.%]="
+                                            (relacion.similitudCoseno + 1)
+                                            / 2 * 100
+                                        ">
+                                    </div>
+
+                                </div>
+
+                                <div class="escala-similitud">
+                                    <span>-1</span>
+                                    <span>0</span>
+                                    <span>1</span>
+                                </div>
+
+                                <span class="etiqueta-semantica">
+
+                                    {{ relacion.mismoGrupo === true
+                                        ? 'Misma agrupación'
+                                        : relacion.mismoGrupo === false
+                                            ? 'Agrupación diferente'
+                                            : 'Sin agrupación definida' }}
+
+                                </span>
+
+                                <p>{{ relacion.resena.contenido }}</p>
+
+                                @if (relacion.comparaciones.length > 0) {
+
+                                    <div class="comparaciones">
+
+                                        <strong>
+                                            Comparación de valoraciones
+                                        </strong>
+
+                                        @for (
+                                            comparacion of relacion.comparaciones;
+                                            track comparacion.aspecto
+                                        ) {
+
+                                            <div class="comparacion">
+
+                                                <strong>
+                                                    {{ comparacion.aspecto }}
+                                                </strong>
+
+                                                <div class="comparacion-valores">
+
+                                                    <div>
+                                                        <small>Seleccionada</small>
+                                                        <strong>
+                                                            {{ comparacion.puntuacionSeleccionada }}/5
+                                                        </strong>
+                                                    </div>
+
+                                                    <i class="pi pi-arrows-h"></i>
+
+                                                    <div>
+                                                        <small>Relacionada</small>
+                                                        <strong>
+                                                            {{ comparacion.puntuacionRelacionada }}/5
+                                                        </strong>
+                                                    </div>
+
+                                                </div>
+
+                                                <span>
+                                                    Diferencia:
+                                                    {{ comparacion.diferencia }}
+                                                    puntos
+                                                </span>
+
+                                            </div>
+
+                                        }
+
+                                    </div>
+
+                                } @else {
+
+                                    <p class="sin-comparacion">
+                                        No comparten aspectos valorados.
+                                    </p>
+
+                                }
+
+                            </article>
+
+                        } @empty {
+
+                            <div class="vacio">
+
+                                <i class="pi pi-share-alt"></i>
+
+                                <h4>Sin correspondencias disponibles</h4>
+
+                                <p>
+                                    No existen otras reseñas que
+                                    cumplan los filtros seleccionados.
+                                </p>
+
+                            </div>
+
+                        }
+
+                    </div>
+
+                </section>
+
+            }
+
+            <!-- Información de la agrupación seleccionada -->
+
+            @if (grupoSeleccionado(); as grupo) {
+
+                <section class="detalle-semantico">
+
+                    <div class="detalle-semantico-encabezado">
+
+                        <div>
+
+                            <span class="etiqueta-semantica">
+
+                                {{ grupo.grupoUnitario
+                                    ? 'Percepción individual'
+                                    : 'Dimensión de percepción' }}
+
+                            </span>
+
+                            <h4>{{ grupo.nombre }}</h4>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="boton-semantico"
+                            aria-label="Cerrar agrupación"
+                            (click)="limpiarSeleccionSemantica()">
+
+                            <i class="pi pi-times"></i>
+
+                        </button>
+
+                    </div>
+
+                    <div class="datos-grupo">
+
+                        <article>
+                            <span>Reseñas</span>
+                            <strong>{{ grupo.cantidad }}</strong>
+                        </article>
+
+                        <article>
+                            <span>Similitud interna promedio</span>
+                            <strong>
+
+                                {{ grupo.similitudInternaPromedio === null
+                                    ? 'No disponible'
+                                    : (grupo.similitudInternaPromedio
+                                        | number:'1.3-3') }}
+
+                            </strong>
+                        </article>
+
+                    </div>
+
+                    <h4>Descriptores temáticos</h4>
+
+                    <div class="descriptores">
+
+                        @for (
+                            descriptor of grupo.descriptores;
+                            track descriptor.texto
+                        ) {
+
+                            <span>{{ descriptor.texto }}</span>
+
+                        } @empty {
+
+                            <p>No hay descriptores disponibles.</p>
+
+                        }
+
+                    </div>
+
+                    <h4>Reseña representativa</h4>
+
+                    <blockquote class="texto-resena">
+                        {{ grupo.resenaRepresentativa.contenido }}
+                    </blockquote>
+
+                    <h4>Valoraciones de la agrupación</h4>
+
+                    <div class="estadisticas-grupo">
+
+                        @for (
+                            aspecto of grupo.estadisticasPorAspecto;
+                            track aspecto.aspecto
+                        ) {
+
+                            <div class="barra">
+
+                                <div class="barra-informacion">
+
+                                    <strong>{{ aspecto.aspecto }}</strong>
+
+                                    <span class="promedio">
+                                        {{ aspecto.promedio
+                                            | number:'1.1-2' }}/5
+                                    </span>
+
+                                </div>
+
+                                <div class="barra-fondo">
+
+                                    <div
+                                        class="barra-valor"
+                                        [style.width.%]="
+                                            aspecto.promedio / 5 * 100
+                                        ">
+                                    </div>
+
+                                </div>
+
+                                <div class="barra-detalles">
+
+                                    <span>
+                                        {{ aspecto.cantidad }} valoraciones
+                                    </span>
+
+                                    <span>
+                                        Mínima: {{ aspecto.minimo }}
+                                        · Máxima: {{ aspecto.maximo }}
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        }
+
+                    </div>
+
+                    <h4>Reseñas de la agrupación</h4>
+
+                    <div class="resenas-grupo">
+
+                        @for (
+                            nodo of nodosMapa();
+                            track nodo.resenaId
+                        ) {
+
+                            @if (nodo.grupo === grupo.id) {
+
+                                <button
+                                    type="button"
+                                    class="boton-semantico"
+                                    (click)="seleccionarResena(
+                                        nodo.resenaId
+                                    )">
+
+                                    {{ nodo.etiqueta }}
+                                    <i class="pi pi-arrow-right"></i>
+
+                                </button>
+
+                            }
+
+                        }
+
+                    </div>
+
+                </section>
+
+            }
+
+            <!-- Dimensiones emergentes -->
+
+            @if (gruposSemanticos().length > 0) {
+
+                <div class="encabezado-mapa">
+
+                    <div>
+
+                        <h4>Agrupaciones de percepción</h4>
+
+                        <p>
+                            Temáticas identificadas a partir
+                            del contenido integral de las reseñas.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="galeria-grupos">
+
+                    @for (
+                        grupo of gruposSemanticos();
+                        track grupo.id
+                    ) {
+
+                        <button
+                            type="button"
+                            class="tarjeta-grupo"
+                            [class.activo]="
+                                grupoSeleccionadoId() === grupo.id
+                            "
+                            [style.border-left-color]="
+                                obtenerColorGrupo(grupo.id)
+                            "
+                            (click)="seleccionarGrupo(grupo.id)">
+
+                            <span class="etiqueta-semantica">
+
+                                {{ grupo.grupoUnitario
+                                    ? 'Opinión individual'
+                                    : 'Dimensión de percepción' }}
+
+                            </span>
+
+                            <h4>{{ grupo.nombre }}</h4>
+
+                            <span>
+
+                                {{ grupo.cantidad }}
+
+                                {{ grupo.cantidad === 1
+                                    ? 'reseña'
+                                    : 'reseñas' }}
+
+                            </span>
+
+                            <div class="descriptores">
+
+                                @for (
+                                    descriptor of grupo.descriptores;
+                                    track descriptor.texto
+                                ) {
+
+                                    <span>{{ descriptor.texto }}</span>
+
+                                }
+
+                            </div>
+
+                            <span class="explorar-grupo">
+
+                                Explorar agrupación
+                                <i class="pi pi-arrow-right"></i>
+
+                            </span>
+
+                        </button>
+
+                    }
+
+                </div>
+
+                <p class="nota">
+
+                    <i class="pi pi-info-circle"></i>
+
+                    Los nombres y descriptores se extraen
+                    automáticamente de las reseñas.
+                    No representan conclusiones definitivas
+                    ni necesariamente opiniones compartidas.
+
+                </p>
+
+            }
+
+        }
+
+        <!-- Información metodológica -->
+
+        <details class="informacion-tecnica">
+
+            <summary>
+                Información técnica del análisis
+            </summary>
+
+            <div class="metricas-tecnicas">
+
+                <article>
+                    <span>Modelo semántico</span>
+                    <strong>{{ resultado.modelo }}</strong>
+                </article>
+
+                <article>
+                    <span>Dimensiones del embedding</span>
+                    <strong>
+                        {{ resultado.dimensionesEmbeddings ?? 'No disponible' }}
+                    </strong>
+                </article>
+
+                <article>
+                    <span>Coeficiente de silueta</span>
+                    <strong>
+                        {{ resultado.silueta === null
+                            ? 'No disponible'
+                            : (resultado.silueta | number:'1.4-4') }}
+                    </strong>
+                </article>
+
+                <article>
+                    <span>Estabilidad ARI</span>
+                    <strong>
+                        {{ resultado.estabilidad === null
+                            ? 'No disponible'
+                            : (resultado.estabilidad | number:'1.4-4') }}
+                    </strong>
+                </article>
+
+                <article>
+                    <span>Similitud coseno promedio</span>
+                    <strong>
+                        {{ resultado.similitudPromedio === null
+                            ? 'No disponible'
+                            : (resultado.similitudPromedio | number:'1.4-4') }}
+                    </strong>
+                </article>
+
+                <article>
+                    <span>Perplejidad t-SNE</span>
+                    <strong>
+                        {{ resultado.perplejidad ?? 'No disponible' }}
+                    </strong>
+                </article>
+
+                <article>
+                    <span>Iteraciones t-SNE</span>
+                    <strong>
+                        {{ resultado.iteraciones ?? 'No disponible' }}
+                    </strong>
+                </article>
+
+                <article>
+                    <span>Tiempo de procesamiento</span>
+                    <strong>
+                        {{ resultado.tiempoProcesamientoSegundos
+                            | number:'1.2-2' }} s
+                    </strong>
+                </article>
+
+            </div>
+
+            @if (resultado.evaluacionesK.length > 0) {
+
+                <h4>Evaluación de agrupaciones candidatas</h4>
+
+                <div class="tabla-semantica">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>K</th>
+                                <th>Silueta promedio</th>
+                                <th>Estabilidad</th>
+                                <th>Unitarios</th>
+                                <th>Ejecuciones</th>
+                                <th>Selección</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @for (
+                                evaluacion of resultado.evaluacionesK;
+                                track evaluacion.k
+                            ) {
+
+                                <tr
+                                    [class.seleccionado]="
+                                        evaluacion.seleccionado
+                                    ">
+
+                                    <td>{{ evaluacion.k }}</td>
+
+                                    <td>
+                                        {{ evaluacion.siluetaPromedio
+                                            | number:'1.4-4' }}
+                                    </td>
+
+                                    <td>
+                                        {{ evaluacion.estabilidad
+                                            | number:'1.4-4' }}
+                                    </td>
+
+                                    <td>
+                                        {{ evaluacion.gruposUnitarios }}
+                                    </td>
+
+                                    <td>
+                                        {{ evaluacion.ejecucionesValidas }}
+                                    </td>
+
+                                    <td>
+                                        {{ evaluacion.seleccionado
+                                            ? 'Seleccionado'
+                                            : '—' }}
+                                    </td>
+
+                                </tr>
+
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            }
+
+            <p class="nota">
+
+                <i class="pi pi-info-circle"></i>
+
+                Las agrupaciones tienen carácter exploratorio.
+                La similitud temática no implica acuerdo
+                entre las opiniones de los evaluadores.
+
+            </p>
+
+        </details>
+
+    } @else {
+
+        <!-- Estado inicial -->
+
+        <div class="vacio inicio-semantico">
+
+            <i class="pi pi-sitemap"></i>
+
+            <h4>Descubre las percepciones sobre tu obra</h4>
+
+            <p>
+                Genera una red interactiva de reseñas para
+                identificar temáticas emergentes, similitudes
+                conceptuales y diferencias de valoración.
+            </p>
+
+            <span class="contador-resenas">
+
+                {{ totalResenas() }}
+
+                {{ totalResenas() === 1
+                    ? 'reseña disponible'
+                    : 'reseñas disponibles' }}
+
+            </span>
+
+            <button
+                type="button"
+                class="boton-semantico principal"
+                [disabled]="totalResenas() === 0"
+                (click)="ejecutarAnalisis()">
+
+                <i class="pi pi-sitemap"></i>
+                Generar análisis
+
+            </button>
+
+            @if (totalResenas() < 3) {
+
+                <small>
+                    Puedes consultar las reseñas disponibles.
+                    Las agrupaciones requieren al menos tres reseñas
+                    y suficiente diversidad semántica.
+                </small>
+
+            }
+
+        </div>
+
+    }
+
+</section>
+
 
     } @else {
 
@@ -754,29 +2116,32 @@
 
                     </button>
 
-                } @empty {
+                              } @empty {
 
-                <div class="vacio sin-obras">
+                    <div class="vacio sin-obras">
 
-    <i class="pi pi-chart-bar"></i>
+                        <i class="pi pi-lock"></i>
 
-    <h4>Todavía no tienes obras evaluadas</h4>
+                        <h4>Analítica todavía no disponible</h4>
 
-    <p>
-        Las obras aparecerán en este módulo cuando
-        hayan recibido al menos una evaluación
-        de otro usuario.
-    </p>
+                        <p>
+                            Para acceder al análisis de una obra,
+                            debes recibir y confirmar al menos
+                            una reseña de otro usuario.
+                        </p>
 
-    <a class="boton" routerLink="/mis-obras">
+                        <a
+                            class="boton"
+                            routerLink="/peer-to-peer/resenas-recibidas">
 
-        <i class="pi pi-images"></i>
+                            <i class="pi pi-comments"></i>
 
-        Consultar mis obras
+                            Consultar reseñas recibidas
 
-    </a>
+                        </a>
 
-</div>
+                    </div>
+
                 }
 
             </div>
